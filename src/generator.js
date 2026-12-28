@@ -26,8 +26,91 @@
     return {n, pick: arr => arr[n(0, arr.length - 1)], shuffle};
   }
 
-  const card = (topic, prompt, hint, explanation, key, wrong, unit = '') =>
-    ({topic, prompt, hint, explanation, key, wrong, unit});
+  const card = (topic, prompt, hint, explanation, key, wrong, unit = '', figure = null) =>
+    ({topic, prompt, hint, explanation, key, wrong, unit, ...(figure ? {figure} : {})});
+
+  // 可选题图字段 figure：{view:[x,y,w,h] 或 [w,h], label, caption, items:[...]}。
+  // items 支持 line / polyline / polygon / rect / circle / dot / text；公共样式键为 stroke、fill、width、dashed。
+  const FIG_COLORS = {ink:'#5b3015', line:'#6a3a1c', green:'#6fb43e', leaf:'#c9e88a', paper:'#fff8de', yellow:'#ffd166', coral:'#ef6a52', blue:'#4aa7d8', white:'#fffdf3'};
+  const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function figureNumber(v) {
+    const n = Number(v);
+    return Number.isFinite(n) ? String(+n.toFixed(2)) : null;
+  }
+  function figureColor(value, fallback) {
+    if (value === 'none') return 'none';
+    if (typeof value === 'string') {
+      if (Object.prototype.hasOwnProperty.call(FIG_COLORS, value)) return FIG_COLORS[value];
+      if (/^#[0-9a-f]{3,8}$/i.test(value)) return value;
+    }
+    return fallback;
+  }
+  function figureStroke(item, fill) {
+    const width = Number.isFinite(Number(item.width)) && Number(item.width) > 0 ? Number(item.width) : 2.4;
+    const dash = item.dashed ? ` stroke-dasharray="${figureNumber(width*1.4)} ${figureNumber(width*1.1)}"` : '';
+    return `fill="${fill === undefined ? figureColor(item.fill, 'none') : fill}" stroke="${figureColor(item.stroke, FIG_COLORS.line)}" stroke-width="${figureNumber(width)}"${dash} stroke-linecap="round" stroke-linejoin="round"`;
+  }
+  function renderFigure(figure) {
+    if (!figure || typeof figure !== 'object' || !Array.isArray(figure.items)) return '';
+    const rawView = Array.isArray(figure.view) ? figure.view.map(Number) : [];
+    const view = rawView.length === 4 ? rawView : rawView.length === 2 ? [0, 0, ...rawView] : [0, 0, 240, 160];
+    if (view.some(v => !Number.isFinite(v)) || view[2] <= 0 || view[3] <= 0) return '';
+    const parts = [];
+    for (const item of figure.items) {
+      if (!item || typeof item !== 'object') continue;
+      if (item.type === 'line') {
+        const pts = [item.x1, item.y1, item.x2, item.y2].map(figureNumber);
+        if (pts.includes(null)) continue;
+        parts.push(`<line x1="${pts[0]}" y1="${pts[1]}" x2="${pts[2]}" y2="${pts[3]}" ${figureStroke(item)}/>`);
+      } else if (item.type === 'polyline' || item.type === 'polygon') {
+        if (!Array.isArray(item.points)) continue;
+        const pts = item.points.map(p => Array.isArray(p) ? [figureNumber(p[0]), figureNumber(p[1])] : null)
+          .filter(p => p && !p.includes(null));
+        if (pts.length < 2) continue;
+        const closed = item.type === 'polygon' || !!item.closed;
+        const fill = figureColor(item.fill, closed ? FIG_COLORS.leaf : 'none');
+        parts.push(`<${closed ? 'polygon' : 'polyline'} points="${pts.map(p => p.join(',')).join(' ')}" ${figureStroke(item, fill)}/>`);
+      } else if (item.type === 'rect') {
+        const x = figureNumber(item.x), y = figureNumber(item.y), w = figureNumber(item.w), h = figureNumber(item.h);
+        if ([x, y, w, h].includes(null) || Number(item.w) < 0 || Number(item.h) < 0) continue;
+        const rx = Number(item.rx) > 0 ? ` rx="${figureNumber(item.rx)}"` : '';
+        parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}"${rx} ${figureStroke(item, figureColor(item.fill, FIG_COLORS.paper))}/>`);
+      } else if (item.type === 'circle') {
+        const cx = figureNumber(item.cx), cy = figureNumber(item.cy), r = figureNumber(item.r);
+        if ([cx, cy, r].includes(null) || Number(item.r) < 0) continue;
+        parts.push(`<circle cx="${cx}" cy="${cy}" r="${r}" ${figureStroke(item)}/>`);
+      } else if (item.type === 'dot') {
+        const cx = figureNumber(item.cx ?? item.x), cy = figureNumber(item.cy ?? item.y);
+        const r = figureNumber(item.r === undefined ? 2.6 : item.r);
+        if ([cx, cy, r].includes(null) || (item.r !== undefined && Number(item.r) < 0)) continue;
+        parts.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${figureColor(item.fill, FIG_COLORS.ink)}"/>`);
+      } else if (item.type === 'text') {
+        const x = figureNumber(item.x), y = figureNumber(item.y), size = figureNumber(item.size === undefined ? 10 : item.size);
+        if ([x, y, size].includes(null) || item.text === undefined || item.text === null) continue;
+        const anchor = ['start', 'middle', 'end'].includes(item.anchor) ? item.anchor : 'middle';
+        const weight = item.bold || item.weight === 'bold' ? ' font-weight="700"' : '';
+        parts.push(`<text x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}" fill="${figureColor(item.fill, FIG_COLORS.ink)}" stroke="none"${weight}>${escapeHtml(item.text)}</text>`);
+      }
+    }
+    if (!parts.length) return '';
+    const caption = figure.caption ? `<figcaption>${escapeHtml(figure.caption)}</figcaption>` : '';
+    return `<figure class="q-figure"><svg viewBox="${view.map(v => figureNumber(v)).join(' ')}" role="img" aria-label="${escapeHtml(figure.label || '题目配图')}" focusable="false">${parts.join('')}</svg>${caption}</figure>`;
+  }
+
+  // 竖式谜只从唯一解模板中抽题：□b × k = c□e，给定 b、k、c、e 时首位只有一种填法。
+  const vertical = (() => {
+    const list = [];
+    for (let k = 3; k <= 9; k++) for (let b = 1; b <= 9; b++)
+      for (let c = 1; c <= 9; c++) for (let e = 0; e <= 9; e++) {
+        const sols = [];
+        for (let a = 1; a <= 9; a++) {
+          const p = (10 * a + b) * k;
+          if (Math.floor(p / 100) === c && p % 10 === e) sols.push(a);
+        }
+        if (sols.length === 1) list.push([b, k, c, e, sols[0]]);
+      }
+    return list;
+  })();
 
   // d 是难度，n(a,b) 取闭区间内的整数。每类题的首选干扰项来自常见误解。
   const forms = {
@@ -56,7 +139,7 @@
       const skip = d ? n(2,7) : 0, each = d===2 ? n(2,4) : 1;
       const k = n(6,19+d*4), pos = skip*each+k, index = (pos-1)%size;
       const obj = pick(['彩珠','彩球','彩灯']);
-      return card('彩虹长队', `一排${obj}按${colors.join('、')}的顺序反复排列，从${colors[0]}开始。${skip?`先从开头拿走 ${skip} 组，每组 ${each} 个。`:''}从余下的开头数，第 ${k} 个是什么颜色？`,
+      return card('彩虹长队', `一排${obj}按${colors.join('、')}的顺序反复排列，从${colors[0]}开始。${skip?`先从开头拿走 ${skip*each} 个。`:''}从余下的开头数，第 ${k} 个是什么颜色？`,
         '想想它在最初的队伍中排第几，再按重复的一小段来分组。',
         `原来排第 ${pos}。每 ${size} 个一轮，前面有 ${Math.floor((pos-1)/size)} 整轮，它是下一轮第 ${index+1} 个，所以是${colors[index]}色。`,
         colors[index]+'色',colors.map(c=>c+'色'));
@@ -86,7 +169,7 @@
       let y=x;
       for(let i=0;i<times;i++) y=2*y-a;
       const obj=pick(['蘑菇','松果','花苞']);
-      return card('月光宝篮', `每夜篮中${obj}的数量变为两倍，每天一早拿走 ${a} 个。这样过了 ${times} 夜，最后一次拿走后还有 ${y} 个。第一夜前有几个？`,
+      return card('月光宝篮', `每夜篮中${obj}的数量变为两倍，随后在早晨拿走 ${a} 个。这样经过 ${times} 夜，最后一次拿完后还有 ${y} 个。第一夜前有几个？`,
         '从最后的数量往回走，先撤销早晨的动作，再撤销夜晚的变化。',
         `每次倒推都要先加回 ${a}，再除以 2。倒推 ${times} 次的数量变化是 ${[y,...range(times).map(i=>a+(y-a)/2**(i+1))].join(' → ')}。`,
         x,[x+a, x+1, x-1, x+b, x*2, x+a+1],' 个');
@@ -125,7 +208,7 @@
       const t=1+d, w=n(2*t+2,2*t+7), h=n(w+1,w+6);
       const inner=(w-2*t)*(h-2*t), v=w*h-inner;
       const obj=pick(['地砖','花盆','彩灯']);
-      return card('换新计划', `${obj}排成长方阵，${h} 行，每行 ${w} 个。把最外侧连续 ${t} 圈的${obj}全部换掉，共要换几个？`,
+      return card('换新计划', `${obj}排成长方阵，${h} 行，每行 ${w} 个。把最外侧连续 ${t} 圈（每圈指紧贴外边的一层）的${obj}全部换掉，共要换几个？`,
         '不妨反过来，先找出中间完全不需要更换的长方阵。',
         `两侧各去掉 ${t} 层，内圈剩 ${h-2*t} 行，每行 ${w-2*t} 个。总数 ${h*w} 减去 ${inner}，要换 ${v} 个。`,
         v,[inner,(h+w)*2*t,(h+w-2)*2*t,v-4,v+4,v+2],' 个');
@@ -163,7 +246,7 @@
     统筹安排({d,n,pick}) {
       const cap=2+d, count=cap*n(1,3)+n(1,cap-1), time=n(2,5+d);
       const turns=Math.ceil(2*count/cap), v=turns*time, obj=pick(['松饼','豆饼','玉米饼']);
-      return card('双面烘烤', `有 ${count} 张${obj}，每张两面都要烤。每轮 ${time} 分钟，每张最多烤一面，炉子每轮最多放 ${cap} 张。每轮后可换饼，最少用几分钟？`,
+      return card('双面烘烤', `有 ${count} 张${obj}，每张两面都要烤。每轮 ${time} 分钟，每轮中每张饼最多烤一面，炉子每轮最多放 ${cap} 张。每轮后可换饼，最少用几分钟？`,
         '按要烤的总面数计算最少轮数。把饼编号，试着轮流放入。',
         `共 ${2*count} 面，至少要 ${turns} 轮。把编号从头到尾写两遍，按每 ${cap} 个一轮分开，同轮不会重复，刚好 ${v} 分钟。`,
         v,[Math.ceil(count/cap)*2*time,(turns-1)*time,v+time,count*2*time,v+1,turns],' 分钟');
@@ -209,7 +292,7 @@
 
     共边建模({d,n,pick}) {
       const sides=n(4,7), x=n(3,8+4*d), length=n(11,36), sticks=(sides-1)*x+1;
-      return card('花架工坊', `${pick(['木匠','园丁','小熊'])}用每根长 ${length/10} 米的木棒搭一排正${'〇一二三四五六七'[sides]}边形花架。每边用一根，每添一个只共用前一个的一条边。共用木棒 ${length*sticks/10} 米，搭了几个？`,
+      return card('花架工坊', `${pick(['木匠','园丁','小熊'])}用每根长 ${length/10} 米的木棒搭一排正${'〇一二三四五六七'[sides]}边形花架。每边用一根，每添一个只与前一个共用一条边。一共用去 ${length*sticks/10} 米长的木棒，搭了几个？`,
         '先求木棒根数。第一个花架用几根，后面每个又要添几根？',
         `共用 ${sticks} 根。第一个占 ${sides} 根，后面每个添 ${sides-1} 根。剩下的 ${sticks-sides} 根可添 ${x-1} 个，一共有 ${x} 个。`,
         x,[x-1,x+1,Math.ceil(sticks/sides),x+2,x-2,sticks],' 个');
@@ -321,7 +404,7 @@
       const x=n(3,3+d), y=n(2,3+d), a=n(1,x-1), b=n(1,y-1);
       const ways=(w,h)=>{let v=1;for(let i=1;i<=h;i++)v=v*(w+i)/i;return v;};
       const all=ways(x,y), before=ways(a,b), after=ways(x-a,y-b), v=all-before*after;
-      return card('封闭路口', `到${pick(['花园','树屋','营地'])}要向右走 ${x} 格、向上走 ${y} 格，只许右移或上移。起点向右 ${a} 格再向上 ${b} 格的路口被封。还有几种路线？`,
+      return card('封闭路口', `在方格路网上，从起点到${pick(['花园','树屋','营地'])}要沿格线向右走 ${x} 段、向上走 ${y} 段，只许向右或向上。从起点先向右 ${a} 段、再向上 ${b} 段到达的路口封闭。还有几种路线？`,
         '给起点写上 1，封闭处写 0。每个路口的走法由哪两个方向合过来？',
         `逐格把左边和下边的路线数相加。也可从全部 ${all} 条中，减去经封闭点的 ${before} × ${after} 条，剩 ${v} 条。`,
         v,[all,before*after,all-before-after,v+1,v-1,v+2],' 种');
@@ -340,25 +423,321 @@
       const a=n(3,8+d), b=n(3,8+d), c=n(3,8+d), ab=n(2,6), ac=n(2,6), bc=n(2,6), all=n(1,d+3);
       const one=a+b+c, two=ab+ac+bc, counts=[a+ab+ac+all,b+ab+bc+all,c+bc+ac+all];
       const pairs=[ab+all,ac+all,bc+all], total=one+two+all, v=[total,two,one][d];
-      return card(pick(['森林社团','兴趣小组']), `甲、乙、丙三组各有 ${counts.join('、')} 人。甲乙、甲丙、乙丙都参加的各有 ${pairs.join('、')} 人，均含三组都参加的 ${all} 人。${['至少参加一组','恰好参加两组','只参加一组'][d]}的有几人？`,
+      return card(pick(['森林社团','兴趣小组']), `甲、乙、丙三组各有 ${counts.join('、')} 人。同时参加甲乙、甲丙、乙丙两组的各有 ${pairs.join('、')} 人，均含三组都参加的 ${all} 人。${['至少参加一组','恰好参加两组','只参加一组'][d]}的有几人？`,
         '先把三组都参加的人单独放出来。每一对重叠中，还剩多少人？',
         `两两重叠之和为 ${sum(pairs)}，扣掉三次 ${all} 得恰好两组 ${two} 人。总人次 ${sum(counts)} 减 ${two} × 2 和 ${all} × 3，得只参加一组 ${one} 人。共 ${total} 人。`,
         v,[total,two,one,sum(pairs),sum(counts)-sum(pairs),v+all,v+1],' 人');
+    },
+
+    和差问题({d,n,pick}) {
+      if (d===0) {
+        const small=n(6,20), diff=2*n(1,8), total=2*small+diff;
+        const obj=pick(['苹果','橙子','梨','桃子']);
+        return card('和差问题', `甲、乙两筐${obj}共 ${total} 个，甲筐比乙筐多 ${diff} 个。乙筐有几个？`,
+          '把甲筐多出的先拿走，剩下的两份就一样多。',
+          `从总数去掉多出的 ${diff} 个，剩 ${total-diff} 个正好是乙的 2 份，乙有 ${small} 个。`,
+          small,[small+diff,Math.round(total/2),total-diff,small+1,small-1],' 个');
+      }
+      if (d===1) {
+        const width=n(5,15), diff=2*n(1,6), length=width+diff, around=2*(width+length);
+        return card('和差问题', `长方形周长 ${around} 厘米，长比宽多 ${diff} 厘米。宽是多少厘米？`,
+          '周长先除以 2，得到长与宽的和，再用和差方法。',
+          `长与宽的和是 ${around}÷2=${around/2} 厘米，宽是（${around/2}−${diff}）÷2=${width} 厘米。`,
+          width,[length,around/2,width+diff+1,width+2,diff],' 厘米');
+      }
+      const e=n(6,15), a=n(5,14), c=n(5,14), total=a+e+c, first=a+e, second=e+c;
+      return card('和差问题', `三个盒子共装 ${total} 颗糖，甲、乙两盒共 ${first} 颗，乙、丙两盒共 ${second} 颗。乙盒有多少颗？`,
+        '把两个“两盒之和”相加，哪一盒被多算了一次？',
+        `甲、乙加乙、丙共 ${first+second} 颗，比三盒总数 ${total} 颗多出的 ${e} 颗就是乙盒。`,
+        e,[a,c,a+c,e+1,e-1],' 颗');
+    },
+
+    和倍差倍({d,n,pick}) {
+      if (d===0) {
+        const small=n(4,12), k=n(2,4), total=small*(k+1);
+        const [obj,u]=pick([['贴纸','张'],['糖果','颗'],['花籽','粒'],['橡果','颗']]);
+        return card('和倍差倍', `哥哥和妹妹共有 ${total} ${u}${obj}，哥哥是妹妹的 ${k} 倍。妹妹有几${u}？`,
+          '把妹妹的看作 1 份，哥哥是几份？一共是几份？',
+          `妹妹是 1 份，哥哥是 ${k} 份，共 ${k+1} 份。${total}÷${k+1}=${small} ${u}。`,
+          small,[small*k,Math.round(total/2),small+1,k],' '+u);
+      }
+      if (d===1) {
+        const small=n(4,12), k=n(3,5), diff=small*(k-1);
+        const [a,b]=pick([['梨树','桃树'],['松树','柏树'],['柳树','杨树']]);
+        return card('和倍差倍', `${a}比${b}多 ${diff} 棵，${a}是${b}的 ${k} 倍。${b}有几棵？`,
+          '多出的棵数对应几份？先求出 1 份是多少。',
+          `${a}比${b}多 ${k-1} 份，正好是 ${diff} 棵，1 份是 ${small} 棵。`,
+          small,[small*k,small+diff,small+1,small-1,diff],' 棵');
+      }
+      const small=n(4,12), [a,b]=pick([[2,3],[2,4],[3,4]]), total=small*(1+a+b);
+      return card('和倍差倍', `小鹿、小兔和小熊共有 ${total} 颗松果。小鹿是小兔的 ${a} 倍，小熊是小兔的 ${b} 倍。小兔有多少颗？`,
+        '把小兔的松果看作 1 份，另外两只各占几份？',
+        `小兔是 1 份，三只共 ${1+a+b} 份。${total}÷${1+a+b}=${small} 颗。`,
+        small,[small*a,small*b,Math.round(total/2),small+1,small-1],' 颗');
+    },
+
+    年龄问题({d,n,pick}) {
+      if (d===0) {
+        const young=n(4,9), diff=n(3,7), years=n(2,6);
+        return card('年龄问题', `今年姐姐 ${young+diff} 岁，妹妹 ${young} 岁。${years} 年后姐姐比妹妹大几岁？`,
+          '两人同时长大，年龄差会变吗？',
+          `年龄差始终不变，今年相差 ${young+diff}−${young}=${diff} 岁，${years} 年后还是 ${diff} 岁。`,
+          diff,[diff+years,diff-years,diff+1,diff+2],' 岁');
+      }
+      if (d===1) {
+        const child=n(5,9), k=pick([3,4]), years=n(2,8), final=child+years;
+        const mother=child+final*(k-1);
+        return card('年龄问题', `今年妈妈 ${mother} 岁，女儿 ${child} 岁。几年后妈妈的年龄正好是女儿的 ${k} 倍？`,
+          '年龄差不变。倍数关系里，差对应几份？',
+          `两人相差 ${mother-child} 岁。${k} 倍时女儿是差 ÷ ${k-1} = ${final} 岁，还要 ${years} 年。`,
+          years,[mother-child,final,years+1,years+2,years-1],' 年');
+      }
+      const then=n(5,9), k=pick([4,5]), ago=n(2,6), now=then+ago, total=(k+1)*then+2*ago;
+      return card('年龄问题', `今年父子年龄和是 ${total} 岁，${ago} 年前父亲的年龄是儿子的 ${k} 倍。今年儿子几岁？`,
+        `先去掉两人各自减少的岁数，求出 ${ago} 年前的年龄和。`,
+        `${ago} 年前年龄和是 ${total-2*ago} 岁，儿子是 ${then} 岁，今年 ${now} 岁。`,
+        now,[then,now+1,now-1,then+2*ago,k*then],' 岁');
+    },
+
+    植树问题({d,n,pick}) {
+      const gap=n(3,8);
+      if (d===0) {
+        const count=n(4,12), length=gap*count;
+        return card('植树问题', `一条小路长 ${length} 米，每隔 ${gap} 米栽一棵树，两端都栽，共栽几棵？`,
+          '先算有多少个间隔。两端都栽时，棵数比间隔数多几？',
+          `${length}÷${gap}=${count} 个间隔，两端都栽，棵数比间隔数多 1，共 ${count+1} 棵。`,
+          count+1,[count,count+2,count-1,length],' 棵');
+      }
+      if (d===1) {
+        const count=n(5,12), length=gap*count;
+        return card('植树问题', `圆形花坛周长 ${length} 米，每隔 ${gap} 米栽一棵月季，一共要栽几棵？`,
+          '围成一圈时，第一棵和最后一棵会重合。棵数和间隔数是什么关系？',
+          `一圈有 ${length}÷${gap}=${count} 个间隔。首尾相接，棵数和间隔数同样多，共 ${count} 棵。`,
+          count,[count-1,count+1,count+2,gap],' 棵');
+      }
+      const count=n(5,12), length=gap*count;
+      return card('植树问题', `在长 ${length} 米的路两侧每隔 ${gap} 米插一面彩旗，两端都不插，一共插几面？`,
+        '每侧有几个间隔？两端都不插，每侧比间隔数少几？',
+        `每侧有 ${length}÷${gap}=${count} 个间隔，少 1 面是 ${count-1} 面，两侧共 ${2*(count-1)} 面。`,
+        2*(count-1),[count*2,(count+1)*2,count-1,2*count-1],' 面');
+    },
+
+    鸡兔同笼({d,n,pick}) {
+      if (d===0) {
+        const heads=n(8,15), rabbits=n(2,heads-3), legs=2*heads+2*rabbits;
+        return card('鸡兔同笼', `鸡和兔关在同一个笼子里，共 ${heads} 只，共有 ${legs} 条腿。兔有几只？`,
+          '假设全是鸡，腿会少多少？每换一只兔多几条腿？',
+          `全当鸡有 ${2*heads} 条腿，少了 ${legs-2*heads} 条。每只兔比鸡多 2 条，兔有 ${rabbits} 只。`,
+          rabbits,[heads-rabbits,rabbits+1,rabbits-1,rabbits+2,Math.round(heads/2)],' 只');
+      }
+      if (d===1) {
+        const heads=n(15,40), rabbits=n(3,Math.floor(heads/2)), chickens=heads-rabbits, legs=2*chickens+4*rabbits;
+        return card('鸡兔同笼', `农场里鸡和兔共 ${heads} 只，一共有 ${legs} 条腿。鸡有几只？`,
+          '先假设全是兔，腿会多出多少？每换一只鸡少几条腿？',
+          `全当兔有 ${4*heads} 条腿，多了 ${4*heads-legs} 条。每只鸡比兔少 2 条，鸡有 ${chickens} 只。`,
+          chickens,[rabbits,chickens+1,chickens-1,chickens+2],' 只');
+      }
+      const total=n(10,22), trikes=n(3,total-4), cars=total-trikes, wheels=4*cars+3*trikes;
+      return card('鸡兔同笼', `停车场有小汽车和三轮车共 ${total} 辆，共有 ${wheels} 个轮子。三轮车有几辆？`,
+        '假设全是四轮小汽车，轮子会多出几个？换一辆三轮车少几个？',
+        `全当小汽车有 ${4*total} 个轮子，多了 ${4*total-wheels} 个。每辆三轮车少 1 个，三轮车有 ${trikes} 辆。`,
+        trikes,[cars,trikes+1,trikes-1,trikes+2],' 辆');
+    },
+
+    相遇追及({d,n,pick}) {
+      if (d===0) {
+        const t=n(2,8), a=n(4,8)*10, b=n(3,7)*10, dist=t*(a+b);
+        return card('相遇追及', `小明和小红从相距 ${dist} 米的两地同时出发相向而行，小明每分钟走 ${a} 米，小红每分钟走 ${b} 米。几分钟后相遇？`,
+          '两人越走越近。每分钟一共靠近多少米？',
+          `两人每分钟共走 ${a}+${b}=${a+b} 米。${dist}÷${a+b}=${t} 分钟。`,
+          t,[Math.round(dist/a*100)/100,t+1,t+2,t-1,a+b],' 分钟');
+      }
+      if (d===1) {
+        const v1=pick([40,60]), gap=pick([10,20]), v2=v1+gap, lead=n(2,4), t=v1*lead/gap;
+        return card('相遇追及', `弟弟以每分钟 ${v1} 米先走 ${lead} 分钟，哥哥从同地以每分钟 ${v2} 米去追。哥哥出发后几分钟追上弟弟？`,
+          '先算弟弟领先多少米。哥哥每分钟能追近多少米？',
+          `弟弟领先 ${v1}×${lead}=${v1*lead} 米。哥哥每分钟追近 ${gap} 米，要 ${t} 分钟。`,
+          t,[lead,t+1,t+2,gap,t-1],' 分钟');
+      }
+      const a=n(4,7)*10, b=n(3,6)*10, gap=n(2,5)*10, t=n(2,6), dist=t*(a+b)+gap;
+      return card('相遇追及', `两地相距 ${dist} 千米，甲车每小时行 ${a} 千米，乙车每小时行 ${b} 千米。两车同时从两地相向开出，几小时后还相距 ${gap} 千米？`,
+        '还相距一段路，说明两车已经合走了多少千米？',
+        `两车共走了 ${dist}−${gap}=${t*(a+b)} 千米，每小时合走 ${a+b} 千米，用时 ${t} 小时。`,
+        t,[Math.round(dist/(a+b)*100)/100,t+1,t+2,t-1,Math.round((dist+gap)/(a+b)*100)/100],' 小时');
+    },
+
+    浓度配比({d,n,pick}) {
+      const [solute,liquid]=pick([['糖','糖水'],['盐','盐水']]);
+      if (d===0) {
+        const total=pick([100,200]), p=pick([10,15,20,25]), s=total*p/100, w=total-s;
+        return card('浓度配比', `把 ${s} 克${solute}放进 ${w} 克水中，得到的${liquid}浓度是多少？`,
+          '浓度是溶质占溶液（溶质加水）的百分比，不是除以水的质量。',
+          `${liquid}共 ${total} 克，其中${solute} ${s} 克，浓度 ${s}÷${total}=${p}%。`,
+          p,[Math.round(100*s/w),p*2,p+5,p-5,p+10],'%');
+      }
+      if (d===1) {
+        const [w,p,add]=pick([[200,10,50],[200,15,50],[200,15,100],[200,20,50],[300,20,100],[400,10,100],[400,15,100],[400,20,100]]);
+        const sugar=w*p/100, v=sugar*100/(w+add);
+        return card('浓度配比', `有 ${w} 克浓度为 ${p}% 的${liquid}，再加入 ${add} 克水后，浓度是多少？`,
+          '加的是水，溶质的质量没有变。先算溶质有多少克。',
+          `原来含${solute} ${w}×${p}%=${sugar} 克。加水后共 ${w+add} 克，浓度 ${sugar}÷${w+add}=${v}%。`,
+          v,[p,Math.round(v/2),v+2,v-2,v+5],'%');
+      }
+      const [w,p,q]=pick([[150,20,15],[300,20,15],[100,20,10],[200,20,10],[300,20,10],[120,25,15],[240,25,15],[80,25,10],[160,25,10],[80,25,20],[160,25,20],[240,25,20]]);
+      const salt=w*p/100, target=w*p/q, add=target-w;
+      return card('浓度配比', `有 ${w} 克浓度 ${p}% 的${liquid}，要加水多少克，才能使浓度变成 ${q}%？`,
+        '加水时溶质不变。先求溶质有多少克，再求新浓度下溶液应有多少克。',
+        `含${solute} ${salt} 克。${q}% 时${liquid}应有 ${salt}÷${q}%=${target} 克，需加水 ${add} 克。`,
+        add,[add+10,add-10,add*2,Math.round(add/2),salt],' 克');
+    },
+
+    最值问题({d,n,pick}) {
+      if (d===0) {
+        const side=n(6,12), around=4*side;
+        return card('最值问题', `用长 ${around} 米的篱笆围成长方形或正方形菜地，边长都是整米数，面积最大是多少平方米？`,
+          '长与宽的和是固定的。和不变时，长和宽越接近，面积越大。',
+          `长与宽的和是 ${around}÷2=${2*side} 米，相等时都是 ${side} 米，面积最大 ${side*side} 平方米。`,
+          side*side,[(side+1)**2,(side-1)**2,side*2,side*side+side,around],' 平方米');
+      }
+      if (d===1) {
+        const half=n(8,20), total=2*half, v=half*half;
+        return card('最值问题', `两个整数的和是 ${total}，它们的积最大是多少？`,
+          '两个数越接近，积越大；相等时积最大。',
+          `把 ${total} 平均分成 ${half} 和 ${half}，积最大，是 ${half}×${half}=${v}。`,
+          v,[v-1,v+1,v+2,total*2,half],'');
+      }
+      const product=pick([36,48,54,56,60,63,64,72,80,84,96]);
+      let best=[1,product], v=product+1;
+      for(let a=1;a*a<=product;a++) if(product%a===0 && a+product/a<v){v=a+product/a;best=[a,product/a];}
+      return card('最值问题', `两个正整数的积是 ${product}，它们的和最小是多少？`,
+        '把积拆成两个因数。两个因数越接近，和越小。',
+        `把 ${product} 拆成最接近的两个因数 ${best[0]}×${best[1]}，和最小是 ${v}。`,
+        v,[v+1,v+2,v-1,Math.round(product/2)+2,8],'');
+    },
+
+    找次品({d,n,pick}) {
+      if (d<2) {
+        let shown, count;
+        if (d===0) {
+          const [whole,item]=pick([['零件','次品'],['小球','小球'],['纽扣','纽扣']]);
+          count=n(4,9);
+          shown=`${count} 个外表相同的${whole}中有 1 个${item}稍轻，用天平至少称几次一定能找出它？`;
+        } else {
+          const [u,obj]=pick([['盒','糖果'],['袋','饼干'],['瓶','果汁']]);
+          count=n(10,26);
+          shown=`${count} ${u}${obj}中有 1 ${u}稍轻，用天平至少称几次才能保证找出这${u}？`;
+        }
+        let k=1; while(3**k<count) k++;
+        return card('找次品', shown,
+          '每次把待测物品尽量平均分成 3 份去称。',
+          `每次分 3 份。${count} 比 ${3**(k-1)} 多，不超过 ${3**k}，至少称 ${k} 次。`,
+          k,[k+1,k-1,k+2,k+3],' 次');
+      }
+      const times=n(2,4), v=3**times;
+      return card('找次品', `用天平称 ${times} 次，最多能从多少个外观相同的零件中找出 1 个较轻的次品？`,
+        '每次称量有左重、右重、一样三种结果。倒着想能分成几份。',
+        `每次最多把范围分成 3 份，${times} 次最多从 3 的 ${times} 次方找出，即 ${v} 个。`,
+        v,[v-1,v+1,3*times,3**(times-1),v+2],' 个');
+    },
+
+    竖式谜({d,n,pick}) {
+      if (d===0) {
+        const tens=n(1,4), digit=n(1,8), add=n(5,9), total=10*tens+digit+add;
+        return card('竖式谜', `在□里填数字，使 ${tens}□ + ${add} = ${total} 成立。□是几？`,
+          `先把 ${tens}□ 看成一个两位数，用和减去加数，再看个位。`,
+          `${tens}□ = ${total}−${add}=${10*tens+digit}，所以 □ 是 ${digit}。`,
+          digit,range(9).map(i=>i+1).filter(v=>v!==digit),'');
+      }
+      if (d===1) {
+        const [digit,k,lead]=pick([[5,3,1],[5,5,2],[2,6,1],[4,6,2],[6,6,3],[8,6,4],[5,7,3],[5,9,4]]);
+        return card('竖式谜', `在□里填相同的数字，使 □ × ${k} = ${lead}□ 成立。□是几？`,
+          '把算式写成 □×倍数 = 几十加 □，再解出 □。',
+          `□ × ${k} = ${lead*10} + □，解得 □ = ${digit}。`,
+          digit,range(9).map(i=>i+1).filter(v=>v!==digit),'');
+      }
+      const [b,k,c,e,a]=pick(vertical);
+      return card('竖式谜', `在□里填数字，使 □${b} × ${k} = ${c}□${e} 成立，第一个□是几？`,
+        '先估一估第一个□是几，再用乘积的百位和个位检验。',
+        `因为 ${10*a+b} × ${k} = ${(10*a+b)*k}，所以第一个□填 ${a}。`,
+        a,range(9).map(i=>i+1).filter(v=>v!==a),'');
+    },
+
+    握手排队({d,n,pick}) {
+      if (d===0) {
+        const count=n(4,8), v=count*(count-1)/2;
+        return card('握手排队', `${count} 个小朋友每两人握一次手，一共要握几次手？`,
+          '每个人要和其余几人握手？这样数会把每次握手重复算几遍？',
+          `每人握 ${count-1} 次，共 ${count}×${count-1}÷2=${v} 次。`,
+          v,[count*(count-1),count,v+1,v-1],' 次');
+      }
+      if (d===1) {
+        const count=n(5,10), v=count*(count-1)/2, obj=pick(['球队','队伍']);
+        return card('握手排队', `${count} 支${obj}进行单循环比赛（每两队赛一场），一共要赛几场？`,
+          '和握手问题一样：每两队只赛一场，不分先后。',
+          `每队赛 ${count-1} 场，共 ${count}×${count-1}÷2=${v} 场。`,
+          v,[count*(count-1),count,v+1,v-1],' 场');
+      }
+      if (pick([0,1])===0) {
+        const count=pick([4,5]), all=count===4?24:120, left=count===4?6:24, v=all-left;
+        return card('握手排队', `${count} 名同学站成一排照相，小华不能站在最左边，一共有几种站法？`,
+          '先算全部站法，再减去小华站在最左边的站法。',
+          `${count} 人全排列有 ${all} 种，小华固定在最左有 ${left} 种，还剩 ${v} 种。`,
+          v,[all,left,v+6,v-6,count*2],' 种');
+      }
+      const boys=n(3,5), girls=n(3,5), v=boys*girls;
+      return card('握手排队', `从 ${boys} 名男生和 ${girls} 名女生中各选 1 人参加比赛，有几种选法？`,
+        '选出的男生和女生是两步：先选谁，再选谁？',
+        `男生有 ${boys} 种选法，女生有 ${girls} 种，共 ${boys}×${girls}=${v} 种。`,
+        v,[boys+girls,boys+girls-1,v+1,v-1],' 种');
+    },
+
+    钟面角度({d,n,pick}) {
+      const h=n(1,11), m=d===0?0:d===1?30:pick([20,40]);
+      const raw=Math.abs(30*h+0.5*m-6*m), v=Math.min(raw,360-raw);
+      return card('钟面角度', d===0?`${h} 点整，钟面上时针和分针的夹角是多少度？`:`${h} 点 ${m} 分，钟面上时针和分针的夹角是多少度？`,
+        '分针每分钟走 6 度，时针每分钟走 0.5 度。分别算出它们的位置。',
+        `分针指向 ${6*m}°，时针在 ${30*h+0.5*m}°，相差 ${raw}°，取较小夹角 ${v}°。`,
+        v,[Math.abs(30*h-6*m)||v+15,v+15,v-15,v+30,360-v],'°');
+    },
+
+    日历推算({d,n,pick}) {
+      const days=['一','二','三','四','五','六','日'];
+      const start=pick(days), i=days.indexOf(start);
+      const wrong=ans=>[1,2,3,4,5,6].filter(j=>j!==ans).slice(0,5).map(j=>'星期'+days[(i+j)%7]);
+      if (d===0) {
+        const k=n(8,30), ans=k%7, end=days[(i+ans)%7];
+        return card('日历推算', `今天是星期${start}，再过 ${k} 天是星期几？`,
+          '每过 7 天，星期几就会重复一次。先看还剩几天。',
+          `${k} 天里去掉整周，余 ${ans} 天，从星期${start}往后数 ${ans} 天是星期${end}。`,
+          '星期'+end,wrong(ans),'');
+      }
+      if (d===1) {
+        const last=pick([28,29,30,31]), ans=(last-1)%7, end=days[(i+ans)%7];
+        return card('日历推算', `某月 1 日是星期${start}，这个月有 ${last} 天，最后一天是星期几？`,
+          '从 1 日到最后一天，一共经过了多少天？去整周后余几天？',
+          `经过 ${last-1} 天，余 ${ans} 天，从星期${start}往后数 ${ans} 天是星期${end}。`,
+          '星期'+end,wrong(ans),'');
+      }
+      const a=n(1,8), span=n(7,20), b=a+span, ans=span%7, end=days[(i+ans)%7];
+      return card('日历推算', `某月 ${a} 日是星期${start}，这个月 ${b} 日是星期几？`,
+        '先算两个日期相隔几天，每 7 天星期几重复一次。',
+        `${a} 日到 ${b} 日相隔 ${span} 天，余 ${ans} 天，${b} 日是星期${end}。`,
+        '星期'+end,wrong(ans),'');
     }
   };
 
-  // 一个关卡轮换四类题。奥数按初、中、高阶安排不同的策略和知识点。
+  // 一个关卡轮换四类题起步，新类型直接追加到对应学期的关卡池。奥数按初、中、高阶安排不同的策略和知识点。
   const levels = [
     ['等量代换 周期推理 移多补少 余数定位', '余数定位 逆向还原 极端情况 周期推理', '极端情况 逆向还原 等量代换 移多补少'],
-    ['间隔计数 移多补少 逆向还原 数位统计', '终点判断 余数定位 数位统计 间隔计数', '数位统计 终点判断 极端情况 逆向还原'],
-    ['分类枚举 余数定位 终点判断 周期推理', '方阵分层 数位统计 分类枚举 间隔计数', '方阵分层 分类枚举 逆向还原 极端情况'],
-    ['盈亏比较 间隔计数 方阵分层 分类枚举', '行程比较 终点判断 盈亏比较 数位统计', '统筹安排 盈亏比较 行程比较 极端情况'],
-    ['平均数还原 假设替换 三角形边界 盈亏比较', '三角形边界 分类枚举 统筹安排 行程比较', '假设替换 平均数还原 逆向还原 统筹安排'],
-    ['小数区间 平均数还原 假设替换 共边建模', '共边建模 水量守恒 盈亏比较 三角形边界', '水量守恒 小数区间 统筹安排 行程比较'],
-    ['公倍数筛选 分数筛选 共边建模 极端情况', '空间分类 三角形边界 公倍数筛选 方阵分层', '分数筛选 空间分类 公倍数筛选 统筹安排'],
-    ['分数倒推 比例变化 分数筛选 水量守恒', '百分数基准 比例变化 小数区间 空间分类', '比例变化 分数倒推 百分数基准 公倍数筛选'],
-    ['比例尺面积 排水体积 比例变化 百分数基准', '工程进度 排水体积 分数倒推 极端情况', '工程进度 比例尺面积 排水体积 百分数基准'],
-    ['必胜策略 极端情况 逆向还原 周期推理', '路径计数 盈亏比较 假设替换 统筹安排', '消长平衡 容斥计数 工程进度 分数倒推']
+    ['间隔计数 移多补少 逆向还原 数位统计', '终点判断 余数定位 数位统计 间隔计数 和倍差倍', '数位统计 终点判断 极端情况 逆向还原'],
+    ['分类枚举 余数定位 终点判断 周期推理 和差问题', '方阵分层 数位统计 分类枚举 间隔计数 和差问题 握手排队', '方阵分层 分类枚举 逆向还原 极端情况 和倍差倍 年龄问题 日历推算'],
+    ['盈亏比较 间隔计数 方阵分层 分类枚举 年龄问题', '行程比较 终点判断 盈亏比较 数位统计 竖式谜 钟面角度', '统筹安排 盈亏比较 行程比较 极端情况 相遇追及'],
+    ['平均数还原 假设替换 三角形边界 盈亏比较 竖式谜', '三角形边界 分类枚举 统筹安排 行程比较 鸡兔同笼 握手排队', '假设替换 平均数还原 逆向还原 统筹安排 鸡兔同笼 相遇追及 最值问题'],
+    ['小数区间 平均数还原 假设替换 共边建模 植树问题', '共边建模 水量守恒 盈亏比较 三角形边界 植树问题', '水量守恒 小数区间 统筹安排 行程比较 植树问题'],
+    ['公倍数筛选 分数筛选 共边建模 极端情况 找次品', '空间分类 三角形边界 公倍数筛选 方阵分层 找次品', '分数筛选 空间分类 公倍数筛选 统筹安排 最值问题'],
+    ['分数倒推 比例变化 分数筛选 水量守恒', '百分数基准 比例变化 小数区间 空间分类 浓度配比', '比例变化 分数倒推 百分数基准 公倍数筛选 浓度配比'],
+    ['比例尺面积 排水体积 比例变化 百分数基准', '工程进度 排水体积 分数倒推 极端情况 浓度配比', '工程进度 比例尺面积 排水体积 百分数基准'],
+    ['必胜策略 极端情况 逆向还原 周期推理 年龄问题 植树问题 握手排队', '路径计数 盈亏比较 假设替换 统筹安排 相遇追及 最值问题', '消长平衡 容斥计数 工程进度 分数倒推 浓度配比']
   ];
 
   function topics(chapter,stage) {
@@ -369,7 +748,7 @@
     const pool=topics(chapter,stage);
     const type=pool.includes(skill) ? skill : pool[seed%pool.length];
     const rng=random((seed ^ ((chapter+1)*10007) ^ ((stage+1)*70001) ^ (difficulty*132721)) >>> 0);
-    const {topic,prompt,hint,explanation,key,wrong,unit}=forms[type]({...rng,d:difficulty});
+    const {topic,prompt,hint,explanation,key,wrong,unit,figure}=forms[type]({...rng,d:difficulty});
     const correct=clean(key)+unit;
     const distractors=[];
     for (const value of wrong) {
@@ -383,8 +762,10 @@
       if (!distractors.includes(label)) distractors.push(label);
     }
     const choices=rng.shuffle([correct,...rng.shuffle(distractors.slice(0,5)).slice(0,3)]);
-    return {topic,prompt,choices,answer:choices.indexOf(correct),explanation,hint,skill:type};
+    const question={topic,prompt,choices,answer:choices.indexOf(correct),explanation,hint,skill:type};
+    if (figure) question.figure=figure;
+    return question;
   }
 
-  window.GardenGenerator={generate,topics};
+  window.GardenGenerator={generate,topics,renderFigure};
 })();

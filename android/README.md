@@ -1,57 +1,46 @@
-# 数学保卫战 · 安卓平板版（小米平板 7）
+# 数学保卫战 6.0 · 小米平板 7 安卓版
 
-把网页版完整封装成离线 Android 应用：横屏全屏、触屏操作、本地存档、没有广告和联网权限。游戏内容与网页版一致，仍由根目录的 HTML/CSS/JS 提供，安卓层只负责承载、全屏、返回键和触屏细节。
+[下载 APK](../dist/MathGarden-Pad7-v6.0.apk) · [30 关一览](../README.md#30-关一览) · [简版安装说明](../dist/安装说明.txt)
 
-- 安装包：[`dist/MathGarden-Pad7-v5.0.apk`](../dist/MathGarden-Pad7-v5.0.apk)（约 5.6 MiB）
-- 应用名：数学保卫战　包名：`com.mathgarden.pad`　版本：5.0.0（versionCode 5）
-- 支持：Android 8.0（API 26）及以上，无原生库，平板 / 手机通用
-- 适配目标：小米平板 7（11.2 英寸，3200 × 2136，3:2，144 Hz，HyperOS 2 / Android 15）
+- 应用名「数学保卫战」，包名 `com.mathgarden.pad`，版本 6.0.0（versionCode 6）。
+- 支持 Android 8.0（API 26）及以上，面向小米平板 7 的 3200 × 2136 横屏设计。应用内置所有游戏资源，不需要联网权限。
+- **升级请保留原应用，直接覆盖安装。** 本项目 3.0、4.0、5.0 的存档沿用原包名、签名、WebView 本地域名和存档键 `orchard-defense-v1`。卸载应用或清除应用数据会删除记录。
 
-![智慧游乐岛](../docs/v5/arcade.jpg)
+![数学大冒险营地](../docs/v6/camp.jpg)
 
 ## 安装到小米平板 7
 
-已安装本项目 3.0 或 4.0 时请保留旧应用，直接覆盖安装。5.0 沿用原包名、签名、WebView 本地域名和存档键。卸载会清除本地记录。
+### 从文件管理安装
 
-### 方式一：USB 调试安装（推荐）
+1. 将 `MathGarden-Pad7-v6.0.apk` 拷到平板的「下载」目录。
+2. 在「文件管理」中点开 APK，核对文件和应用名。首次安装按系统提示选择「安装」，已有本项目旧版选择「更新」。
+3. 从桌面打开「数学保卫战」。首次进入全屏时，如出现系统提示，点「知道了」即可。
 
-1. 平板打开「设置 → 关于本机」，连续点「OS 版本」开启开发者选项；在「设置 → 更多设置 → 开发者选项」里打开「USB 调试」和「USB 安装」。
-2. 用数据线连接电脑，在平板上允许这台电脑调试。
-3. 在电脑上执行：
+若提示签名冲突，请停止安装并核对原应用和新版 APK 的来源。保留旧应用，避免丢失存档。
+
+### 通过 USB 安装
+
+平板开启 USB 调试和 USB 安装并连接电脑，确认信任当前电脑后，在项目根目录执行以下命令。
 
 ```powershell
 adb devices
-adb install -r D:\demo\AI\math-garden\dist\MathGarden-Pad7-v5.0.apk
+adb install -r .\dist\MathGarden-Pad7-v6.0.apk
 ```
 
-### 方式二：拷贝 APK 到平板安装
+## 横屏触控与存档
 
-1. 把 `MathGarden-Pad7-v5.0.apk` 拷到平板的「下载」目录（数据线或网盘下载都可以）。
-2. 在「文件管理」里点开 APK，按提示允许「安装未知应用」。HyperOS 可能弹出安全检测或纯净模式提示，选择「继续安装 / 仍要安装」；如果被纯净模式拦住，按提示临时关闭后再装。
-3. 安装完成后桌面出现「数学保卫战」图标（绿底金边盾牌，里面有 + 和 ×），点开即玩。
+- **数学大冒险**　点地图角色直接开始任务，或点上方木牌选择关卡。苹果岛依次引水开花、装船、点亮灯塔。点筐再点船或直接拖放，点船上的筐可取回。火车关点圆形道岔切换轨道，再点「发车」。
+- **秘境**　同一座岛的三关各得至少一星，点地图上的「隐藏关」→「进入秘境」。每岛首次完成秘境额外获得 12 金币。
+- **领队与提示**　点营地「植物进化」选领队。含解谜等任务的关卡通关时，向导植物得 2 点经验，若领队不同则另得 1 点。4 点经验进化，12 点觉醒，分别能为每关提供一次或两次免费任务提示。普通提示每次少一星，通关至少一星。「撤销」和任务面板的「重来」不扣星，也不清除提示记录。
+- **经典路线**　点上方木牌 →「经典路线」→ 选择关卡，可玩原有的布阵、推理、奇遇和首领战。点「新冒险」切回。两条路线共享同一位置的最高星级，旧版星级继续计入秘境解锁。
+- **守园**　点植物卡再点空位，或直接拖放。点已种植物可收回。「提示」看思路，「重排」收回尚未守住的路上的卡。每守住一波，每张上阵卡给对应植物 1 点经验。领队技和植物技能每波各可用一次。
+- **其他模式**　「益智乐园」有 20 款小游戏，可独立选难度。「随机远征」从营地帆船进入，每岛四站，第一、三站后可选强化。选择第一站后自动保存。
+- **返回键**　从屏幕边缘内滑或点系统返回键。优先关闭可关闭的弹窗，自由挑战回乐园，主线回营地。再点「继续冒险」可接着玩。已在营地时，2.5 秒内连续返回两次退出。
+- **记录**　星级、金币、植物经验、伙伴等级、学习记录、远征进度和音效偏好保存在当前应用。未完成的主线对局仅在本次运行中保留。应用和网页版各自存档。
 
-> 首次进入全屏时，Android 可能弹一次系统提示「Viewing full screen / 全屏查看」，点「知道了 / Got it」后就不再出现。也可以用 `adb shell settings put secure immersive_mode_confirmations confirmed` 预先跳过。
-
-## 触屏怎么玩
-
-- **益智乐园**　左上角星星查看分区勋章，右上角进入每日挑战和数织图鉴。底部可切换难度，同屏的「双人对决」每局交换先手。
-- **触屏小游戏**　篱笆可点选格子、拖动角标或使用加减按钮。七巧花园支持拖放和点放，仓鼠搬家可滑动或点格移动。蜜蜂编程可单步执行，果汁调配师按整勺增减，宝石密码可点选宝石取回。
-
-- **多解布阵**　首次教学后进入 1-2。点小屋旁的「多解布阵」切换提示方向。出击前只用基础牌找齐两种打法，额外得 5 金币。
-- **植物进化**　营地选领队，4 点经验进化，12 点觉醒。左上角「领队技」和「植物技能」各有一次使用机会。
-- **随机远征**　营地点帆船，选第一站开始保存。每岛四站，第一站与第三站后可选强化。可随时回营地，再点「继续远征」。
-
-- **点选种植**：先点下方植物卡，再点某一路的空位；也可以按住植物卡直接拖到某一路。
-- **收回植物**：点已经种下的植物。安卓版在每个可收回的植物右上角常驻一个红色 **×** 提示（电脑上要鼠标悬停才出现）。
-- **查看算式 / 提示 / 重排 / 出击**：与网页版一致。点怪兽或闪电可看算式；左上「提示」看思路，「重排」收回尚未守住的路。
-- **返回**：全面屏手势从屏幕边缘向内滑（或三键导航的返回键）：
-  1. 有弹窗时，先关闭弹窗（答题、开箱、结算、选路等必须完成的弹窗不会被跳过）；
-  2. 自由挑战返回益智乐园，主线战斗或奇遇回营地，未完成的主线可点「继续冒险」；
-  3. 已在地图营地时，第一次提示「再按一次返回键退出」，2.5 秒内再按一次才退出应用。
-- **存档**：星星、金币、植物与伙伴等级、错题、练习记录、音效开关都保存在应用自己的本地存储里，关掉应用或重启平板不会丢。卸载应用或在系统设置里「清除数据」会清空存档。
-- **声音**：右上角喇叭按钮开关音效；音量用平板的媒体音量键。首次点击后才出声是正常现象。
-
-![多解布阵](../docs/v4/dual.jpg)
+| 引水开花 | 火车调度 | 甜品店 |
+|---|---|---|
+| ![水渠](../docs/v6/canal.jpg) | ![道岔](../docs/v6/rail.jpg) | ![订单](../docs/v6/shop.jpg) |
 
 ## 为小米平板 7 做的适配
 
@@ -72,7 +61,7 @@ adb install -r D:\demo\AI\math-garden\dist\MathGarden-Pad7-v5.0.apk
 |---|---|
 | ![益智乐园](../docs/v5/zone.jpg) | ![森林谜案](../docs/android/quiz.jpg) |
 
-| 奇遇路线 | 真假宝箱 | 天平寻宝（自由挑战） |
+| 经典路线的奇遇 | 真假宝箱 | 天平寻宝（自由挑战） |
 |---|---|---|
 | ![选路](../docs/android/routes.jpg) | ![真假宝箱](../docs/android/chests.jpg) | ![天平寻宝](../docs/android/playground.jpg) |
 
@@ -105,24 +94,24 @@ android/
 - 同步脚本（`tools/sync-web.cjs`）在拷贝网页时额外做两处调整：
   - `index.html`：加上 `pad-app` 类，追加 `pad.css`（放在所有 CSS 之后）和 `pad.js`（放在 `game.js` 之后）；
   - `src/journal.js`：把「数据仅保存在本浏览器」改成「数据仅保存在本设备」。
-- 根目录的 `index.html`、`src/`、`assets/` 是 5.0 唯一的网页版内容源。
+- 根目录的 `index.html`、`src/`、`assets/` 提供游戏内容。
 
 ## 修改网页后重新打包
 
 网页版是唯一内容源。改完根目录的 `index.html`、`src/` 或 `assets/` 后，先同步再打包：
 
 ```powershell
-cd D:\demo\AI\math-garden
+Set-Location D:\demo\AI\math-garden
 node android\tools\sync-web.cjs
 
 $env:JAVA_HOME = 'D:\Programs\Android\Android Studio\jbr'
 $env:ANDROID_HOME = 'D:\Android\Sdk'
-cd android
+Set-Location android
 D:\Android\gradle-dist\gradle-8.9\bin\gradle.bat --no-daemon assembleRelease
-Copy-Item app\build\outputs\apk\release\app-release.apk ..\dist\MathGarden-Pad7-v5.0.apk -Force
+Copy-Item app\build\outputs\apk\release\app-release.apk ..\dist\MathGarden-Pad7-v6.0.apk -Force
 ```
 
-- `sync-web.cjs` 会清空并重建 `android/app/src/main/assets/www`，注入失败（找不到锚点）会直接报错退出。
+- `sync-web.cjs` 会清空并重建 `android/app/src/main/assets/www`，脚本找不到注入位置时会报错。打包前请核对同步日志，确认没有跳过引用文件。
 - 只改 `pad-web/pad.css` 或 `pad.js` 也要重新执行同步。
 - 也可以直接用 Wrapper：`.\gradlew.bat assembleRelease`。首次会从 `services.gradle.org` 下载 Gradle 8.9；本机已解压在 `D:\Android\gradle-dist\gradle-8.9`，所以上面用了本地路径。
 - 构建环境：Android Gradle Plugin 8.7.3 + Gradle 8.9 + JDK 17 及以上（本机用 Android Studio 自带的 JBR 21）+ Android SDK Platform 35、Build-Tools 35.0.0。应用代码没有第三方依赖，Gradle 只需拉取 AGP 构建插件。
@@ -132,9 +121,9 @@ Copy-Item app\build\outputs\apk\release\app-release.apk ..\dist\MathGarden-Pad7-
 
 - 签名密钥：`keystore/math-garden-pad.jks`，别名 `mathgarden`，RSA 2048，PKCS12，有效期约 30 年；密码在 `keystore.properties`（也可用同名环境变量 `storeFile`、`storePassword`、`keyAlias`、`keyPassword` 覆盖）。
 - 这是给本机自用打包的本地演示密钥，不在应用商店上架。**请保留 `keystore/` 和 `keystore.properties`**：以后发布新版本必须用同一个密钥签名，才能直接覆盖安装并保留存档；换了密钥需要先卸载旧版，存档会丢。
-- 当前 APK 使用 v2 签名方案，`apksigner verify` 通过。
+- 可用 Android SDK Build Tools 的 `apksigner verify --print-certs` 分别查看新版和旧版 APK 的签名证书，核对证书摘要是否一致。
 
-## 测试记录
+## 历史版本测试记录
 
 ### 5.0
 
@@ -166,11 +155,11 @@ Copy-Item app\build\outputs\apk\release\app-release.apk ..\dist\MathGarden-Pad7-
 - 原版测试仍全部通过：`node tests/check.cjs`、`generator.cjs`、`islands.cjs`、`workshop.cjs`、`voyage.cjs`。
 - 用 `aapt2 dump badging` 确认安装包没有 `uses-permission` 条目，应用名「数学保卫战」，`minSdkVersion 26`，`targetSdkVersion 35`。
 
-> 说明：模拟器使用软件渲染（SwiftShader），拖动和截图有明显延迟，不代表真机性能；小米平板 7 的骁龙 7+ Gen 3 硬件加速 WebView 会流畅得多。真机上如遇到显示比例、挖孔遮挡或 HyperOS 安装拦截等具体问题，把截图或现象发回来即可针对性调整。
+> 上述内容为旧版本的模拟器记录。模拟器的渲染性能与实机可能不同。
 
 ## 常见问题
 
-- **安装提示「应用未上架 / 存在风险」**：这是侧载 APK 的系统提示，本应用没有联网权限，继续安装即可。
+- **安装时出现风险提示怎么办？** 请核对 APK 来源和签名，无法确认时先保留现有应用。
 - **想先看网页版**：根目录 `index.html` 保持不变，直接双击即可；两边的存档互不相通。
 - **需要横竖屏都锁定吗**：默认只锁横屏。如果把平板放进竖屏支架，游戏不会竖过来；这是为了 3:2 平板的手持体验做的选择。需要竖屏可把 `AndroidManifest.xml` 的 `screenOrientation` 改成 `sensor`，竖屏布局原版已经支持。
 - **卸载重装后存档没了**：卸载或清除应用数据会连 WebView 的本地存储一起删除，属正常现象。

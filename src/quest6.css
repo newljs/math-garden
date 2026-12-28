@@ -1,0 +1,52 @@
+/* Campaign map and shared frame for touch puzzles. */
+.q6-badge{position:absolute;right:2rem;bottom:12.2rem;width:5.95rem;height:5.95rem;display:grid;place-items:center;background:linear-gradient(#fffce8,#ffd774);border:.32rem solid var(--bark);border-radius:50%;box-shadow:inset 0 .3rem #fff, inset 0 -.35rem #e38d2b,0 .35rem #603213;rotate:9deg;z-index:2}
+.q6-badge i{width:4.2rem;height:4.2rem}
+.q6-secret{position:absolute;top:17%;left:30%;translate:-50% -50%;display:grid;justify-items:center;align-items:center;color:#fffbcd;filter:drop-shadow(0 .39rem .15rem #61414168)}
+.q6-secret i{width:6.8rem;height:6.8rem;rotate:-9deg}
+.q6-secret span{margin-top:-.76rem;z-index:1;padding:.22rem 1.35rem .44rem;border:.28rem solid #582b19;border-radius:2rem;background:linear-gradient(#a4622b,#833f15);box-shadow:inset 0 .25rem #cf8f52,0 .23rem #512816;font-size:1.75rem;text-shadow:0 .2rem #522e19}
+.q6-open i{animation:float 2.8s infinite ease-in-out;filter:drop-shadow(0 0 1rem #ffe662)}
+.q6-open span{background:linear-gradient(#cc7af7,#8a3bb5);box-shadow:inset 0 .22rem #ffc2ff,0 .23rem #512816}
+#game[data-view=quest] .hud{display:none}
+body:has(#game[data-view=quest] #quest:is([data-kind=beacon],[data-kind=gear])) #scene{filter:brightness(.5) hue-rotate(122deg)}
+#quest{
+  grid-row:2/5;align-self:center;justify-self:center;width:118rem;height:63.3rem;padding:1.5rem 1.5rem 1.95rem;
+  display:grid;grid-template-columns:minmax(0,1fr) 35.1rem;gap:1.6rem;
+  background:var(--grain),linear-gradient(#ffdc87,#eea24b 49%,#d88539);border:.48rem solid #68341a;border-radius:3.9rem;
+  box-shadow:inset 0 .5rem #ffefb0,inset 0 -.72rem #b05820,0 .51rem #5b2b16,0 1.1rem 1.6rem #45250c4a
+}
+.quest-scene,.q6-info{border-radius:2.48rem;border:.39rem solid #763b1d;min-width:0;min-height:0;overflow:hidden;position:relative;box-shadow:0 .32rem #fff4c3}
+.quest-scene{isolation:isolate;container-type:size;display:grid;background:#e0ed9c}
+.quest-scene.canal{background:#b7da74 url('../assets/arcade/garden.jpg') center/cover}
+.quest-scene.cargo{background:#8fe0d9 url('../assets/arcade/pond.jpg') center/cover}
+.quest-scene.beacon{background:#26397d}
+.q6-info{background:radial-gradient(ellipse at 48% 13%,white,#fffae0 42%,#ffdf8e 122%);box-shadow:inset 0 0 0 .44rem #ffd576,0 .28rem #ffefc2;padding:1.85rem 1.65rem 2rem;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:.68rem;text-align:center}
+.q6-type{border-radius:3rem;color:#fffce9;border:.26rem solid #34641e;text-shadow:0 .14rem #36631b;background:linear-gradient(#81bd3c,#49812d);box-shadow:inset 0 .24rem #baea67;padding:.25rem 1.75rem .36rem 1.2rem;font-size:1.98rem;line-height:1.26;display:flex;align-items:center;gap:.6rem;white-space:nowrap}
+.q6-type i{width:2.65rem;height:2.65rem}
+.q6-host{width:13.5rem;height:13.5rem;flex-shrink:1;min-height:6rem;filter:drop-shadow(0 .45rem .12rem #69402744);animation:breath 3s ease-in-out infinite}
+.q6-info h2,.q6-info p{margin:0}
+.q6-info h2{font-size:3.56rem;line-height:1.24;text-shadow:0 .25rem white}
+.q6-task,.q6-note{font-size:2.06rem;line-height:1.46;text-wrap:pretty}
+.q6-task{padding:0 .45rem}
+.q6-note{background:#ffdf92;color:#794219;box-shadow:inset 0 .25rem #f4bd66;border-radius:1.65rem;min-height:10.3rem;padding:.86rem 1rem;width:100%;display:grid;place-items:center;font-size:1.94rem}
+.q6-aid{font-size:1.75rem;color:#526d1d}
+.q6-cleared .q6-note{background:#d7f5aa;color:#356a21;box-shadow:inset 0 .23rem #95cb66}
+.q6-controls{display:flex;width:100%;gap:.54rem}
+.q6-controls button{flex:1;min-height:5.85rem;font-size:1.95rem;gap:.32rem;padding:.2rem 0 .45rem;white-space:nowrap;border-radius:1.65rem}
+.q6-controls button i{width:2.78rem;height:2.78rem}
+.q6-next{width:100%;min-height:6.3rem;padding-inline:.45rem}
+@media(max-aspect-ratio:1/1){
+  .q6-secret{left:46%;top:16%}
+  .q6-secret span{font-size:1.64rem;padding-inline:.84rem}
+  #quest{width:62rem;height:92rem;grid-template-columns:1fr;grid-template-rows:48rem 1fr;gap:1.05rem;padding:1.14rem 1.14rem 1.53rem}
+  .q6-info{display:grid;grid-template-columns:10rem 1fr auto;align-items:center;justify-items:center;gap:.7rem;padding:1.5rem 1.9rem 2rem}
+  .q6-host{grid-area:1 / 1 / 3 / 2;width:10rem;height:10rem}
+  .q6-info h2{grid-area:1/2;justify-self:start;font-size:3.2rem}
+  .q6-type{grid-area:1/3;font-size:1.9rem}
+  .q6-task{grid-area:2/2/3/4;text-align:left;justify-self:start;font-size:2.25rem;line-height:1.35;padding:0}
+  .q6-note{grid-area:3/1/4/4;font-size:2.15rem;line-height:1.36;min-height:7.7rem;align-self:stretch}
+  .q6-aid{grid-area:4/1/5/4;font-size:2rem}
+  .q6-controls,.q6-next{grid-area:5/1/6/4}
+  .q6-controls button{min-height:6.65rem;font-size:2.44rem;gap:.8rem}
+  .q6-controls button i{width:3.25rem;height:3.25rem}
+}
+@media(prefers-reduced-motion:reduce){#quest *,.q6-open i{transition:none!important;animation:none!important}}

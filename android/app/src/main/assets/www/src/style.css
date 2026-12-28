@@ -62,6 +62,9 @@ h2 i{width:5.2rem!important;height:5.2rem!important}
 .question,.analysis{padding:1.6rem 2rem;border-radius:2rem;background:#ffe7a8;font-size:2.55rem;line-height:1.5}
 .question b{color:#42722e;font-size:1.85rem}
 .question p{margin:.5rem 0 0}
+.question .q-figure{margin:1.1rem auto 0;padding:.8rem 1rem 1rem;border-radius:1.5rem;background:#fff8de;border:.22rem solid #e3b76b;display:flex;flex-direction:column;align-items:center;gap:.4rem;max-width:100%}
+.question .q-figure svg{display:block;width:100%;max-width:46rem;height:auto;max-height:32dvh}
+.q-figure figcaption{font-size:1.7rem;line-height:1.35;color:#7a4a23;font-weight:700;text-align:center}
 .answers{display:grid;grid-template-columns:repeat(2,1fr);gap:1.44rem;margin-top:1.7rem}
 .answers button{padding:.9rem 1.5rem;justify-content:flex-start;min-height:6.5rem;font-size:2.28rem;gap:1.2rem}
 .answers button b{width:3.8rem;height:3.8rem;flex-shrink:0;color:#9c571a;background:#ffe29a;line-height:3.8rem;border-radius:50%}
@@ -133,6 +136,9 @@ h2 i{width:5.2rem!important;height:5.2rem!important}
   .stageList .stars{grid-area:1/3/3/4}
   .question,.answers button{font-size:2.75rem}
   .question b,.quiz .sub,.instructions p,.analysis,.summary,.sub{font-size:2.35rem}
+  .question .q-figure{padding:.7rem .8rem .9rem}
+  .question .q-figure svg{max-height:34dvh}
+  .q-figure figcaption{font-size:2rem}
   .answers button{min-height:8.4rem}
   .secondary,.primary{min-height:7.6rem;font-size:2.6rem;padding:1rem 2rem}
   .actions{flex-wrap:wrap}
@@ -145,6 +151,9 @@ h2 i{width:5.2rem!important;height:5.2rem!important}
   .value{font-size:3.1rem}
   .answers button,.secondary{font-size:2.56rem}
   .question{font-size:2.8rem}
+  .question .q-figure{padding:.6rem .7rem .8rem}
+  .question .q-figure svg{max-height:26dvh}
+  .q-figure figcaption{font-size:1.85rem}
   .quiz{width:82rem}
   .map,.help{width:92rem}
 }

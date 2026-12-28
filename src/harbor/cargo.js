@@ -18,7 +18,7 @@
     '<rect x="5" y="43" width="90" height="13" rx="6" fill="#ffca55" stroke-width="4"/>'+
     '<path d="M12 47H85" stroke="#fff0a4" stroke-width="3"/>'+
     '<rect x="21" y="48" width="58" height="45" rx="13" stroke-width="3.4" fill="#fff7cd"/>'+
-    '<text fill="#6b3015" stroke="none" text-anchor="middle" font-weight="1000" font-size="42" font-family="Arial,sans-serif" x="50" y="86">'+n+'</text></svg>';
+    '<text fill="#6b3015" stroke="none" text-anchor="middle" font-weight="1000" font-size="'+(String(n).length>2?30:42)+'" font-family="Arial,sans-serif" x="50" y="86">'+n+'</text></svg>';
   const ship = i => '<svg class="cg-boatpic" viewBox="0 0 300 200" preserveAspectRatio="none" fill="none" stroke="#67341d" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+
     '<ellipse cx="150" cy="178" rx="128" ry="16" fill="#006d7a" opacity=".42" stroke="none"/>'+
     '<path d="M46 122L56 51Q58 47 69 47H230Q243 48 244 53L254 122Z" fill="#a65f32"/>'+
@@ -35,8 +35,11 @@
     '<path d="M20 9L23 15L30 16L25 21L26 28L20 25L14 28L15 21L10 16L17 15Z" stroke="none" fill="#fff4a5"/></g></svg>';
 
   window.Harbor ||= {};
-  window.Harbor.cargo = function(root,{win,say,sound,variant=0}){
-    const weights=orders[variant%orders.length];
+  window.Harbor.cargo = function(root,{win,say,sound,variant=0,tier=0}){
+    // Store tenths as integers. Both allowed loads and hints stay exact.
+    const weights=orders[variant%orders.length].map(w=>tier?10+w:w);
+    const qty=n=>tier?(n/10).toFixed(1):n;
+    const goods=tier?'花蜜':'光果';
     const cap=weights.reduce((s,n)=>s+n,0)/2;
     const placements=[];
     // Enumerate both sides of every valid division for hints from partial boards.
@@ -53,13 +56,13 @@
     let won=false,drag=null,ignoreUntil=0;
     const load=i=>weights.reduce((sum,w,j)=>sum+(where[j]===i?w:0),0);
     const basketButton=j=>'<button type="button" class="cg-basket'+(j===suggested?' cg-prompt':'')+'" data-basket="'+j+
-      '" aria-label="'+weights[j]+' 斤，'+(where[j]===-1?'岸上':names[where[j]]+'，点此取回')+'" aria-pressed="'+(held===j)+'">'+basket(weights[j])+'</button>';
+      '" aria-label="'+qty(weights[j])+' 斤，'+(where[j]===-1?'岸上':names[where[j]]+'，点此取回')+'" aria-pressed="'+(held===j)+'">'+basket(qty(weights[j]))+'</button>';
     function draw(){
       world.innerHTML=names.map((name,i)=>{
         const total=load(i), ids=weights.map((_,j)=>j).filter(j=>where[j]===i);
         return '<div class="cg-boat cg-side'+i+(total===cap?' cg-full':'')+(i===destination?' cg-goal':'')+'">'+
-          '<button type="button" data-boat="'+i+'" aria-label="'+name+'，已装 '+total+' 斤，载重 '+cap+' 斤">'+ship(i)+
-          '<span class="cg-label">'+name+' <b>'+total+'</b> / '+cap+' 斤</span>'+
+          '<button type="button" data-boat="'+i+'" aria-label="'+name+'，已装 '+qty(total)+' 斤，载重 '+qty(cap)+' 斤">'+ship(i)+
+          '<span class="cg-label">'+name+' <b>'+qty(total)+'</b> / '+qty(cap)+' 斤</span>'+
           '<span class="cg-fill"><span style="width:'+(100*total/cap)+'%"></span></span></button>'+
           '<div class="cg-onboard">'+[0,1,2].map(k=>ids[k]!==undefined?basketButton(ids[k]):'<span class="cg-blank">+</span>').join('')+'</div></div>';
       }).join('')+'<div class="cg-dock">'+weights.map((_,j)=>where[j]===-1?basketButton(j):'<span class="cg-stamp">✓</span>').join('')+'</div>';
@@ -71,7 +74,7 @@
       if(i!==-1){
         if(load(i)+weights[j]>cap){
           held=j; suggested=-1; destination=-1;
-          draw();say(names[i]+'还差 '+(cap-load(i))+' 斤就满，这筐有 '+weights[j]+' 斤。换一筐试试！');return;
+          draw();say(names[i]+'还差 '+qty((cap-load(i)))+' 斤就满，这筐有 '+qty(weights[j])+' 斤。换一筐试试！');return;
         }
         if(where.filter(v=>v===i).length===3){
           say(names[i]+'已经放了三筐。点船上的筐取回，再换一筐。');return;
@@ -83,10 +86,10 @@
         world.classList.add('cg-sail');
         say('两艘船都装满了，出发！');
         const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:940;
-        setTimeout(()=>{if(root.contains(world))win('每艘船都装了 '+cap+' 斤，光果已送到灯塔！');},delay);
-      }else if(i===-1)say('光果回到码头了，可以换一艘船。');
+        setTimeout(()=>{if(root.contains(world))win('每艘船都装了 '+qty(cap)+' 斤，'+goods+'已顺利送达！');},delay);
+      }else if(i===-1)say(goods+'回到码头了，可以换一艘船。');
       else if(!placements.some(p=>where.every((v,k)=>v<0||p[k]===v)))say('剩下的筐没法刚好装满。点船上的筐取回试试。');
-      else say(load(i)===cap?names[i]+'已满载！再装好另一艘。':names[i]+'还差 '+(cap-load(i))+' 斤就满。');
+      else say(load(i)===cap?names[i]+'已满载！再装好另一艘。':names[i]+'还差 '+qty((cap-load(i)))+' 斤就满。');
     }
     function hint(){
       if(won)return;
@@ -96,10 +99,10 @@
       const off=where.findIndex((v,k)=>v>=0&&v!==best[k]);
       if(off!==-1){
         suggested=off;
-        say('先取回'+names[where[off]]+'上发亮的 '+weights[off]+' 斤光果。');
+        say('先取回'+names[where[off]]+'上发亮的 '+qty(weights[off])+' 斤'+goods+'。');
       }else{
         suggested=where.findIndex(v=>v===-1);destination=best[suggested];
-        say('试把发亮的 '+weights[suggested]+' 斤光果放到'+names[destination]+'。');
+        say('试把发亮的 '+qty(weights[suggested])+' 斤'+goods+'放到'+names[destination]+'。');
       }
       draw();
     }
@@ -112,11 +115,11 @@
         const prev=held;
         if(suggested!==j)clear();
         held=prev===j?-1:j;
-        say(held===-1?'再选一筐光果吧。':'选中 '+weights[j]+' 斤，点一下想装的船。');
+        say(held===-1?'再选一筐'+goods+'吧。':'选中 '+qty(weights[j])+' 斤，点一下想装的船。');
         draw();sound('tap');
       }else if(boat){
         const i=Number(boat.dataset.boat);
-        if(held===-1)say(names[i]+'还能装 '+(cap-load(i))+' 斤。点选岸上的光果筐。');
+        if(held===-1)say(names[i]+'还能装 '+qty((cap-load(i)))+' 斤。点选岸上的筐。');
         else move(held,i);
       }
     };
@@ -130,7 +133,7 @@
       if(!drag||drag.id!==e.pointerId)return;
       if(!drag.ghost&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){
         drag.ghost=document.createElement('span');drag.ghost.className='cg-ghost';
-        drag.ghost.innerHTML=basket(weights[drag.j]);world.append(drag.ghost);
+        drag.ghost.innerHTML=basket(qty(weights[drag.j]));world.append(drag.ghost);
       }
       if(!drag.ghost)return;
       const box=world.getBoundingClientRect();
@@ -154,7 +157,7 @@
     return {
       hint,
       undo(){if(won)return;clear();if(history.length)where=history.pop();draw();say('看看两艘船各还差几斤。');},
-      reset(){if(won)return;clear();where.fill(-1);history.length=0;draw();say('每船放三筐，刚好装满 '+cap+' 斤。');}
+      reset(){if(won)return;clear();where.fill(-1);history.length=0;draw();say('每船放三筐，刚好装满 '+qty(cap)+' 斤。');}
     };
   };
 })();

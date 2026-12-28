@@ -1,0 +1,138 @@
+// A location in the itinerary is the existing zero-based chapter-stage save key.
+(() => {
+  'use strict';
+  window.Harbor ||= {};
+  const families={
+    canal:['机关解谜','drop','bud'], cargo:['运输救援','flag','berry'],
+    beacon:['机关解谜','lantern','sun'], gear:['机关解谜','bolt','mushroom'],
+    rail:['运输救援','flag','cactus'], shop:['模拟经营','heart','berry'],
+    scout:['探索寻宝','map','mushroom'], build:['建造拼搭','mirror','cactus'],
+    battle:['经典守园','swords','blue'], boss:['综合首领','crown','boss']
+  };
+  function stage(kind,tier,title,focus,goal,how){
+    const [category,icon,actor]=families[kind];
+    return {kind,tier,title,focus,goal,how,category,icon,actor};
+  }
+  const fight=(title,focus,rule=-1)=>stage('battle',rule,title,focus);
+  const canal=(n,title)=>stage('canal',n,title,'连通与分支',
+    n?'山谷两处花田缺水。修通干渠和分岔口，让两朵花都开放。':'接通山泉，浇开两朵太阳花。码头还等着运走六筐光果呢！',
+    '点有箭头的水渠，顺时针转四分之一圈。看看蓝色的水流到了哪里。');
+  const cargo=(n,title)=>stage('cargo',n,title,n?'小数配重':'分组配重',
+    n?'紫藤港要运送花蜜。两船各放三筐，重量要正好达到载重。':'把六筐光果送往灯塔。每船装三筐，重量刚好达到载重。',
+    '点筐再点船，也可以拖上船。点船上的筐就能取回。');
+  const beacon=(n,title)=>stage('beacon',n,title,'光线与方向',
+    n?'雾里的群岛失去了航标。点亮三颗星星，再照亮灯塔。':'光果点亮了海边的光源。让光束穿过三颗星，再照进灯塔的圆窗。',
+    '点圆镜改变方向。光线经过的星星会变成金色。');
+  const rail=(n,title)=>stage('rail',n,title,n?'限程调度':'路线规划',
+    n?'逐个送乘客到指定车站。注意每张车票要求的行程长度。':'把小动物送到同样图案的车站。一次送一位。',
+    '点圆形道岔切换轨道，看亮线通往哪里。调好后点发车。');
+  const shop=[
+    stage('shop',0,'缤纷圣代','按单配料','按小熊的订单，给圣代补齐三种水果。','点下方水果加料，点圣代上的水果取回。'),
+    stage('shop',1,'分享蛋糕','分数与等分','按两位客人要的份额，分好整块蛋糕。','先点顾客，再点蛋糕块分给它。再点那块就收回。'),
+    stage('shop',2,'野餐套餐','预算与搭配','每人一份相同的套餐，刚好用完野餐费。','每行选一种甜品或饮料，再点同一行可以更换。'),
+    stage('shop',3,'小店找零','收银与找零','看小票算出应收的钱，再把零钱找给顾客。','点钱币或拖到托盘里找零，点托盘里的钱退回。')
+  ];
+  const builds=[
+    stage('build',0,'彩砖地基','分解与组合','用四块彩砖铺满城堡的地基。','先选一块彩砖，再点地基上放白点的位置。'),
+    stage('build',1,'护城木桥','测量与拼接','用完木板，把三座桥都铺到对岸。','先选木板，再点一座桥。每块木板都要刚好放得下。'),
+    stage('build',2,'镜像双塔','轴对称','对照左塔，让两座塔左右对称。','点右塔的格子，依次换成石砖、彩窗或空格。'),
+    stage('build',3,'星光花窗','相邻与联动','点亮整扇花窗，让星光照进大厅。','点一格，它和上下左右的窗格会一起变亮或熄灭。')
+  ];
+  const scouts=[
+    stage('scout',0,'树屋寻钥','条件筛选','钥匙藏在六间树屋中的一间，找出它！','拆开三封信，点掉不符合线索的树屋。'),
+    stage('scout',1,'花径排队','顺序推理','根据路牌线索，还原四位伙伴过花桥的顺序。','点伙伴依次上桥，点桥上的伙伴可取回。'),
+    stage('scout',2,'林间足迹','运算规律','跟着脚印的运算规律，找到迷路的小兽。','按发亮的规则算下一步，只能走上下左右相邻格。'),
+    stage('scout',3,'密林藏宝图','距离定位','用三个地标的距离交叉定位，挖出宝藏。','点地标看距离，横竖每格一步，点草地挖宝。')
+  ];
+  const gear=stage('gear',0,'星盘密码','周期与余数','遗迹大门有三枚星盘。让三个指针都停在头顶的金星上。','点下方齿轮，同时推动两个星盘。走满一圈会回到原位。');
+  const boss=(title,focus,...steps)=>({...stage('boss',0,title,focus),steps});
+  const route=[
+    [canal(0,'引水开花'),cargo(0,'光果装船'),beacon(0,'点亮灯塔')],
+    [fight('松林守卫','多位数乘法'),shop[0],scouts[0]],
+    [builds[0],rail(0,'森林快车'),boss('风车大王','装船与连心',{...cargo(0,'运送补给'),goal:'风车大王截断了道路。装满两艘船，给守卫们送去光果。'},fight('连心守卫','隐藏目标',0))],
+    [scouts[1],fight('高地守卫','乘除运算'),builds[1]],
+    [shop[1],canal(1,'湖畔双泉'),fight('湖心防线','小数加减')],
+    [cargo(1,'花蜜渡口'),shop[2],boss('幻影之王','追踪与引光',{...scouts[2],title:'追踪幻影',goal:'根据脚印找到幻影的藏身处，夺回被抢走的光源。'},beacon(2,'驱散迷雾'))],
+    [builds[2],fight('梯田守卫','分数加减'),scouts[2]],
+    [beacon(1,'星海引航'),shop[3],fight('星月防线','百分数')],
+    [rail(1,'云端列车'),builds[3],scouts[3]],
+    [fight('遗迹守卫','巧算与推理'),gear,boss('逆风王座','调度与逆风',rail(2,'最后一班车'),fight('逆风决战','反向计算',2))]
+  ];
+  const secrets=['river','scale','bee','square','mirror','gems','fence','bridge','push','twentyfour'];
+  const completed=(record,c)=>route[c].filter((_,s)=>record.stars[c+'-'+s]>0).length;
+  const bonus=(record,c)=>!!record.voyage?.secrets?.[c];
+  function picture(q){
+    if(q.kind==='cargo')return GardenCamp.games.find(x=>x.key==='river').pic();
+    if(q.kind==='rail')return Harbor.railArt;
+    if(q.kind==='build')return GardenArt.svg('house');
+    if(q.kind==='shop')return GardenArt.svg('berry');
+    if(q.kind==='battle'||q.kind==='boss')return GardenArt.svg(q.actor);
+    return gIcon(q.icon);
+  }
+  function create(record,c,s,replay){
+    const level=route[c][s],steps=level.steps||[level];
+    const buddy=steps[0].kind==='battle'?null:steps[0].actor;
+    const leader=GardenEvolution.leader(record);
+    const aid=leader?GardenEvolution.rank(record,leader)-1:0;
+    return {level,steps,buddy,leader,aid,replay,part:0,paid:0,summary:'',get step(){return steps[this.part];}};
+  }
+  window.GardenQuest={route,secrets,completed,bonus,picture,create,mount};
+  function mount(root,m,{art,sound,done}){
+    const q=m.step,host=m.leader||m.buddy,actor=GardenMath.names[host];
+    const boss=m.steps.length>1;
+    const icon=k=>'<i>'+gIcon(k)+'</i>';
+    root.dataset.kind=q.kind;
+    root.innerHTML=`<div class="quest-scene ${q.kind}"></div>
+      <aside class="q6-info">
+        <b class="q6-type">${icon(boss?'crown':q.icon)}${boss?'首领挑战 · '+(m.part+1)+' / 2':q.category}</b>
+        <div class="q6-host">${art(host)}</div>
+        <h2>${q.title}</h2>
+        <p class="q6-task">${q.goal}</p>
+        <p class="q6-note" role="status"></p>
+        <b class="q6-aid"></b>
+        <div class="q6-controls">
+          <button data-q6="undo" class="secondary"><i><svg viewBox="0 0 64 64"><path d="M5 26 29 6V18Q61 17 58 55Q50 36 29 37V48Z" fill="#fff6c6" stroke="#6e3616" stroke-width="5" stroke-linejoin="round"/></svg></i>撤销</button>
+          <button data-q6="reset" class="secondary">${icon('reset')}重来</button>
+          <button data-q6="hint" class="primary">${icon('bulb')}提示</button>
+        </div>
+        <button class="primary q6-next" hidden>${m.part+1<m.steps.length?'前往'+m.steps[m.part+1].title+' ›':'领取奖励'}</button>
+      </aside>`;
+    const find=s=>root.querySelector(s),board=find('.quest-scene');
+    const say=t=>{if(root.contains(board))find('.q6-note').textContent=t;};
+    const aid=()=>find('.q6-aid').textContent=m.aid?actor+'帮忙 · 还可免费提示 '+m.aid+' 次':
+      (m.paid>=2?'继续尝试，通关可得一星':m.paid?'再用提示将降至一星':'独立完成可得三星');
+    let finished=false,claimed=false,shown=false;
+    function finish(){
+      if(!finished||claimed||!root.contains(board)||root.hidden||document.querySelector('#popup').open)return;
+      claimed=true;done();
+    }
+    function win(text){
+      if(finished||!root.contains(board))return;
+      finished=true;board.inert=true;
+      m.summary=text;say(text);
+      find('.q6-info').classList.add('q6-cleared');
+      find('.q6-aid').textContent='任务完成！';
+      find('.q6-controls').hidden=true;
+      find('.q6-next').hidden=false;
+      find('.q6-next').onclick=finish;
+      if(m.part+1===m.steps.length)setTimeout(finish,850);
+      else sound('hit');
+    }
+    const variant=m.replay+q.tier+Number(boss)*3;
+    say(q.how);aid();
+    const game=Harbor[q.kind](board,{variant,tier:q.tier,win,say,sound});
+    board.addEventListener('click',()=>{shown=false;},true);
+    board.addEventListener('pointerdown',()=>{shown=false;},true);
+    find('.q6-controls').onclick=e=>{
+      const k=e.target.closest('[data-q6]')?.dataset.q6;
+      if(!k||finished||board.matches('.r6-moving')||board.querySelector('.cg-sail,.canal-done'))return;
+      if(k==='hint'&&!shown){
+        if(m.aid)m.aid--;else m.paid++;
+        shown=true;aid();
+      }
+      if(k==='reset')say(q.how);
+      if(k!=='hint')shown=false;
+      game[k]();sound();
+    };
+  }
+})();

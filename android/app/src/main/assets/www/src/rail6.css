@@ -1,0 +1,28 @@
+.quest-scene.rail{background:linear-gradient(#dcf8a140,#9fd455a6 33%),url('../assets/arcade/garden.jpg') center/cover}
+.r6-svg{position:absolute;inset:0}
+.r6-switch,.r6-train,.r6-stop,.r6-cost{position:absolute;transform:translate(-50%,-50%)}
+.r6-switch{width:11%;aspect-ratio:1;font:900 7cqw/1 Arial,sans-serif;border:.6cqw solid #683719;background:linear-gradient(#fff4be,#f3a845);box-shadow:inset 0 .52cqw #fffbe8,inset 0 -.6cqw #cb6b31,0 .52cqw #754323;border-radius:50%;display:grid;place-items:center}
+.r6-switch span{transition:transform .22s ease;display:block}
+.r6-switch.r6-lit{background:linear-gradient(#70d4fc,#1380c5);box-shadow:inset 0 .45cqw #c5ffff,inset 0 -.65cqw #1456a0,0 .45cqw #563920;color:white;text-shadow:0 .37cqw #135383}
+.r6-ticket{position:absolute;top:2.8%;left:2.8%;width:67%;height:13.3%;z-index:1;display:flex;align-items:center;justify-content:center;gap:1.2cqw;font-size:3.1cqw;background:#fffae7;border:.5cqw solid #79421d;border-radius:2.6cqw;box-shadow:inset 0 -.55cqw #ffd873,0 .44cqw #85411b}
+.r6-ticket b{font-size:2.65cqw;background:#9c491d;color:#fff6c5;border-radius:1.7cqw;padding:.6cqw 1.3cqw}
+.r6-ticket i{width:8cqw;height:8cqw}
+.r6-go.primary{position:absolute;right:3%;width:24%;top:2.8%;height:13%;min-height:0;font-size:4cqw;padding:.5cqw}
+.r6-train{width:16%;filter:drop-shadow(0 .56cqw .2cqw #56332383);pointer-events:none}
+.r6-cost{min-width:5.6cqw;text-align:center;line-height:5cqw;font-size:3.25cqw;background:#fff7d9;border:.38cqw solid #693a1b;border-radius:50%;box-shadow:0 .3cqw .3cqw #4f260997}
+.r6-stop{width:16%;display:grid;justify-items:center}
+.r6-stop span{width:11cqw;height:11cqw;padding:.3cqw;border-radius:50%;background:linear-gradient(#fffcd1,#ffb733);border:.45cqw solid #6c3d1c}
+.r6-stop strong{position:relative;background:#904822;color:#fff5c6;border:.32cqw solid #613211;box-shadow:inset 0 .33cqw #cb8d42;border-radius:1.6cqw;font-size:2.95cqw;padding:.3cqw 1.65cqw .48cqw;margin-top:-1cqw}
+.r6-moving button{pointer-events:none;opacity:.8}
+#quest .r6-tip{outline:.78cqw dashed white;outline-offset:.42cqw;box-shadow:0 0 0 1.55cqw #ff8b0a,0 0 3.9cqw 1.25cqw #ffff65}
+.quest-scene.gear{background:radial-gradient(ellipse at 50% 35%,#8964ac,#492c71 64%,#211536)}
+.gear:before{content:"";position:absolute;inset:0;background:radial-gradient(#ffeaa5 .23cqw,transparent .4cqw) 0 0 / 8cqw 8cqw;opacity:.48}
+.r6-arch{position:absolute;width:19%;height:21%;left:40.5%;top:1.6%;filter:drop-shadow(0 1cqw #311646)}
+.r6-discs,.r6-levers{position:absolute;inset:23% 2% auto;display:flex;justify-content:space-around}
+.r6-disc{width:30%;position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fef2c6,var(--tint) 64%);border:.64cqw solid #5b2f19;box-shadow:0 0 0 .66cqw #ffe586,0 0 0 1.2cqw #9a532a,0 1.3cqw 0 1.2cqw #361838,inset 0 0 0 .54cqw #ffd065}
+.r6-disc.r6-ok{box-shadow:0 0 0 1.1cqw #fff59a,0 0 4cqw 1.6cqw #ffb421}
+.r6-hand{transform-origin:center;transition:transform .28s}
+.r6-disc b{position:absolute;left:50%;bottom:-14%;translate:-50% 0;white-space:nowrap;background:#fff3b9;border-radius:1.4cqw;font-size:3.1cqw;padding:.33cqw 2.65cqw;border:.43cqw solid #7a4525;box-shadow:0 .4cqw #ab542a}
+.r6-levers{inset:78% 2.2% auto}
+.r6-levers button{width:30.3%;height:12cqw;font-size:3.7cqw;gap:.78cqw;border-radius:2.8cqw;background:var(--wood)}
+.r6-levers b{display:grid;place-items:center;border:.37cqw solid #743315;border-radius:50%;color:white;width:7.4cqw;aspect-ratio:1;text-shadow:0 .29cqw #4f280f;font-size:3.4cqw;box-shadow:inset 0 .49cqw #ffffff66,inset 0 -.45cqw #0001}

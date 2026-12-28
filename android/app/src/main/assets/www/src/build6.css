@@ -1,0 +1,82 @@
+/* Castle workshop — all dimensions use the current board as their reference. */
+.b6-stage{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;isolation:isolate;overflow:hidden;color:#5c3018;font-size:min(3.9cqw,5cqh);font-weight:900;--outline:.52cqw solid #733c1e;--honey:linear-gradient(#ffdb7b,#e28b36);--oak:inset 0 .65cqw #fff3b0,inset 0 -.62cqw #bb5e1e,0 .68cqw #713618,0 1.54cqw 1.4cqw #49171258}
+.b6-stage button{position:relative;display:grid;place-items:center;border:none;cursor:pointer;border-radius:1.6cqw;font:inherit;padding:0;margin:0;touch-action:manipulation;color:inherit}
+.b6-stage button:disabled{cursor:default}
+.b6-stage span,.b6-stage svg{display:block;pointer-events:none}
+.b6-stage svg{width:100%;height:100%}
+.b6-stage .b6-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);width:100%;height:100%;gap:.24cqw}
+.b6-c0{--top:#ffa292;--mid:#f76651;--low:#c0372e;--ink:#8c3024}
+.b6-c1{--top:#96ecff;--mid:#2caadf;--low:#117bbf;--ink:#185493}
+.b6-c2{--top:#fff492;--mid:#ffbc30;--low:#df6b1a;--ink:#a85b22}
+.b6-c3{--top:#c7ff97;--mid:#8dce3e;--low:#4d9c1a;--ink:#397519}
+
+/* Foundation and movable brick trays. */
+.b6-v0{background:url('../assets/arcade/garden.jpg') center/cover;gap:3cqw}
+.b6-ground,.b6-cart{border:var(--outline);background:var(--honey);box-shadow:var(--oak);border-radius:3cqw}
+.b6-ground{width:54cqw;aspect-ratio:1;padding:2.3cqw;margin-top:2cqh}
+.b6-cart{width:36cqw;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);padding:2cqw 1.1cqw;gap:1cqw;height:54cqw;margin-top:2cqh}
+.b6-ground .b6-grid{background:#7b4019;border-radius:1.7cqw;box-shadow:0 0 0 .36cqw #753313}
+.b6-stage .b6-slab{background:linear-gradient(#c07a37,#a3632f);box-shadow:inset 0 .65cqw #8a471f,inset 0 -.44cqw #e29844}
+.b6-slab:empty:after{content:"";width:1.25cqw;height:1.25cqw;border-radius:50%;background:#74371d99;box-shadow:0 .18cqw #f6b859}
+.b6-count{position:absolute;top:4.1cqh;left:30.5%;translate:-50% 0;border:var(--outline);background:linear-gradient(#fffde6,#ffe7a0);font-size:min(3.3cqw,4.3cqh);line-height:1.4;border-radius:4cqw;padding:0 3cqw;box-shadow:0 .45cqw #914314}
+.b6-stage .b6-box{background:linear-gradient(#fffad4,#ffdf9d);border:.39cqw solid #8d4a24;box-shadow:inset 0 .47cqw white,inset 0 -.59cqw #ecb360,0 .35cqw #b96f2d}
+.b6-stage .b6-box:disabled{background:#b27a40;box-shadow:inset 0 .55cqw #7c3f27}
+.b6-stage .b6-preview{display:grid;grid-template-columns:repeat(var(--bw),1fr);grid-template-rows:repeat(var(--bh),1fr);width:calc(var(--bw)*min(4.6cqw,13.6cqw/var(--bw)));height:calc(var(--bh)*min(4.6cqw,13.6cqw/var(--bw)));filter:drop-shadow(0 .25cqw .04cqw #56241069)}
+.b6-block{width:100%;height:100%;position:relative;border:.38cqw solid var(--ink);border-radius:1.44cqw;background:linear-gradient(165deg,var(--top),var(--mid) 56%);box-shadow:inset 0 .61cqw #fff8ccaa,inset 0 -1.08cqw var(--low)}
+.b6-block:before{content:'';position:absolute;top:13%;left:8%;width:36%;height:13%;border-radius:1cqw;background:#fff9eaa8;rotate:-6deg}
+.b6-preview .b6-block{border-width:.24cqw;border-radius:.62cqw;box-shadow:inset 0 -.42cqw var(--low)}
+.b6-dot{width:64%;aspect-ratio:1;border-radius:50%;background:white;box-shadow:0 0 0 .28cqw #5b351c;position:absolute;left:18%;top:16%}
+.b6-check{width:8cqw;height:8cqw}
+
+/* River and planks. Boards display their destination when in use. */
+.b6-v1{background:url('../assets/arcade/garden.jpg') center/cover}
+.b6-stream{position:absolute;inset:-6% 16%;z-index:-1;transform:skew(-2deg);background:radial-gradient(ellipse 12% 4% at 55% 50%,#a7ecf6 55%,transparent 70%) 0 0/21cqw 10cqh,linear-gradient(105deg,#2a9fc3,#7edbe8 24%,#35bdec 74%,#1f8bc4);border-left:1.6cqw solid #905222;border-right:1.6cqw solid #905222;box-shadow:inset 0 0 0 .6cqw #dcffff80,0 0 0 1.1cqw #72aa31,0 0 0 1.8cqw #c2eb60}
+.b6-river{position:absolute;inset:0 2% 32%;display:grid;grid-template-rows:repeat(3,1fr);gap:2cqh;padding-top:2.2cqh}
+.b6-stage .b6-lane{display:flex;gap:.8cqw;align-items:center;justify-content:space-between;background:none;width:100%;border-radius:4cqw}
+.b6-traveler{width:14.5%;height:17.8cqh;filter:drop-shadow(0 .44cqw .2cqw #14241358);z-index:2;transition:translate .7s}
+.b6-cross .b6-traveler{rotate:-8deg;filter:drop-shadow(0 0 .5cqw #ffe057)}
+.b6-cross .b6-traveler:after{content:"✓";position:absolute;bottom:0;right:0;font:bold 3cqw/1.15 Arial;width:3.5cqw;border:.32cqw solid white;border-radius:50%;background:#43851e;color:white}
+.b6-stage .b6-span{width:67%;height:14cqh;display:flex;isolation:isolate;position:relative;background:repeating-linear-gradient(90deg,#fffea6cc 0 .27cqw,#285e8b8c .27cqw var(--gap));box-shadow:inset 0 0 0 .27cqw #48210d55}
+.b6-span:before,.b6-span:after{content:'';position:absolute;left:-2%;width:104%;height:1.15cqw;border:.32cqw solid #754024;background:#ffc354;border-radius:1cqw;z-index:-1}
+.b6-span:before{top:-.92cqw}.b6-span:after{bottom:-.92cqw}
+.b6-sign{width:17%;white-space:nowrap;background:#fff4c7;box-shadow:inset 0 .4cqw white,inset 0 -.6cqw #f5b768,0 .43cqw #74441f;border:var(--outline);padding:1.4cqw 0;border-radius:2cqw;font-size:3.24cqw}
+.b6-cross .b6-sign{background:#defa9e;color:#356421;box-shadow:inset 0 -.6cqw #93ca40,0 .43cqw #74441f}
+.b6-pile{position:absolute;inset:72% 2% 4%;padding:1.2cqw 1.4cqw 1.4cqw;border:var(--outline);border-radius:2.4cqw;background:var(--honey);box-shadow:var(--oak);display:grid;grid-template-columns:repeat(7,1fr);gap:.94cqw}
+.b6-stage .b6-wood{font-size:5cqw;font-weight:1000;text-shadow:0 .2cqw #fff9cdbb;display:grid;place-items:center;background:repeating-linear-gradient(177deg,transparent 0 2.4cqw,#7c351317 2.4cqw 2.75cqw),linear-gradient(var(--top),var(--mid));border:.45cqw solid var(--ink);border-radius:1.37cqw;box-shadow:inset 0 .67cqw #fffbd891,inset 0 -.78cqw var(--low)}
+.b6-stage .b6-used{background:#976037;color:#ffedb4;text-shadow:none;border-color:#79401d;font-size:3.25cqw;line-height:1;align-content:center;gap:.65cqw;box-shadow:inset 0 .48cqw #703b20}
+.b6-used small{font-size:2.4cqw}
+.b6-stage .b6-pick{translate:0 -1.1cqw;outline:.66cqw solid #fefdda;box-shadow:0 0 0 1.12cqw #008aee,inset 0 -.55cqw #6f371050,0 .9cqw .5cqw #73371980;z-index:2}
+
+/* Twin turrets. */
+.b6-v2{background:url('../assets/arcade/mirror.jpg') center/cover;gap:8cqw}
+.b6-tower{width:42cqw;filter:drop-shadow(0 1cqh .4cqh #542d1a7a)}
+.b6-tower>svg{margin-bottom:-.6cqw}
+.b6-tower:last-child>svg{transform:scaleX(-1)}
+.b6-tower .b6-grid{aspect-ratio:1;padding:1cqw;border:var(--outline);background:#743d22;border-radius:1.4cqw;box-shadow:0 .7cqw #ffb03d,0 1.26cqw #653a1e}
+.b6-tower .b6-tile{width:100%;height:100%;border-radius:1.08cqw;position:relative;background:linear-gradient(#8b5234,#bd8550);box-shadow:inset 0 .48cqw #663c26}
+.b6-tower .b6-t1{background:linear-gradient(#ffe5af,#efb97c);box-shadow:inset 0 .55cqw #fff9dd,inset 0 -.74cqw #c78447}
+.b6-t1:after{position:absolute;content:'';bottom:22%;right:17%;width:14%;aspect-ratio:1;background:#c88b55;border-radius:50%;box-shadow:-1.4cqw -.55cqw 0 -.18cqw #dc9d60}
+.b6-tower .b6-t2{background:#ffbf43;box-shadow:inset 0 .54cqw #ffe889,inset 0 -.55cqw #bd581c}
+.b6-t2 span{position:absolute;inset:11% 15% 14%;border-radius:50% 50% 10% 10%;background:linear-gradient(90deg,transparent 46%,#814021 46% 54%,transparent 54%),linear-gradient(transparent 47%,#814021 47% 55%,transparent 55%),linear-gradient(140deg,#b2f6ff,#0796d6 70%);border:.43cqw solid #814021}
+.b6-axis{position:absolute;top:5%;bottom:5%;width:.75cqw;background:repeating-linear-gradient(#ffcb1b 0 2.1cqw,transparent 2.1cqw 3.6cqw);filter:drop-shadow(0 0 .18cqw #693824) drop-shadow(0 .16cqw .03cqw #ad651f)}
+.b6-axis:before,.b6-axis:after{content:'';position:absolute;left:50%;width:3cqw;height:3cqw;transform:translateX(-50%) rotate(45deg);background:#ffde4d}
+.b6-axis:after{bottom:0}
+
+/* Lantern hall. */
+.b6-v3{background:radial-gradient(ellipse at 50% 30%,#855599,#302166 74%,#181947)}
+.b6-v3:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 70% 70%,#fffcc8cc .26cqw,transparent .43cqw) 0 0/11cqw 14cqh,radial-gradient(circle at 30% 40%,#fffcc855 .22cqw,transparent .37cqw) 0 0/16cqw 21cqh}
+.b6-window{position:relative;width:min(60cqw,77cqh);aspect-ratio:1;background:linear-gradient(135deg,#ffe48c,#ff953c);padding:2.2cqw;border:.64cqw solid #53263f;border-radius:3.6cqw;box-shadow:inset 0 .74cqw #fff4a3,inset 0 -.8cqw #b94826,0 .7cqw #49142b,0 1cqw 2cqw #1e0c39b0}
+.b6-window:before,.b6-window:after{position:absolute;content:'';top:5%;bottom:5%;width:13cqw;border:.56cqw solid #e6a847;background:repeating-linear-gradient(45deg,transparent 0 4.1cqw,#ffa347 4.1cqw 4.5cqw),repeating-linear-gradient(-45deg,#533369 0 4.1cqw,#ffa347 4.1cqw 4.5cqw);box-shadow:0 0 0 .73cqw #672d3d,0 0 0 .94cqw #fcc96a,inset 0 0 2cqw #131439;border-radius:8cqw 8cqw 2.3cqw 2.3cqw}
+.b6-window:before{right:106%}.b6-window:after{left:106%}
+.b6-moon{position:absolute;top:1.5cqh;width:44cqw;aspect-ratio:1;border-radius:50%;border:.67cqw solid #673036;background:repeating-conic-gradient(#f65154 0deg 13deg,#893754 13deg 15deg,#6aeafa 15deg 28deg,#733040 28deg 30deg);box-shadow:inset 0 0 0 1.1cqw #ffd15b,0 0 3cqw #ffac41}
+.b6-window .b6-grid{box-shadow:0 0 0 .55cqw #6f301e;background:#76362b;border-radius:1.5cqw}
+.b6-stage .b6-glass{color:#6483c2;background:radial-gradient(ellipse at 50% 20%,#435697,#212451);border:.32cqw solid #351842;box-shadow:inset 0 .64cqw #827dcc,inset 0 -.93cqw #191638}
+.b6-stage .b6-glass svg{width:72%;height:72%;transition:scale .2s}
+.b6-stage .b6-lit{color:#fffaca;background:radial-gradient(#ffe96a,#ff881c);border-color:#a14b21;box-shadow:inset 0 .69cqw #fff9c1,inset 0 -.93cqw #d06414,0 0 1.15cqw #ffe980}
+.b6-lit svg{scale:1.22;filter:drop-shadow(0 .27cqw 0 #de790f)}
+.b6-stage .b6-tip{outline:.76cqw dashed #fffff1;outline-offset:-.92cqw;filter:drop-shadow(0 0 .65cqw #ffc300);z-index:4}
+.b6-stage button.b6-tip:after{content:'';position:absolute;inset:.3cqw;width:auto;height:auto;background:#ffec4222;border-radius:1.3cqw;box-shadow:inset 0 0 0 .82cqw #ff8114;pointer-events:none;animation:b6-pulse .72s alternate infinite}
+.b6-done{pointer-events:none}
+.b6-done .b6-grid{filter:drop-shadow(0 0 1cqw #ffec70)}
+@keyframes b6-pulse{to{opacity:.33}}
+@media(prefers-reduced-motion:reduce){.b6-stage *,.b6-stage button.b6-tip:after{transition:none!important;animation:none!important}}

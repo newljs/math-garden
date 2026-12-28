@@ -4,8 +4,11 @@
   const $$ = s => [...document.querySelectorAll(s)];
   const {chapters, names, makeWave, calculate, exact, solve, expression, inOrder} = window.GardenMath;
   const T=GardenTactics, E=GardenExpedition, plants=GardenEvolution;
+  const Q=GardenQuest;
+  let mission=null,mapClassic=false;
   const art = name => plants.art(record,name);
   const icon = name => '<i class="icon">'+gIcon(name)+'</i>';
+  const figureHtml = q => q && q.figure ? GardenGenerator.renderFigure(q.figure) : '';
   const store = 'orchard-defense-v1';
   let record={stars:{}, tries:{}, growth:{}, sound:true};
   try { Object.assign(record, JSON.parse(localStorage.getItem(store)||'{}')); } catch {}
@@ -35,7 +38,7 @@
   let ctx, promotions;
   let surface='battle', started=false, side='', replay=0, swapFrom=-1, origin='map';
   let quizList=[],quizGrade='',quizMode='',firstHint=false,freeKind='';
-  const pageTitle=()=>sea?'第 '+voyage().island+' 岛 · '+voyage().active.title:tag(ch,st)+'  '+chapters[ch].levels[st];
+  const pageTitle=()=>sea?'第 '+voyage().island+' 岛 · '+voyage().active.title:tag(ch,st)+'  '+(mission?.level.title||chapters[ch].levels[st]);
   const miniInfo=kind=>GardenCamp.games.find(g=>g.key===kind);
   const seed=()=>Math.floor(Math.random()*1000000);
   const challenge=(c,s)=> c===9?s:c<2?0:c<6?1:2;
@@ -43,6 +46,7 @@
   function show(view) {
     surface=view;
     $('#game').dataset.view=view;
+    $('#quest').hidden=view!=='quest';
     $('#hub').hidden=view!=='camp';$('#journey').hidden=view!=='side';$('#playground').hidden=view!=='solo';
     document.documentElement.style.setProperty('--season',[0,9,21,42,-18,75,-26,105,155,-48][ch]+'deg');
     $('#school').textContent=chapters[ch].grade;
@@ -50,7 +54,7 @@
     $('#level').textContent=view==='camp'?GardenCamp.worlds[ch]:view==='solo'?miniInfo(freeKind).name:pageTitle();
     $('.nav-map').innerHTML=view==='camp'?icon('star')+chapters.reduce((s,_,i)=>s+allStars(i),0):view==='solo'?icon('map')+'回乐园':'<i>'+art('house')+'</i>回地图';
     if(view==='camp'){
-      $('#hub').innerHTML=GardenCamp.route(ch,st,started,i=>starLine(record.stars[stageKey(ch,i)]||0),log.pet,record);
+      $('#hub').innerHTML=GardenCamp.route(ch,st,started,i=>starLine(record.stars[stageKey(ch,i)]||0),log.pet,record,started&&!mission);
       $('#purse').innerHTML=GardenCamp.coin()+log.coins;
     }else if(view==='side'||view==='solo'){
       const info=miniInfo(view==='side'?side:freeKind);
@@ -60,11 +64,11 @@
         $('#dots').innerHTML='';
       }
       say(info.tip);
-    }else render();
+    }else if(view==='battle')render();
   }
   function resume(){
     if(!started)return start(ch,st);
-    show(side?'side':'battle');
+    show(mission&&mission.step.kind!=='battle'?'quest':side?'side':'battle');
   }
   function camp(){
     close();
@@ -76,6 +80,7 @@
   function setGrade(c){
     if(ch!==c){
       ch=c;st=0;started=false;side='';$('#journey').replaceChildren();
+      mission=null;$('#quest').replaceChildren();
       record.last=[ch,st];save();
     }
     camp();
@@ -114,11 +119,14 @@
         if(result.bonus)score(result.bonus);
         progress.mini(kind,free?soloMisses:adventureMisses);
         if(free){
-          const gift=soloMisses?3:6;
+          const secret=spec.secret===ch&&!Q.bonus(record,ch);
+          if(secret)(log.secrets||={})[ch]=true;
+          const gift=(soloMisses?3:6)+(secret?12:0);
           score(gift);
           const next=GardenPark.daily(park).keys.find(k=>!park.daily.done.includes(k));
           modal('free-win',icon('star')+'挑战成功！','<div class="trophy">'+art('acorn')+'</div>'+
             starLine(result.stars)+'<p class="sub">'+miniInfo(kind).name+' · 金币 +'+gift+'　伙伴经验 +1</p>'+
+            (secret?'<div class="focus-line">首次通过本岛秘境 · 含 12 枚奖励金币</div>':'')+
             '<p class="pk-result">'+(result.stars===3?'独立无误，三星达成！':hinted?'下次试试不看提示，挑战两星！':detail.bonus===false?detail.goal:'无失误完成即可获得三星。')+'</p>'+
             (result.bonus?'<div class="focus-line">每日挑战完成 · 金币 +12</div>':'')+
             (result.pic?'<div class="focus-line">「'+result.pic.name+'」已收入数织图鉴</div>':'')+
@@ -145,10 +153,13 @@
   function teamShield() {return Object.keys(names).every(name=>rank(name)>=2);}
   function grow() {
     for(const id of layout.flat()) {
-      const name=w.cards[id].art, before=rank(name);
-      record.growth[name]=(record.growth[name]||0)+1;
-      if(rank(name)>before)promotions.add(name);
+      addXP(w.cards[id].art,1);
     }
+  }
+  function addXP(name,n){
+    const before=rank(name);
+    record.growth[name]=(record.growth[name]||0)+n;
+    if(rank(name)>before)promotions.add(name);
   }
   function levelUp(){
     if(!promotions.size)return '';
@@ -242,7 +253,7 @@
         note=rank(id)===3?fields[r]+' · '+equation(r,ids)+' = '+plan.goals[r]:
           '先看'+fields[r]+'，用 '+ids.length+' 张牌，第一步做'+({'+':'加法','−':'减法','×':'乘法','÷':'除法'})[first.op]+'。';
       }
-      usedHint=true;
+      if(sea||!mission)usedHint=true;
     }else{
       const n=id==='cactus'&&rank(id)===3?2:1;
       shields+=n;
@@ -314,25 +325,41 @@
     $('#audio').title=record.sound?'关闭音效':'开启音效';
     $('#audio').setAttribute('aria-label',$('#audio').title);
   }
-  function start(c,s) {
+  function start(c,s,classic=false) {
     close();
     started=true;side='';ch=c;st=s;perk='';guard=earnings=chain=0;
     $('#journey').replaceChildren();
+    $('#quest').replaceChildren();
     $('#playground').replaceChildren();
     record.last=[ch,st];save();replay=record.tries[stageKey(ch,st)]||0;
-    event=replay?encounters[seed()%encounters.length]:null;
-    hearts=3;shields=Number(teamShield())+Number(!!log.startShield);
+    mission=classic?null:Q.create(record,ch,st,replay);
+    const fights=!mission||mission.steps.some(q=>q.kind==='battle');
+    event=replay&&(!mission||mission.level.kind==='battle')?encounters[seed()%encounters.length]:null;
+    hearts=3;shields=Number(teamShield())+Number(fights&&!!log.startShield);
     if(event?.kind==='rain')shields+=2;
-    log.startShield=false;save();misses=right=0;busy=false;promotions=new Set();
+    if(fights)log.startShield=false;
+    save();misses=right=0;busy=false;usedHint=false;promotions=new Set();
     $('#school').textContent=chapters[ch].grade;
-    $('#level').textContent=tag(ch,st)+'  '+chapters[ch].levels[st];
-    wave(0);
+    if(mission)runStep();else wave(0);
     if(event)say(event.title+'！'+event.note,'good');
+  }
+  function runStep(){
+    const current=mission;
+    if(current.step.kind==='battle'){
+      $('#quest').replaceChildren();
+      return wave(current.step.tier<0?0:2);
+    }
+    show('quest');
+    Q.mount($('#quest'),current,{art,sound:sfx,done(){
+      if(!started||surface!=='quest'||mission!==current)return;
+      if(current.part+1<current.steps.length){current.part++;runStep();}
+      else results(true);
+    }});
   }
   function wave(i) {
     wv=i;swapFrom=-1;firstHint=false;
     const tutorial=ch===0&&st===0;
-    w=i===0&&(!tutorial||replay)?GardenMath.strategyWave(ch,st,tutorial?replay-1:replay):makeWave(ch,st,wv,replay);
+    w=i===0&&(!tutorial||replay)?GardenMath.strategyWave(ch,st,tutorial?replay-1:replay):makeWave(ch,mission?mission.step.tier:st,wv,replay);
     layout=[[],[],[]]; locked=[false,false,false];
     usedHint=false;usedSkill='';comboRows=new Set();
     if(i===0&&event?.kind==='copy'){
@@ -356,9 +383,9 @@
     $('#hearts').innerHTML=range(3).map(i=>'<i class="'+(i<hearts?'':'lost')+'">'+gIcon('heart')+'</i>').join('');
     $('#hearts').setAttribute('aria-label','剩余爱心 '+hearts);
     $('#shield').innerHTML=shields?icon('shield')+'×'+shields:'';
-    const step=sea?voyage().step:wv;
-    $('#progress').textContent=sea?'第 '+(step+1)+' / 4 站':'第 '+(step+1)+' / 3 波';
-    $('#dots').innerHTML=range(sea?4:3).map(i=>'<i class="'+(i<=step?'on':'')+'"></i>').join('');
+    const step=sea?voyage().step:mission?mission.part:wv;
+    $('#progress').textContent=sea?'第 '+(step+1)+' / 4 站':mission?(step?'首领决战':'守住三路'):'第 '+(step+1)+' / 3 波';
+    $('#dots').innerHTML=range(sea?4:mission?mission.steps.length:3).map(i=>'<i class="'+(i<=step?'on':'')+'"></i>').join('');
   }
   const match = r=>exact(w,r,layout[r]);
   const calc = r=>calculate(w,r,layout[r]);
@@ -606,7 +633,7 @@
       grow();
       if(double)log.dualClears=(log.dualClears||0)+1;
       if(sea)return land(chain,!misses);
-      save();render();if(wv===2)results(true);else quiz();
+      save();render();if(mission||wv===2)results(true);else quiz();
     }
   }
 
@@ -628,29 +655,44 @@
   function starLine(n){
     return '<span class="stars">'+range(3).map(i=>'<i class="'+(n>i?'':'lost')+'">'+gIcon('star')+'</i>').join('')+'</span>';
   }
-  function map(c) {
-    viewed=c;
+  function map(c,classic=false) {
+    viewed=c;mapClassic=classic;
     const data=chapters[c];
     const total=chapters.reduce((s,_,idx)=>s+allStars(idx),0);
-    modal('map',icon('map')+'关卡地图',
+    modal('map',icon('map')+(classic?'经典路线':'数学大冒险'),
       '<div class="mapinfo"><span>选择年级，任意关卡都能玩</span><strong>'+icon('star')+total+' / 90</strong></div>'+
       '<div class="chapters">'+chapters.map((v,i)=>'<button data-action="grade" data-index="'+i+'" class="'+(i===c?'active ':'')+(i===9?'olympic':'')+'">'+v.grade+'</button>').join('')+'</div>'+
-      '<div class="stageList">'+data.levels.map((label,i)=>
+      '<div class="stageList">'+(classic?data.levels.map((label,i)=>
         '<button data-action="level" data-index="'+i+'"><span>'+art(['bud','blue','boss'][i])+'</span><strong>'+tag(c,i)+'　'+label+'</strong><small>'+
-        (c===9?['初阶','中阶','高阶'][i]:['连心','移形','逆风'][i])+' · '+data.topic+'</small>'+starLine(record.stars[stageKey(c,i)]||0)+'</button>').join('')+
-      '</div><div class="actions">'+(surface==='camp'?button('set-grade',icon('sprout')+'切换学期','secondary'):button('album',icon('sprout')+'伙伴图鉴','secondary'))+button('practice',icon('book')+data.grade+'练习','secondary')+'</div>'+
-      '<small class="fineprint">换学期或进入关卡会重新布阵，星星会保留。</small>');
+        (c===9?['初阶','中阶','高阶'][i]:['连心','移形','逆风'][i])+' · '+data.topic+'</small>'+starLine(record.stars[stageKey(c,i)]||0)+'</button>'):
+        Q.route[c].map((q,i)=>'<button data-action="level" data-index="'+i+'"><span>'+Q.picture(q)+'</span><strong>'+tag(c,i)+'　'+q.title+
+          '</strong><small>'+q.category+' · '+q.focus+'</small>'+starLine(record.stars[stageKey(c,i)]||0)+'</button>')).join('')+
+      '</div><div class="actions">'+button('route',icon(classic?'map':'swords')+(classic?'新冒险':'经典路线'),'secondary')+(surface==='camp'?button('set-grade','切换学期','secondary'):button('album','伙伴图鉴','secondary'))+button('practice',icon('book')+'学期练习','secondary')+'</div>'+
+      '<small class="fineprint">'+(classic?'经典路线保留布阵、推理、奇遇和首领战。':'通关同一座岛的三关即可解锁秘境。')+'两条路线共享历史最高星级。</small>');
+  }
+  function secret(){
+    const n=Q.completed(record,ch),item=miniInfo(Q.secrets[ch]);
+    modal('treasure',icon('lantern')+GardenCamp.worlds[ch]+'秘境',
+      '<div class="trophy">'+GardenChests.art('#7051b8',n===3)+'</div>'+
+      '<p class="sub">'+(n<3?'再通关本岛 '+(3-n)+' 个不同关卡，即可揭开隐藏任务。':item.name+' · '+item.brief)+'</p>'+
+      '<p class="summary">'+(Q.bonus(record,ch)?'已经领取过宝藏，还可以再次挑战。':'首次完成秘境，额外获得 12 枚金币。')+'</p>'+
+      '<div class="actions">'+button('close','回地图','secondary')+(n===3?button('enter-secret','进入秘境'):'')+'</div>');
   }
   function album() {
     modal('album',icon('sprout')+'植物进化',plants.album(record));
   }
   function help(){
     const duringSide=surface==='solo'||surface==='side';
-    const list=surface==='camp'||duringSide?[
-      ['swords','守园冒险','每关先布阵，再破解一道谜题，接着选一种奇遇，最后迎战首领。点上方木牌更换学期。'],
+    const list=surface==='quest'?[
+      [mission.step.icon,mission.step.title,mission.step.goal+mission.step.how],
+      ['star','赢得星星','通关保底一星。每用一次普通提示少一星。撤销和重来都不扣星，也不会清除提示记录。'],
+      ['sprout','领队帮忙','进化领队每关有一次免费提示，觉醒后有两次。完成任务时，向导植物可得到 2 点经验。'],
+      ['map','暂停冒险','点回地图可暂时离开。选择继续冒险返回原处，切换关卡或关闭应用会重置本关。']
+    ]:surface==='camp'||duringSide?[
+      ['swords','数学大冒险','点木牌选关。每岛三种任务，全部完成开启秘境。地图里的经典路线可重玩原有守园冒险。'],
       ['map','智慧游乐岛','乐园有五个分区、20 款游戏。自由挑战可以单独选难度。通关一星，独立完成两星，无误并达成目标得三星。'],
       ['bulb','先猜想，再验证','想不到时看提示。答错一次能再想想，第二次会给出完整解法。'],
-      ['sprout','植物进化','每张上阵植物守住一波得 1 点经验，4 点进化，12 点觉醒。在营地选领队。'],
+      ['sprout','植物进化','守园每张上阵卡得 1 点经验，探索任务也能培养植物。4 点进化，12 点觉醒。进化领队可以免费提示。'],
       ['crown','随机远征','点帆船选路线，每岛有四站。第一、三站有强化。金币逐站入账，远征自动保存。']
     ]:[
       ['sprout','每路最多追加两张卡','点已种的卡收回。点左上角的植物技能可以选一张增援卡。'],
@@ -658,11 +700,11 @@
       ['crown','同路两张卡能连击','同路双卡命中，含乘除加一面护盾，纯加减通关多得 '+price()+' 金币。'],
       ...(w.strategies?[['target','多解布阵','点多解布阵选提示方向。出击前只用基础牌找齐两种解，通关多得 5 金币。']]:[]),
       sea?['flag','随机远征','护盾优先抵挡伤害，精英失误受两次伤害。每站最多带走三面盾。'+(voyage().boons.map(b=>b.title+' · '+b.desc).join('。'))]:
-      ['star','赢得三颗星','通关、战斗与奇遇无失误、推理第一次就答对各得一颗星。护盾可挡一次伤害。']
+      ['star','赢得三颗星',mission?'通关至少一星。每次失误扣一星，本场用过提示扣一星。首领前的任务提示也会计入。':'通关、战斗与奇遇无失误、推理第一次就答对各得一颗星。护盾可挡一次伤害。']
     ];
     modal('help',icon('book')+'守园指南',
       '<div class="instructions">'+list.map(([a,b,c])=>'<div>'+icon(a)+'<p><b>'+b+'</b>'+c+'</p></div>').join('')+'</div>'+
-      '<div class="actions">'+(sea?button('retire','结束远征','secondary'):surface==='battle'||surface==='side'?button('restart','本关重来','secondary'):'')+button('close','知道啦')+'</div>');
+      '<div class="actions">'+(sea?button('retire','结束远征','secondary'):surface==='battle'||surface==='side'||surface==='quest'?button('restart','本关重来','secondary'):'')+button('close','知道啦')+'</div>');
   }
   function mystery(){
     const tier=challenge(ch,st);
@@ -720,7 +762,7 @@
     const label=active?(quizMode==='relay'?['芽芽队','莓莓队'][index%2]+'答题 · '+(index+1)+' / 6':'第 '+(index+1)+' 题')+
       ' · '+['热身','进阶','挑战'][problem.difficulty]:practice?quizGrade+' · '+(index+1)+' / '+quizList.length:'答对获得护盾，下一波选路线和奖励';
     modal('quiz',icon(practice?'book':'shield')+(practice?({base:'课内练习',review:'错题回顾',relay:'双人接力',endless:'天天新题',similar:'同类挑战'}[quizMode]||'奥数探案'):'森林谜案'),
-      '<p class="sub">'+label+'</p><div class="question"><b>'+problem.topic+'</b><p>'+problem.prompt+'</p></div>'+
+      '<p class="sub">'+label+'</p><div class="question"><b>'+problem.topic+'</b><p>'+problem.prompt+'</p>'+figureHtml(problem)+'</div>'+
       '<div class="answers">'+problem.choices.map((s,i)=>'<button data-action="answer" data-index="'+i+'"><b>'+'ABCD'[i]+'</b><span>'+s+'</span></button>').join('')+'</div>'+
       '<div id="feedback" aria-live="polite">'+(problem.hint?'<div class="actions">'+button('clue',icon('bulb')+'看一条线索','secondary')+'</div>':'')+'</div>',practice);
   }
@@ -791,24 +833,39 @@
   }
   function returnSet(){if(origin==='map')map(viewed);else if(origin==='report')report();else mystery();}
   function results(win){
+    if(!started)return;
     started=false;
-    const earned=win?(1+Number(!misses)+Number(right===1)):0, key=stageKey(ch,st);
+    const earned=!win?0:mission?Math.max(1,3-mission.paid-misses-Number(usedHint)):1+Number(!misses)+Number(right===1);
+    const key=stageKey(ch,st),before=Q.completed(record,ch);
+    let growth='';
     if(win){
+      if(mission?.buddy){
+        const {buddy,leader}=mission;
+        addXP(buddy,2);
+        growth=names[buddy]+'经验 +2';
+        if(leader&&leader!==buddy){
+          addXP(leader,1);growth+='　'+names[leader]+'经验 +1';
+        }
+      }
       record.stars[key]=Math.max(record.stars[key]||0,earned);
       record.tries[key]=(record.tries[key]||0)+1;
       earnings=8+earned*2+chain+(perk==='rich'?15:0);
+      record.last=st===2?(ch===9?[ch,st]:[ch+1,0]):[ch,st+1];
       log.petXP+=2;score(earnings);
-      record.last=st===2?(ch===9?[ch,st]:[ch+1,0]):[ch,st+1];save();
     }
     sfx(win?'win':'ouch');
-    modal('result',win?'守护成功！':'再来一次吧',
+    const opened=win&&before<3&&Q.completed(record,ch)===3;
+    modal('result',win?(mission?mission.level.title+' · 成功！':'守护成功！'):'再来一次吧',
       (win?'<div class="loot">'+GardenCamp.coin()+'金币 +'+earnings+'　伙伴经验 +2</div>':'')+
       '<div class="trophy">'+art(win?'acorn':'plum')+'</div>'+starLine(earned)+
-      '<p class="sub">'+chapters[ch].levels[st]+'　·　推理首次答对 '+right+' / 1</p>'+
-      '<p class="summary">'+(!win?'爱心用完了。用提示找找合适的卡片组合吧。':
+      (mission?(win?'<p class="sub">'+(growth||'上阵植物已获得经验')+'</p>':''):
+        '<p class="sub">'+chapters[ch].levels[st]+'　·　推理首次答对 '+right+' / 1</p>')+
+      '<p class="summary">'+(!win?'爱心用完了。用提示找找合适的卡片组合吧。':mission?
+        (mission.step.kind==='battle'?'守住了三条路，果园安全啦！':mission.summary):
         earned===3?'精准出击，解谜全对！':'再挑战一次，试试全程无失误、推理答对。')+'</p>'+
+      (opened?'<div class="focus-line">'+GardenCamp.worlds[ch]+'的秘境开启了！</div>':'')+
       levelUp()+
-      '<div class="actions">'+button('return-world','回地图','secondary')+button('restart','再玩一次',win?'secondary':'primary')+
+      '<div class="actions">'+button(opened?'camp':'return-world','回地图','secondary')+button('restart','再玩一次',win?'secondary':'primary')+
       (win&&ch*3+st<29?button('next','下一关'):'')+'</div>',false);
   }
   function swap(r){
@@ -906,7 +963,7 @@
     const retry=a.wrong!=null;
     modal('quiz sea-quiz',icon('bulb')+'远征 · 森林谜案',
       '<p class="sub">爱心 '+run.hearts+'　护盾 '+run.shields+'　'+(retry?'跟着线索再想一想，这次不扣爱心。':'首答正确获得护盾，答错受一次伤害。')+'</p>'+
-      '<div class="question"><b>'+q.topic+'</b><p>'+q.prompt+'</p></div><div class="answers">'+
+      '<div class="question"><b>'+q.topic+'</b><p>'+q.prompt+'</p>'+figureHtml(q)+'</div><div class="answers">'+
       q.choices.map((s,i)=>'<button data-action="sea-answer" data-index="'+i+'" '+(a.wrong===i?'disabled class="wrong"':'')+'><b>'+'ABCD'[i]+'</b>'+s+'</button>').join('')+'</div>'+
       (retry||a.hint?'<div class="analysis">'+q.hint+'</div>':'')+
       '<div class="actions">'+button('camp','回营地','secondary')+(!a.hint&&!retry?button('sea-hint','看线索','secondary'):'')+button('retire','结束远征','secondary')+'</div>',false);
@@ -1008,7 +1065,9 @@
       case 'swap':swap(+row);break;
       case 'home':if(surface==='camp')map(ch);else if(surface==='solo'){camp();arcade();}else camp();break;
       case 'return-world':if(record.last)[ch,st]=record.last;camp();break;
-      case 'goto':if(started&&st===+index)resume();else start(ch,+index);break;
+      case 'goto':if(started&&mission&&st===+index)resume();else start(ch,+index);break;
+      case 'secret':secret();break;
+      case 'enter-secret':if(Q.completed(record,ch)===3)encounter(Q.secrets[ch],true,{secret:ch});break;
       case 'prev-grade':(started?map:setGrade)((ch+9)%10);break;
       case 'next-grade':(started?map:setGrade)((ch+1)%10);break;
       case 'arcade':arcade();break;
@@ -1056,10 +1115,11 @@
       case 'again':encounter(freeKind,true,freeSpec.two?{two:3-freeSpec.two}:{});break;
       case 'journey':perk=b.dataset.perk;encounter(b.dataset.kind,false);break;
       case 'map':if(sea)help();else map(ch);break;
-      case 'grade':map(+index);break;
-      case 'level':start(viewed,+index);break;
-      case 'restart':start(ch,st);break;
-      case 'next':start(st===2?ch+1:ch,(st+1)%3);break;
+      case 'route':map(viewed,!mapClassic);break;
+      case 'grade':map(+index,mapClassic);break;
+      case 'level':start(viewed,+index,mapClassic);break;
+      case 'restart':start(ch,st,!mission);break;
+      case 'next':start(st===2?ch+1:ch,(st+1)%3,!mission);break;
       case 'set-grade':setGrade(viewed);break;
       case 'help':help();break;
       case 'album':origin=openPanel==='map'?'map':'camp';album();break;

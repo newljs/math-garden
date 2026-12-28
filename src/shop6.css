@@ -1,0 +1,80 @@
+.sh6-store{
+  position:absolute;inset:0;isolation:isolate;overflow:hidden;user-select:none;
+  color:#653315;font-size:3.45cqw;line-height:1.25;font-weight:900;
+  background:linear-gradient(0deg,#ffcb8d88,#fff7ca22),url('../assets/arcade/garden.jpg') center/cover;
+}
+.sh6-store:before,.sh6-store:after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.sh6-store:before{
+  inset:0 0 auto;height:10%;
+  background:linear-gradient(#82311c44,transparent 28%,#fbe1a94d 84%,#8d301112),repeating-linear-gradient(90deg,#ff6550 0 8.3333%,#fff8ce 8.3333% 16.6666%);
+  mask:radial-gradient(50% 100% at 50% 0,#000 98%,transparent 100%) 0 0/8.3333% 100%;
+}
+.sh6-store:after{
+  inset:55% 0 0;border-top:.61cqw solid #6d3516;
+  background:var(--grain,linear-gradient(transparent,transparent)),repeating-linear-gradient(0deg,transparent 0 6.5cqw,#b75c2e 6.5cqw 6.9cqw,#ffe5a8 6.9cqw 7.4cqw),
+     linear-gradient(#ffe2a4,#e68d46);
+  box-shadow:inset 0 .73cqw #fff0b7,inset 0 1.4cqw #f9b369;
+}
+.sh6-store button{color:inherit;font:inherit;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:1.2cqw}
+.sh6-store svg{width:100%;height:100%;display:block;pointer-events:none;flex:none}
+.sh6-store .sh6-paper,.sh6-stock button:not(.sh6-cash),.sh6-ticket,.sh6-bill,.sh6-customers>b{
+  border:.58cqw solid #793a1d;border-radius:3.2cqw;
+  background:linear-gradient(#fffef5,#fff1bf);
+  box-shadow:inset 0 .76cqw white,inset 0 -.95cqw #ffca66,0 .61cqw #763919,0 1.2cqw .65cqw #61330d43;
+}
+.sh6-order{position:absolute;left:4%;top:13%;width:41%;height:54%;padding:1.4cqh 2.3cqw 2.2cqh;display:grid;grid-template-rows:28% repeat(3,24%)}
+.sh6-ticket,.sh6-bill,.sh6-customers>b{display:flex;align-items:center;justify-content:center;gap:1.2cqw}
+.sh6-order .sh6-ticket{background:none;box-shadow:none;border:none;border-radius:0;border-bottom:.38cqw dashed #d79c4a;padding-bottom:.75cqh;font-size:3.75cqw}
+.sh6-order .sh6-ticket svg{width:9cqw}
+.sh6-line{display:flex;align-items:center;justify-content:space-between;gap:.52cqw}
+.sh6-line svg{width:7.1cqw}
+.sh6-line span{display:flex;justify-content:center;align-items:center;background:#ffdc89;border-radius:3cqw;min-width:13cqw;min-height:5.1cqw}
+.sh6-ok span{background:#c0ec7a;color:#336310}
+.sh6-over span{background:#ffa587;color:#88250f}
+.sh6-sundae{position:absolute;top:12%;left:46%;width:53%;height:57%}
+.sh6-sundae>svg{filter:drop-shadow(0 1.1cqh .5cqh #7b3d255e)}
+.sh6-sundae .sh6-fruit{position:absolute;width:24%;aspect-ratio:1;filter:drop-shadow(0 .4cqw .21cqw #a84c1d6e);border-radius:50%}
+.sh6-stock{display:flex;position:absolute;left:2.5%;right:2.5%;bottom:4%;height:24%;align-items:center;justify-content:space-evenly;border-radius:3cqw;border:.61cqw solid #773813;background:#b66a34;box-shadow:inset 0 1cqw #8e4826,0 .58cqw #ffd07e}
+.sh6-stock button:not(.sh6-cash){width:30%;height:78%;font-size:3.8cqw;padding-bottom:.7cqh}
+.sh6-stock button svg{width:10.4cqw;height:10.4cqw}
+.sh6-cake{position:absolute;left:39%;width:min(59cqw,81cqh);top:54%;translate:0 -50%;cursor:pointer;aspect-ratio:1;touch-action:manipulation;filter:drop-shadow(0 .9cqw #8f4722) drop-shadow(0 .98cqw .5cqw #6c351e64)}
+.sh6-cake>svg{position:absolute;inset:0}
+.sh6-cut{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border-radius:50%}
+.sh6-customers{position:absolute;left:3%;top:14%;width:34.5%;height:80%;display:grid;grid-template-rows:18% 36% 36%;gap:5%}
+.sh6-customers>b,.sh6-ticket,.sh6-bill{font-size:3.85cqw}
+.sh6-customers button{font-size:3.25cqw;gap:.65cqw;line-height:1.35}
+.sh6-guest strong,.sh6-guest small{display:block}
+.sh6-guest strong{font-size:4.2cqw}
+.sh6-guest small{font-size:2.88cqw}
+.sh6-customers .sh6-g0{background:linear-gradient(#fff,#b5f2ff);box-shadow:inset 0 -.85cqw #67bddc,0 .6cqw #743817}
+.sh6-customers .sh6-g1{background:linear-gradient(#fff,#ffd2df);box-shadow:inset 0 -.85cqw #ec819a,0 .6cqw #743817}
+.sh6-customers svg{width:13.4cqw;max-height:90%}
+.sh6-store button[aria-pressed=true]{outline:.8cqw solid #ffed36;outline-offset:-1.1cqw;border-color:#2e831f;box-shadow:0 0 0 .45cqw #2e831f,0 .7cqw .48cqw #612f1180}
+.sh6-store>.sh6-ticket{position:absolute;top:12%;left:14%;width:72%;height:14%}
+.sh6-store>.sh6-ticket svg{width:10cqw;height:10cqw;rotate:-6deg}
+.sh6-bill{position:absolute;left:11%;width:78%;bottom:4%;height:12%;background:linear-gradient(#ffefab,#ffe08b)}
+.sh6-menu{position:absolute;left:4%;right:4%;top:30%;bottom:20%;display:grid;grid-template-columns:13% repeat(3,27%);grid-template-rows:46% 46%;gap:8% 2%;align-items:center}
+.sh6-menu>b{text-align:center;background:#8c401f;border:.46cqw solid #68321a;border-radius:2cqw;color:#fff8cf;box-shadow:inset 0 .4cqw #c77a3b,0 .4cqw #fff2c9;padding:1cqw .5cqw}
+.sh6-menu button{height:100%;gap:.1cqw;font-size:3.24cqw}
+.sh6-menu button[aria-pressed=true]{background:linear-gradient(#efffc2,#a1eb67)}
+.sh6-menu button svg{width:12cqw;max-height:93%}
+.sh6-receipt{position:absolute;left:3%;top:13%;width:41%;height:52%;display:grid;grid-template-rows:repeat(4,25%);padding:.95cqw 2cqw 1.6cqw;align-items:center;text-align:center}
+.sh6-receipt b{font-size:3.9cqw;letter-spacing:.3cqw;border-bottom:.33cqw dashed #bc7038;padding-bottom:1cqh}
+.sh6-receipt>div{display:flex;align-items:center;justify-content:space-between;height:100%}
+.sh6-receipt svg{width:8.6cqw}
+.sh6-receipt strong{border-top:.33cqw dashed #bc7038;padding-top:1cqh;font-size:3.85cqw}
+.sh6-tray{position:absolute;left:46%;width:51%;top:13%;height:52%;border:.77cqw solid #703a17;border-radius:4.8cqw;background:linear-gradient(#84ebda,#42b6ae);box-shadow:inset 0 .75cqw #ccfff3,inset 0 -1.1cqw #148e85,0 .7cqw #703a17,0 1.2cqw .72cqw #6d361b73;display:flex;flex-direction:column;align-items:center;padding:1.6cqw 1.2cqw 2.35cqw;gap:1.3cqh}
+.sh6-tray>b{font-size:3.95cqw;padding:.4cqw 3.2cqw;background:#fff6c9;border-radius:3.3cqw;border:.52cqw solid #924e1f;box-shadow:inset 0 -.47cqw #ffcb77}
+.sh6-tray>div{width:100%;flex:1;min-height:0;display:grid;grid-template-columns:48% 48%;grid-template-rows:47% 47%;gap:6% 4%;padding:.7cqw 1.08cqw;border-radius:2.5cqw;background:#31998f;box-shadow:inset 0 .59cqw #18756e}
+.sh6-tray .sh6-blank{border:.45cqw dashed #a2dfd9;border-radius:2.7cqw}
+.sh6-tray button{color:#fff7cc;text-shadow:0 .32cqw #005047;gap:.35cqw;font-size:3.5cqw}
+.sh6-tray button svg{width:10.5cqw;max-height:100%}
+.sh6-over-tray .sh6-tray{outline:.85cqw dashed #fff66d;outline-offset:-1.3cqw}
+.sh6-tier3 .sh6-stock{height:27%}
+.sh6-stock button.sh6-cash{height:94%;aspect-ratio:1;touch-action:none;border-radius:50%;filter:drop-shadow(0 .64cqw .28cqw #653b1d88)}
+.sh6-stock button.sh6-cash svg{width:100%;height:100%}
+.sh6-ghost{position:absolute;width:16%;pointer-events:none;translate:-50% -60%;z-index:4;filter:drop-shadow(0 .9cqw .28cqw #68260f80)}
+.sh6-store button.shop-tip{outline:.78cqw dashed #1768d1;outline-offset:.1cqw;background-color:#fff399;box-shadow:0 0 0 .9cqw #fff79c,0 0 1.3cqw .85cqw #ffce44;z-index:2;position:relative}
+.sh6-store button.shop-tip:is(.sh6-cut,.sh6-fruit){position:absolute}
+.sh6-store.shop6-done .sh6-bill,.sh6-store.shop6-done .sh6-order,.sh6-store.shop6-done .sh6-receipt{background:linear-gradient(#fff,#d2ff94)}
+

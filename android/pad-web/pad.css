@@ -45,8 +45,12 @@ html.pad-app img {
   html.pad-app .placed:hover span {
     filter: none;
   }
+  /* Preserve the map's translate(-50%,-57%) anchor after a touch. */
+  html.pad-app .isle-stop:hover {
+    scale: 1;
+    filter: none;
+  }
   html.pad-app .scale-game .sc-pick:not(:disabled):hover,
-  html.pad-app .isle-stop:hover,
   html.pad-app .isle-nav > button:hover,
   html.pad-app .skill-list button:hover,
   html.pad-app .extra-pool button:hover {

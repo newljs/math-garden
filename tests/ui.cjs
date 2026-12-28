@@ -56,6 +56,10 @@ async function test(browser) {
   await page.goto(url);
   await shot('camp');
   await act('resume');
+  await wait('#quest .canal-bed');
+  await act('home');
+  // The original tutorial and multi-wave campaign now live on the classic route.
+  await act('map');await act('route');await act('level','[data-index="0"]');
   await tap('.empty');
   assert.equal(await page.locator('.placed').count(),1);
   await act('home');
@@ -115,7 +119,7 @@ async function test(browser) {
     await tap('.map-friend');
     const button=page.locator('[data-action=captain][data-kind="'+id+'"]');
     if(await button.isEnabled())await button.tap();
-    await tap('.dismiss');await act('map');await act('level','[data-index="0"]');
+    await tap('.dismiss');await act('map');await act('route');await act('level','[data-index="0"]');
     await tap('#leader');await act('activate');
     if(await page.locator('dialog.magic-pick[open]').count())await act('add-extra');
     assert.equal(await page.locator('#leader.spent').count(),1,id);
@@ -168,7 +172,7 @@ async function test(browser) {
   assert.equal((await rec()).growth.sun,4);
   await act('camp');await tap('.map-friend');
   assert.equal(await page.locator('.evo-sun button').getAttribute('aria-pressed'),'true');
-  await tap('.dismiss');await act('map');await act('grade','[data-index="6"]');await act('level');
+  await tap('.dismiss');await act('map');await act('route');await act('grade','[data-index="6"]');await act('level');
   await tap('#leader');await act('activate');
   assert.equal(await page.locator('.card').count(),6);
   console.log('Scouted reverse boss, nursery promotion and fraction fusion passed.');

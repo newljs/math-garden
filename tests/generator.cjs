@@ -5,7 +5,7 @@
 const assert = require('node:assert/strict');
 global.window = {};
 require('../src/generator.js');
-const {generate, topics} = window.GardenGenerator;
+const {generate, topics, renderFigure} = window.GardenGenerator;
 const numbers = s => (s.match(/\d+(?:\.\d+)?/g) || []).map(Number);
 const range = (start, end) => Array.from({length:end - start + 1}, (_, i) => start + i);
 const only = arr => {
@@ -21,7 +21,7 @@ const solvers = {
   },
   周期推理(values, text) {
     const colors = text.match(/按(.+?)的顺序/)[1].split('、');
-    const offset = values.length===1 ? 0 : values[0]*values[1];
+    const offset = values.length===1 ? 0 : values[0];
     for (let i=0; i<offset+values.at(-1)-1; i++) colors.push(colors.shift());
     return colors[0]+'色';
   },
@@ -163,6 +163,96 @@ const solvers = {
     const doubles=ab+ac+bc-3*all;
     if (text.includes('至少')) return singles+doubles+all;
     return text.includes('恰好') ? doubles : singles;
+  },
+  和差问题(nums, text) {
+    if (text.includes('周长')) return (nums[0]/2 - nums[1])/2;
+    if (text.includes('三个')) return nums[1] + nums[2] - nums[0];
+    return (nums[0] - nums[1])/2;
+  },
+  和倍差倍(nums, text) {
+    if (nums.length===3) return nums[0]/(1 + nums[1] + nums[2]);
+    return text.includes('多') ? nums[0]/(nums[1] - 1) : nums[0]/(nums[1] + 1);
+  },
+  年龄问题(nums, text) {
+    if (text.includes('和是')) return (nums[0] - 2*nums[1])/(nums[2] + 1) + nums[1];
+    if (text.includes('倍')) return (nums[0] - nums[1])/(nums[2] - 1) - nums[1];
+    return nums[0] - nums[1];
+  },
+  植树问题([length, gap], text) {
+    const gaps = length/gap;
+    if (text.includes('两侧')) return (gaps - 1)*2;
+    if (text.includes('圆形')) return gaps;
+    return gaps + 1;
+  },
+  鸡兔同笼([heads, legs], text) {
+    if (text.includes('三轮车')) return 4*heads - legs;
+    const rabbits = (legs - 2*heads)/2;
+    return text.includes('鸡有几只') ? heads - rabbits : rabbits;
+  },
+  相遇追及(nums, text) {
+    if (text.includes('还相距')) return (nums[0] - nums[3])/(nums[1] + nums[2]);
+    if (text.includes('追上')) return nums[0]*nums[1]/(nums[2] - nums[0]);
+    return nums[0]/(nums[1] + nums[2]);
+  },
+  浓度配比(nums, text) {
+    if (text.includes('变成')) return nums[0]*nums[1]/nums[2] - nums[0];
+    if (text.includes('再')) return nums[0]*nums[1]/(nums[0] + nums[2]);
+    return nums[0]*100/(nums[0] + nums[1]);
+  },
+  最值问题(nums, text) {
+    if (text.includes('篱笆')) {
+      const semi = nums[0]/2;
+      let best = 0;
+      for (let a=1; a<semi; a++) best = Math.max(best, a*(semi - a));
+      return best;
+    }
+    if (text.includes('积最大')) {
+      const total = nums[0];
+      return Math.floor(total/2)*Math.ceil(total/2);
+    }
+    const product = nums[0];
+    let best = Infinity;
+    for (let a=1; a*a<=product; a++) if (product%a===0) best = Math.min(best, a + product/a);
+    return best;
+  },
+  找次品(nums, text) {
+    if (text.includes('最多')) return 3**nums[0];
+    let k = 1;
+    while (3**k < nums[0]) k++;
+    return k;
+  },
+  竖式谜(nums, text) {
+    if (text.includes('第一个')) {
+      const [b, k, c, e] = nums;
+      return only(range(1,10).filter(a => {
+        const p = (10*a + b)*k;
+        return Math.floor(p/100)===c && p%10===e;
+      }));
+    }
+    if (text.includes('相同')) {
+      const [k, lead] = nums;
+      return only(range(1,10).filter(x => x*k === 10*lead + x));
+    }
+    const [tens, add, total] = nums;
+    return total - add - 10*tens;
+  },
+  握手排队(nums, text) {
+    const fact = k => { let v=1; for (let i=2; i<=k; i++) v*=i; return v; };
+    if (text.includes('各选')) return nums[0]*nums[1];
+    if (text.includes('站成一排')) return fact(nums[0]) - fact(nums[0]-1);
+    return nums[0]*(nums[0]-1)/2;
+  },
+  钟面角度([h, m=0]) {
+    const raw = Math.abs(30*h + 0.5*m - 6*m);
+    return Math.min(raw, 360 - raw);
+  },
+  日历推算(nums, text) {
+    const days = '一二三四五六日';
+    const start = text.match(/星期([一二三四五六日])/)[1];
+    const shift = k => '星期' + days[(days.indexOf(start) + (k%7 + 7)%7)%7];
+    if (text.includes('最后一天')) return shift(nums.at(-1) - 1);
+    if (text.includes('某月')) return shift(nums.at(-1) - nums[0]);
+    return shift(nums[0]);
   }
 };
 
@@ -173,6 +263,11 @@ function verify(q) {
   assert.ok(q.explanation.length<=85 && q.hint.length<=45);
   assert.ok(q.choices.every(s => typeof s==='string' && s.length && s.length<=12));
   assert.doesNotMatch(JSON.stringify(q), /undefined|NaN|Infinity|\d\.\d{5}|\$\{|-\d/);
+  if (q.figure !== undefined) {
+    const html = renderFigure(q.figure);
+    assert.match(html, /^<figure class="q-figure">/);
+    assert.doesNotMatch(html, /undefined|NaN|Infinity/);
+  }
   const expected=solvers[q.skill](numbers(q.prompt),q.prompt);
   if (typeof expected==='number') assert.ok(Number.isFinite(expected) && expected>0);
   const matches=q.choices.map((str,i) => (typeof expected==='number'?parseFloat(str):str)===expected ? i : -1).filter(i=>i!==-1);
@@ -219,3 +314,37 @@ for (const [skill,stats] of exercised) {
   variations+=stats.prompts.size;
 }
 console.log('Verified',checked,'questions across',exercised.size,'skills and',variations,'different prompts.');
+
+// Figure field contract: one renderer turns structured specs into SVG in both the
+// quiz panel and the expedition puzzle; invalid items are skipped and text is escaped.
+const figure = {
+  view: [0, 0, 240, 120], label: '数线段', caption: '图 1',
+  items: [
+    {type:'line', x1:20, y1:80, x2:220, y2:80, width:3},
+    {type:'dot', x:40, y:80},
+    {type:'circle', cx:120, cy:40, r:18, fill:'leaf', stroke:'green'},
+    {type:'rect', x:10, y:10, w:30, h:20, rx:4, fill:'paper', dashed:true},
+    {type:'polygon', points:[[160,20],[200,20],[180,50]], fill:'yellow'},
+    {type:'polyline', points:[[20,30],[60,30],[60,60]], stroke:'blue'},
+    {type:'text', x:120, y:110, text:'<线段 & 端点>', size:12, fill:'ink', bold:true},
+    {type:'unknown', x:1},
+    {type:'line', x1:'x', y1:1, x2:2, y2:3},
+    null
+  ]
+};
+const html = renderFigure(figure);
+assert.match(html, /^<figure class="q-figure"><svg viewBox="0 0 240 120" role="img" aria-label="数线段" focusable="false">/);
+assert.match(html, /<line x1="20" y1="80" x2="220" y2="80"[^>]*stroke-width="3"/);
+assert.match(html, /<circle cx="40" cy="80" r="2\.6" fill="#5b3015"\/>/);
+assert.match(html, /<circle cx="120" cy="40" r="18" fill="#c9e88a" stroke="#6fb43e"/);
+assert.match(html, /<rect x="10" y="10" width="30" height="20" rx="4"[^>]*stroke-dasharray=/);
+assert.match(html, /<polygon points="160,20 200,20 180,50" fill="#ffd166"/);
+assert.match(html, /<polyline points="20,30 60,30 60,60" fill="none" stroke="#4aa7d8"/);
+assert.ok(html.includes('&lt;线段 &amp; 端点&gt;') && !html.includes('<线段'));
+assert.ok(html.includes('<figcaption>图 1</figcaption>'));
+assert.doesNotMatch(html, /undefined|NaN|Infinity|unknown/);
+assert.equal(renderFigure(null), '');
+assert.equal(renderFigure({items:[]}), '');
+assert.equal(renderFigure({view:[0,0,0,10], items:[{type:'dot', x:1, y:1}]}), '');
+assert.equal(renderFigure({view:[100,60], items:[{type:'dot', x:50, y:30}]}).includes('viewBox="0 0 100 60"'), true);
+console.log('Figure renderer passed.');

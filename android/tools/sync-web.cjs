@@ -38,6 +38,17 @@ fs.mkdirSync(dest, { recursive: true });
 
 // 1. index.html: tablet viewport, pad-app class, last-loaded pad.css, pad.js after game.js.
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+// 跳过源目录里不存在的本地样式和脚本（例如尚未实现的 6.0 草稿模块），避免安卓页出现 404。
+const skipped = [];
+html = html.replace(
+  /^[ \t]*<(?:link\b[^>]*\bhref="([^"]+)"[^>]*\/?>|script\b[^>]*\bsrc="([^"]+)"><\/script>)[ \t]*\r?\n/gm,
+  (line, css, js) => {
+    const file = css || js;
+    if (!/^(src|assets)\//.test(file) || fs.existsSync(path.join(root, file))) return line;
+    skipped.push(file);
+    return '';
+  }
+);
 html = replaceOnce(
   html,
   '<!doctype html>',
@@ -106,3 +117,4 @@ console.log(
   'sync-web: ' + files + ' files, ' + (bytes / 1048576).toFixed(2) + ' MiB -> ' +
   path.relative(root, dest).replace(/\\/g, '/')
 );
+if (skipped.length) console.log('sync-web: skipped ' + skipped.length + ' missing refs: ' + skipped.join(', '));

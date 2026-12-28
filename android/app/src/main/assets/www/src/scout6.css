@@ -1,0 +1,76 @@
+/* Forest mysteries. All dimensions refer to the quest board. */
+.s6-scene{position:absolute;inset:0;isolation:isolate;color:#613416;font-size:3.15cqw;font-weight:900;background:#a2cc56 url('../assets/arcade/garden.jpg') center/cover;--s6-brown:#70401e}
+.s6-scene button{position:relative;line-height:1.25;min-height:0;min-width:0;touch-action:manipulation}
+.s6-scene svg{display:block;width:100%;height:100%;pointer-events:none}
+.s6-scene .s6-icon{display:block;width:4.2cqw;height:4.2cqw;flex:none}
+.s6-scene .s6-hint{z-index:3;outline:.8cqw dashed #fff889;outline-offset:.12cqw;animation:s6-hint .74s alternate infinite}
+.s6-scene .s6-hint::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 2cqw #fff831,0 0 0 .55cqw #ff930f,0 0 2.2cqw #fff352;pointer-events:none}
+@keyframes s6-hint{to{scale:1.045}}
+@media(prefers-reduced-motion:reduce){.s6-scene .s6-hint{animation:none}}
+.s6-scroll,.s6-sign,.s6-letter,.s6-point,.s6-sequence{
+  background:linear-gradient(#fffce6,#ffe69c);border:.47cqw solid var(--s6-brown);border-radius:2.8cqw;
+  box-shadow:inset 0 .55cqw #fffdf4,inset 0 -.52cqw #f2b04b,0 .44cqw #603212,0 .85cqw .8cqw #361e1644;
+  display:flex;align-items:center;justify-content:center;gap:.55cqw;white-space:nowrap
+}
+.s6-mails{position:absolute;inset:4% 3% 80%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.45cqw}
+.s6-letter{font-size:3.35cqw}
+.s6-open,.s6-pick{background:linear-gradient(#e3ffb4,#b8ed75);box-shadow:inset 0 .45cqw #faffd6,inset 0 -.52cqw #8ec452,0 .44cqw #603212;color:#3e5a24}
+.s6-scene .s6-letter>svg{width:9cqw;height:9cqw;rotate:-8deg}
+.s6-houses{position:absolute;inset:23% 4% 4%;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:2.3cqh 2cqw}
+.s6-house{border-radius:40%;background:radial-gradient(ellipse at center,#ffefafc2 20%,transparent 70%)}
+.s6-house>svg,.s6-person>svg{position:absolute;inset:0 0 auto;height:88%;filter:drop-shadow(0 .68cqh .15cqh #52331958)}
+.s6-scroll{position:absolute;bottom:0;left:50%;translate:-50% 0;min-width:65%;font-size:3.2cqw;padding:.27cqw 1.1cqw .42cqw}
+.s6-out>svg,.s6-out>.s6-scroll{filter:grayscale(.87) brightness(.74);opacity:.78}
+.s6-x,.s6-key{position:absolute;left:50%;top:45%;translate:-50% -50%;width:10cqw;height:10cqw;border-radius:50%;background:#c63b20;border:.57cqw solid #ffecd1;color:white;display:grid;place-content:center;font:bold 9cqw/.8 Arial;box-shadow:0 .53cqw #7f3413}
+.s6-key{width:14cqw;height:14cqw;display:block;background:#fffbc8;border-color:#ffb400;box-shadow:0 0 3cqw #fff475}
+.s6-1{background-image:url('../assets/arcade/bridge.jpg')}
+.s6-clues{position:absolute;inset:2.5% 17% 63%;display:grid;gap:1.15cqh;grid-template-rows:repeat(3,1fr)}
+.s6-sign{justify-content:flex-start;gap:1.55cqw;padding-left:5.1cqw;font-size:3.3cqw;border-radius:1.9cqw}
+.s6-sign:nth-child(1){rotate:-1.3deg}
+.s6-sign:nth-child(3){rotate:1deg}
+.s6-sign.s6-bad{background:#ffdfc6;color:#a93922}
+.s6-deck,.s6-bank{position:absolute;left:4%;right:4%;height:26%;display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;text-align:center}
+.s6-deck{top:41%}
+.s6-deck::before,.s6-bank::before{
+  content:"";position:absolute;left:-9%;right:-9%;bottom:-5%;height:32%;border:.5cqw solid var(--s6-brown);
+  background:repeating-linear-gradient(90deg,transparent 0 8cqw,#8d4b24 8cqw 8.45cqw),linear-gradient(#fbc36f,#d98836);
+  border-radius:1cqw;box-shadow:inset 0 .72cqh #ffd989,inset 0 -.92cqh #ad5b24,0 .9cqh #633316,0 2cqh 1cqh #47341677
+}
+.s6-bank{bottom:3%}
+.s6-bank::before{height:70%;bottom:-25%;border-color:#56781f;background:linear-gradient(#addc4e,#7abc28);border-radius:40%;box-shadow:inset 0 .85cqh #ddf56e,0 -.65cqh #38382633}
+.s6-person{border-radius:2.3cqw}
+.s6-person>svg{height:82%}
+.s6-person .s6-scroll{font-size:2.8cqw;min-width:75%}
+.s6-empty,.s6-seat{display:grid;place-items:center;width:76%;height:86%;margin:auto;border-radius:2.5cqw;font-size:5cqw;position:relative;background:#ffffe3de;color:#99521f;outline:.45cqw dashed #9b4e18;outline-offset:-1cqw}
+.s6-seat{width:52%;height:auto;aspect-ratio:1;border-radius:50%;background:#48821da6;outline-color:#eaffab}
+.s6-seat .s6-icon{width:60%;height:60%}
+.s6-2{background-image:url('../assets/arcade/pond.jpg')}
+.s6-sequence{position:absolute;inset:3.1% 9% auto;height:14.5%;font-size:4.6cqw;gap:1.5cqw}
+.s6-sequence span{border-radius:1.9cqw;width:13cqw;text-align:center}
+.s6-sequence .s6-active{color:#fff9e4;background:linear-gradient(#ffbc20,#f16b0a);box-shadow:0 .29cqw .1cqw #a94d1e;text-shadow:0 .22cqw #a94d1e}
+.s6-sequence strong{display:flex;align-items:center;gap:1.3cqw;border-left:.34cqw solid #c88d44;padding-left:2.5cqw;margin-left:1cqw;font-size:3.5cqw}
+.s6-sequence strong svg{width:4cqw;height:4cqw}
+.s6-grid{position:absolute;left:50%;translate:-50% 0;display:grid;padding:.95cqw;background:#895027;border-radius:3.1cqw;border:.5cqw solid #683718;box-shadow:inset 0 .55cqw #f2b245,0 .55cqw #562e19,0 1.4cqw 1cqw #491e1966;gap:.48cqw}
+.s6-field{width:min(87cqw,101cqh);top:21%;bottom:4%;grid-template:repeat(4,1fr)/repeat(5,1fr)}
+.s6-tile{border-radius:1.55cqw;font:1000 4.35cqw/1 Arial,sans-serif;color:#684128;background:linear-gradient(#ffedb9,#f9d383);box-shadow:inset 0 .56cqw #fffcd6,inset 0 -.75cqw #d59444}
+.s6-near{background:linear-gradient(#f0ffbb,#bae768);box-shadow:inset 0 .54cqw #fcffe4,inset 0 -.75cqw #80ad3e;color:#355829}
+.s6-visited{color:#e7ffc1;background:#6eac36;box-shadow:inset 0 .6cqw #578b2a}
+.s6-tile svg{position:absolute;inset:20% 0 0 7%;width:49%;height:57%;transform:rotate(-22deg)}
+.s6-visited b{position:absolute;right:.88cqw;bottom:.6cqw;font-size:2.35cqw}
+.s6-current{background:linear-gradient(#ffae23,#f7770f);color:white;box-shadow:inset 0 .5cqw #ffec72,inset 0 -.7cqw #ce490b;text-shadow:0 .21cqw #96390c}
+.s6-current svg{inset:0;width:100%;height:100%;opacity:.28;color:#fff19f}
+.s6-current b{position:relative}
+.s6-3{background-image:url('../assets/arcade/mirror.jpg')}
+.s6-point{font-size:2.95cqw}
+.s6-point .s6-mark{width:7.8cqw;height:7.8cqw}
+.s6-plot{width:min(85cqw,97cqh);top:24%;bottom:4%;grid-template:repeat(5,1fr)/repeat(6,1fr)}
+.s6-plot .s6-tile{background:linear-gradient(#bdea59,#97ce48);box-shadow:inset 0 .5cqw #d8ff8a,inset 0 -.6cqw #6da73d}
+.s6-plot .s6-tile:nth-child(2n+1){background:linear-gradient(#b2e453,#92c743)}
+.s6-plot .s6-tile:empty::before{content:"";position:absolute;bottom:25%;left:20%;width:32%;height:30%;background:#74a737;clip-path:polygon(0 10%,43% 60%,56% 0,68% 62%,100% 33%,78% 100%,33% 100%)}
+.s6-plot .s6-tile:nth-child(3n):empty::before{left:45%}
+.s6-plot .s6-tile.s6-site{background:#fff7c7;box-shadow:inset 0 -.4cqw #eec56c}
+.s6-plot .s6-tile.s6-ring{background:linear-gradient(#fff67c,#ffc32f);box-shadow:inset 0 .52cqw #fffea8,inset 0 -.55cqw #d98719}
+.s6-plot .s6-tile.s6-ring::before{background:#e3961a}
+.s6-plot .s6-tile.s6-dig{background:#ba7744;box-shadow:inset 0 .6cqw #8e4e21;color:#ffe0a5}
+.s6-plot .s6-tile svg{inset:0;transform:none;width:100%;height:100%}
+

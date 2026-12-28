@@ -71,9 +71,8 @@
   const tile=(g,action,badge='')=>`<button class="camp-tile ${g.key}-tile" data-action="${action}" data-kind="${g.key}">
     <span class="mini-pic">${g.pic()}</span><strong>${g.name}</strong><small>${g.brief}</small>${badge}</button>`;
   const worlds=['苹果岛','松果港','风车平原','云杉高地','翡翠湖','紫藤山谷','彩虹梯田','星光群岛','天空之城','智慧遗迹'];
-  function route(ch,st,started,stars,pet,record){
-    const {levels}=GardenMath.chapters[ch];
-    const pts=['bud','blue','boss'];
+  function route(ch,st,started,stars,pet,record,classic=false){
+    const Q=GardenQuest, levels=Q.route[ch], cleared=Q.completed(record,ch);
     const tag=i=>(ch===9?'奥':ch+1)+'-'+(i+1);
     const sign=(index,body)=>'<button class="isle-stop stop'+index+'" data-action="goto" data-index="'+index+'">'+body+'</button>';
     const trail='M-42 456 C125 384 126 277 212 277 S340 373 426 291 S439 138 515 138 S620 341 740 312 S781 149 891 117 Q970 81 1100 134';
@@ -83,9 +82,13 @@
     return `<div class="isle">
       ${path(trail,'1000 500','wide')}${path(narrow,'450 500','narrow')}
       ${levels.map((level,i)=>sign(i,`<span class="stop-pad"></span>
-        <span class="stop-figure">${art(i===0?pet:pts[i])}</span>
-        <span class="stop-banner"><b>${tag(i)}</b>${level}</span>${stars(i)}
+        <span class="stop-figure">${art(i===0?pet:level.actor)}</span>
+        <span class="q6-badge" aria-label="${level.category}">${icon(level.icon)}</span>
+        <span class="stop-banner"><b>${tag(i)}</b>${level.title}</span>${stars(i)}
         ${i===st?'<i class="pointer"></i>':''}`)).join('')}
+      <button class="q6-secret ${cleared===3?'q6-open':''}" data-action="secret">
+        ${icon(cleared===3?'crown':'lantern')}<span>${cleared===3?(Q.bonus(record,ch)?'秘境 ✓':'隐藏关'):'秘境 '+cleared+'/3'}</span>
+      </button>
       <button class="map-bonus" data-action="surprise" aria-label="神秘宝箱">${GardenChests.art('#c65136',false)}<b>?</b></button>
       <button class="map-friend" data-action="album">${GardenEvolution.art(record,GardenEvolution.leader(record)||'berry')}<b>植物进化</b></button>
       <button class="set-sail" data-action="expedition">
@@ -95,9 +98,9 @@
       <button class="chapter-arrow east" data-action="next-grade" aria-label="下一学期">›</button>
     </div>
     <div class="isle-nav timber">
-      <button data-action="arcade">${icon('map')}<span>益智乐园<small>智慧游乐岛 · 5.0</small></span></button>
+      <button data-action="arcade">${icon('map')}<span>益智乐园<small>智慧游乐岛 · 6.0</small></span></button>
       <button data-action="detect"><i>${art('mushroom')}</i>奥数探案</button>
-      <button data-action="resume" class="primary">${icon('swords')}<span>${started?'继续冒险':'开始冒险'}<small>${tag(st)}　${levels[st]}</small></span></button>
+      <button data-action="resume" class="primary">${icon(classic?'swords':levels[st].icon)}<span>${started?'继续冒险':'开始冒险'}<small>${tag(st)}　${classic?GardenMath.chapters[ch].levels[st]:levels[st].title}</small></span></button>
       <button data-action="garden"><i>${art('house')}</i>我的家园</button>
       <button data-action="report">${icon('book')}学习手册</button>
     </div>`;

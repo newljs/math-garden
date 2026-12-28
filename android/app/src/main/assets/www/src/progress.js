@@ -1,6 +1,8 @@
 // Learning records are per browser. No account, network or time pressure.
 (() => {
   'use strict';
+  // 带图题的题面可能相同而图不同，去重和错题匹配时把 figure 也纳入题目指纹。
+  const qkey=q=>q.prompt+(q.figure?'\n'+JSON.stringify(q.figure):'');
   function connect(record,save) {
     const data=record.voyage=Object.assign({
       coins:15, owned:['house','bud'], pet:'bud', petXP:0, placed:[],
@@ -28,11 +30,11 @@
       const seed=data.serial+n;
       let problem=GardenGenerator.generate(c,s,seed,d,skill);
       // Keep the topic rotation intact when a small problem happens to repeat.
-      const blocked=new Set([...data.seen,...data.errors.map(q=>q.prompt)]);
-      for(let i=1;i<=16&&blocked.has(problem.prompt);i++){
+      const blocked=new Set([...data.seen,...data.errors.map(qkey)]);
+      for(let i=1;i<=16&&blocked.has(qkey(problem));i++){
         problem=GardenGenerator.generate(c,s,seed+i*100003,d,problem.skill);
       }
-      data.seen=[...data.seen.slice(-19),problem.prompt];
+      data.seen=[...data.seen.slice(-19),qkey(problem)];
       save();
       return {...problem,generated:true,chapter:c,stage:s,difficulty:d};
     }
@@ -55,7 +57,7 @@
       entry.n++;entry.ok+=+ok;entry.hint+=+hinted;entry.independent+=+independent;
       data.rounds++;data.independent+=+independent;data.hints+=+hinted;
       data.recent[c]=[...(data.recent[c]||[]),independent].slice(-5);
-      const prev=data.errors.findIndex(x=>x.prompt===q.prompt);
+      const prev=data.errors.findIndex(x=>qkey(x)===qkey(q));
       if(prev>=0)data.errors.splice(prev,1);
       if(!ok || (hinted&&prev>=0)){
         data.errors.unshift({...q,chapter:c,stage:s});

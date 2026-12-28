@@ -1,0 +1,16 @@
+.beacon .bc-view{position:absolute;inset:0}
+.beacon button{
+  position:absolute;transform:translate(-50%,-50%);width:11.8%;aspect-ratio:1;
+  border-radius:50%;box-shadow:0 .5cqw .4cqw #01143977;touch-action:manipulation
+}
+.beacon .bc-turn{transform-origin:50% 50%;transition:transform .23s ease-out}
+.beacon .bc-slash .bc-turn{transform:rotate(-90deg)}
+.beacon .bc-on{box-shadow:0 0 1.9cqw #ffb628,0 0 .45cqw .4cqw #fffcd0}
+.beacon .bc-tip{outline:.8cqw dashed white;outline-offset:.75cqw;animation:bc-pulse .9s ease-in-out infinite alternate}
+.beacon .bc-flow{animation:bc-flow 1.3s linear infinite}
+.beacon .bc-end{opacity:0;transition:opacity .45s}
+.beacon.bc-home .bc-end{opacity:1}
+.beacon .bc-boat{transition:transform 1.6s ease-in-out}
+.beacon.bc-home .bc-boat{transform:translate(265px,5px)}
+@keyframes bc-pulse{to{filter:brightness(1.23);outline-offset:.25cqw}}
+@keyframes bc-flow{to{stroke-dashoffset:-52}}
