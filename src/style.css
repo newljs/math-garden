@@ -1,0 +1,171 @@
+
+footer.timber{height:15.2rem;align-self:end;justify-self:center;border-radius:3rem;width:109rem;gap:2.3rem;padding:0 2.4rem;justify-content:space-between;position:relative;background:var(--grain),linear-gradient(#dfa054,#be763a);box-shadow:inset 0 .52rem #ffd584,inset 0 -.45rem #984824,0 .47rem #522f19,0 .9rem .6rem #39210050}
+.tools{display:grid;gap:1.08rem}
+.tiny,.primary,.secondary{border-radius:1.55rem;border-width:.32rem;padding:.7rem 1.5rem;background:linear-gradient(#fff6c7,#ffda83);box-shadow:inset 0 .35rem #fffce6,inset 0 -.4rem #e79946,0 .26rem #773c1c;gap:.64rem}
+.tiny{font-size:1.87rem;width:10.65rem;height:5.2rem;padding:.4rem}
+.tiny i{width:3.35rem;height:3.35rem}
+#hand{width:66rem;height:12.7rem;gap:1.18rem;position:relative;top:-.78rem}
+.card{border:.37rem solid #612f1c;border-radius:2rem;height:14rem;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 .4rem .49rem;position:relative;isolation:isolate;touch-action:none;box-shadow:inset 0 .42rem #fff9d5,inset 0 -.45rem #c98236,0 .42rem #7a421b,0 .73rem .36rem #51260f60;background:#ffda83}
+.card:before{content:'';position:absolute;inset:.51rem .5rem 2.54rem;background:radial-gradient(ellipse at 43% 10%,#fcffe2 0%,var(--tint) 87%);border-radius:1.25rem;z-index:-1;box-shadow:inset 0 0 0 .2rem #74452166}
+.card.bud{--tint:#83ce45}
+.card.berry{--tint:#ff826c}
+.card.mushroom{--tint:#bc8cfc}
+.card.sun{--tint:#f9bd32}
+.card.cactus{--tint:#48dada}
+.card .pic{width:10rem;height:10rem;position:absolute;top:.28rem}
+.cardLabel{position:relative;font:bold 3.05rem/1.16 "Trebuchet MS",Arial,sans-serif;letter-spacing:.09rem;background:#ffefb9;box-shadow:0 -.21rem #94563055;border-radius:1.6rem;width:100%;text-align:center;color:#512815}
+.card.selected{translate:0 -1.17rem;border-color:#7a421b;box-shadow:inset 0 .4rem #fffcc9,inset 0 -.45rem #e8972a,0 0 0 .45rem #fffed4,0 0 0 .84rem #ffb400,0 1.1rem .9rem #603405aa,0 0 2rem .6rem #fff669}
+.card:not(.used):not(.selected):hover{translate:0 -.62rem}
+.card.used{filter:grayscale(.45) brightness(.91);translate:0 .85rem}
+.card.used .pic{opacity:.35}
+.where{position:absolute;top:3.7rem;transform:rotate(-6deg);color:white;font-size:1.95rem;padding:.35rem 1.6rem;border-radius:2rem;background:#436522ed;border:.19rem solid #fff8bd}
+#fire,.primary{background:linear-gradient(#ffd14f 0,#ffab1c 46%,#ff8f09 47%,#fa6c05 92%);color:#fffbe3;box-shadow:inset 0 .52rem #fff396,inset 0 -.66rem #d64304,0 .37rem #623317,0 .64rem .4rem #532d1645;text-shadow:0 .3rem #a44412;font-weight:1000}
+#fire{height:11.3rem;width:19rem;border-radius:2.9rem;gap:.5rem;font-size:4.1rem;letter-spacing:.13rem;-webkit-text-stroke:.08rem #fff4cf}
+#fire i{width:6.6rem;height:6.6rem;filter:drop-shadow(0 .31rem #b9551b)}
+#fire.ready{animation:pulse 1s infinite alternate}
+@keyframes pulse{to{scale:1.035;filter:brightness(1.18) drop-shadow(0 0 1.2rem #ffe052)}}
+dialog{border:.56rem solid #663a21;border-radius:3.7rem;background:#fff6d3;color:var(--ink);width:66rem;max-width:96vw;max-height:95dvh;margin:auto;padding:0;box-shadow:inset 0 0 0 .55rem #ffa94f,inset 0 0 0 .97rem #ffe289,0 .76rem #513017,0 2rem 5rem #21140280;overscroll-behavior:contain;scrollbar-width:thin}
+dialog[open]{animation:enter .22s ease-out}
+@keyframes enter{from{scale:.91;opacity:.3}}
+dialog::backdrop{background:#102c24a1;backdrop-filter:blur(.42rem)}
+#panel{padding:3.3rem 4rem 3.5rem;position:relative}
+.dismiss{position:absolute;top:2rem;right:2rem;width:5rem;height:5rem;padding:1rem}
+h2{margin:0 0 1.6rem;font-size:3.65rem;gap:1.15rem;color:#6a3419;line-height:1.3}
+h2 i{width:5.2rem!important;height:5.2rem!important}
+.map{width:87rem}
+.mapinfo{justify-content:space-between;font-size:1.95rem;margin:.8rem 0 1.75rem;color:#724423}
+.mapinfo strong{gap:.5rem;font-size:2.3rem}
+.chapters{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+.chapters button,.answers button,.stageList button{font-weight:800;background:#fffdf1;border:.27rem solid #c88842;border-radius:1.55rem;box-shadow:0 .31rem #d59b52}
+.chapters button{padding:1.06rem .25rem;font-size:2rem}
+.chapters button.olympic{color:#83399e;background:#f5e2ff;border-color:#9b649e;box-shadow:0 .31rem #975b9f}
+.chapters button.active,.correct,.answers button.correct{color:#fffbe5;background:#6ca934;border-color:#387328;box-shadow:0 .31rem #477931;text-shadow:0 .14rem #406e31}
+.stageList{gap:1.5rem;padding:2.6rem 0 .5rem}
+.stageList button{flex:1;display:flex;flex-direction:column;align-items:center;gap:.57rem;padding:1rem 0 1.6rem;background:linear-gradient(#cfeba1,#fffced 64%);border-radius:2.5rem}
+.stageList button:hover{translate:0 -.5rem}
+.stageList button>span:first-child{width:11rem;height:11rem}
+.stageList button strong{font-size:2.1rem}
+.stageList button small,.fineprint{font-size:1.66rem;color:#90603b}
+.stars{gap:.35rem}
+.stars i{height:3.26rem;width:3.26rem}
+.fineprint{display:block;text-align:center;margin-top:1.65rem}
+.actions{gap:1.6rem;margin-top:2rem}
+.primary,.secondary{min-height:6.15rem;font-size:2.28rem;border-radius:2.1rem;padding:.8rem 2.5rem}
+.primary{font-size:2.55rem}
+.secondary i{width:3.6rem;height:3.6rem}
+.instructions>div{gap:1.65rem;margin-bottom:1.5rem;justify-content:flex-start}
+.instructions .icon{width:5.4rem;height:5.4rem}
+.instructions p{font-size:1.98rem;line-height:1.5;margin:0;color:#815235}
+.instructions b{display:block;font-size:2.26rem;color:var(--ink)}
+.sub,.summary{text-align:center;font-size:2.16rem;margin:1.5rem 0;color:#915427}
+.quiz .sub{margin:-.6rem 0 1.6rem;font-size:1.95rem}
+.question,.analysis{padding:1.6rem 2rem;border-radius:2rem;background:#ffe7a8;font-size:2.55rem;line-height:1.5}
+.question b{color:#42722e;font-size:1.85rem}
+.question p{margin:.5rem 0 0}
+.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:1.44rem;margin-top:1.7rem}
+.answers button{padding:.9rem 1.5rem;justify-content:flex-start;min-height:6.5rem;font-size:2.28rem;gap:1.2rem}
+.answers button b{width:3.8rem;height:3.8rem;flex-shrink:0;color:#9c571a;background:#ffe29a;line-height:3.8rem;border-radius:50%}
+.answers button.wrong{background:#ffc5a6;border-color:#ca532e}
+.analysis{font-size:2.07rem;background:#e1f2b9;margin-top:2rem}
+.analysis b{color:#346a27}
+.trophy{width:14rem;height:14rem;margin:auto}
+.result .stars i{width:6.7rem;height:6.7rem}
+.result .stars i:nth-child(2){translate:0 -1rem}
+.summary{font-size:2.03rem;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* Portrait view keeps the same order of operations and touch targets. */
+@media (max-aspect-ratio: 1/1) {
+  :root{font-size:min(1.52vw,.84dvh)}
+  #scene{background-size:auto 100%}
+  #game{width:63rem;height:114rem;grid-template-rows:19rem 8rem 47rem 34rem}
+  header{height:9rem}
+  h1{font-size:4.95rem}
+  .woodbtn{font-size:2.05rem;height:6.7rem}
+  .round{width:6.7rem}
+  .board-name{top:10.5rem;min-width:24rem;padding:1.1rem 2.55rem 1rem 1.5rem}
+  #level{font-size:2.48rem}
+  .chevron{width:1rem;height:1rem;right:1.38rem}
+  .board-name:before,.board-name:after,#dots,.home,.trail{display:none}
+  .hud{padding:0}
+  .meter{position:absolute;top:-8.5rem;height:6.6rem;gap:.25rem;padding:.5rem .85rem}
+  .wave{right:0;width:17rem}
+  .wave b{font-size:2.3rem}
+  .health{left:0;min-width:17rem;flex-direction:column}
+  #hearts i{width:4.24rem;height:4.24rem}
+  #shield{position:absolute;top:5.2rem;background:#fff5c8;padding:0 .6rem;border-radius:2rem;border:.22rem solid #784622}
+  #tip{font-size:2.4rem;max-width:62.5rem;border-radius:2.7rem;min-height:6.9rem;padding:.8rem 1.4rem}
+  #field{width:63rem}
+  #lanes{width:100%}
+  .lane{grid-template-columns:11.6rem 11rem 11rem 12.5rem 1fr}
+  .lane:nth-child(2):before{left:.65rem}
+  .lane:not(:last-child):after{left:1rem}
+  .seed,.placed{height:13rem}
+  .enemy,.enemy.blue,.enemy.boss{width:14.3rem;height:14.5rem;right:.5rem;align-items:flex-start;justify-content:center}
+  .enemy .hp,.enemy .hp.len4,.enemy .hp.len5{right:auto;bottom:0;padding:.1rem 1.2rem .26rem}
+  .enemy.boss span{width:12rem;height:12rem}
+  .power{gap:.12rem;padding:.3rem .76rem;min-width:8rem;border-radius:2.25rem}
+  .power .len5,.power .len4{font-size:2.2rem}
+  .power:has(.len5) .icon{display:none}
+  .saved{right:1.5rem;font-size:2.1rem}
+  footer.timber{width:63rem;height:32rem;display:grid;padding:0 1.6rem 1.4rem;grid-template-columns:1fr 1fr;grid-template-rows:16.6rem 11.6rem;gap:1.2rem}
+  #hand{grid-area:1/1/2/3;width:100%;gap:.65rem;top:0}
+  .card{height:15.5rem}
+  .card .pic{width:9.8rem;height:9.8rem;top:1rem}
+  .cardLabel{font-size:2.95rem;letter-spacing:0}
+  .cardLabel.long{font-size:2.38rem}
+  .tools{display:flex;justify-content:space-evenly}
+  .tiny{height:10.7rem;width:12.9rem;flex-direction:column;font-size:2.54rem}
+  .tiny i{width:4.6rem;height:4.6rem}
+  #fire{width:100%;gap:1.35rem;font-size:4.8rem}
+  dialog,.map{width:62.4rem;max-width:98vw}
+  #panel{padding:3.2rem 2.6rem}
+  .dismiss{width:5.65rem;height:5.65rem}
+  .mapinfo,.fineprint{font-size:2.15rem}
+  .chapters{grid-template-columns:repeat(2,1fr);gap:1.15rem}
+  .chapters button{font-size:2.44rem;padding:1.3rem}
+  .stageList{flex-direction:column;gap:1.3rem}
+  .stageList button{width:100%;display:grid;grid-template-columns:10rem auto 12rem;gap:.3rem;padding:.8rem 1.4rem;text-align:left}
+  .stageList button>span:first-child{width:9.5rem;height:9.5rem;grid-area:1/1/3/2}
+  .stageList button strong{font-size:2.5rem;grid-area:1/2/2/3}
+  .stageList button small{font-size:2rem;grid-area:2/2/3/3}
+  .stageList .stars{grid-area:1/3/3/4}
+  .question,.answers button{font-size:2.75rem}
+  .question b,.quiz .sub,.instructions p,.analysis,.summary,.sub{font-size:2.35rem}
+  .answers button{min-height:8.4rem}
+  .secondary,.primary{min-height:7.6rem;font-size:2.6rem;padding:1rem 2rem}
+  .actions{flex-wrap:wrap}
+}
+@media (max-height: 550px) and (min-aspect-ratio: 1/1) {
+  #tip{font-size:2.4rem}
+  .woodbtn,.tiny,.wave b,.chapters button,.stageList button strong,.instructions p,.mapinfo,.analysis{font-size:2.32rem}
+  .stageList button small,.fineprint,#school,.quiz .sub,.question b{font-size:2.15rem}
+  .tiny{width:11.1rem}
+  .value{font-size:3.1rem}
+  .answers button,.secondary{font-size:2.56rem}
+  .question{font-size:2.8rem}
+  .quiz{width:82rem}
+  .map,.help{width:92rem}
+}
+
+.badge{position:absolute;width:3.9rem;height:3.9rem;right:-.8rem;top:-.92rem;rotate:12deg;filter:drop-shadow(0 .25rem .2rem #7e4b2266)}
+.partner{display:grid;grid-template-columns:8.4rem 10rem 1fr 4rem;align-items:center;margin:.8rem 0;border-radius:2.5rem;background:#ffebaf;padding:.2rem 2rem;gap:.7rem}
+.partner>span{width:7.6rem;height:7.6rem}
+.partner>div{display:flex;align-items:center;gap:1rem;color:#496b21}
+.partner meter{width:12rem;height:2.6rem}
+.partner small{font-size:1.85rem}
+.partner .icon{width:4rem;height:4rem}
+.promotions{color:#42722e;text-align:center;margin:.3rem 0}
+.map .actions{gap:1.2rem}
+@media(max-aspect-ratio:1/1){
+  .map .actions .secondary{font-size:2.32rem;padding:.9rem 1.3rem}
+  .partner{font-size:2.35rem}
+  .partner meter{width:9.5rem}
+  .partner small{font-size:2.1rem}
+}
+@media(max-height:550px) and (min-aspect-ratio:1/1){
+  #tip{max-width:61rem}
+  #dots{display:none}
+  .meter{padding-inline:.92rem}
+}

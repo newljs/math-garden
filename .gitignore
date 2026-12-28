@@ -1,0 +1,5 @@
+.workbuddy/
+android/keystore/
+android/keystore.properties
+.DS_Store
+Thumbs.db

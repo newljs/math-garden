@@ -1,0 +1,88 @@
+/* 数学保卫战 · 安卓平板（小米平板 7）触屏适配层。由 sync-web 注入到 index.html，最后加载。 */
+
+html.pad-app {
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-touch-callout: none;
+}
+
+html.pad-app body {
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+
+html.pad-app svg,
+html.pad-app img {
+  -webkit-user-drag: none;
+}
+
+/* 平板上没有鼠标悬停：避免 :hover 粘滞，同时保留 :active 的按压回弹。 */
+@media (hover: none) {
+  html.pad-app button:not(:disabled):hover {
+    filter: none;
+  }
+  html.pad-app .card:not(.used):not(.selected):hover {
+    translate: 0;
+  }
+  html.pad-app .card:not(.used):not(.selected):active {
+    translate: 0 -.45rem;
+  }
+  html.pad-app .camp-tile:hover {
+    translate: 0;
+  }
+  html.pad-app .camp-tile:active {
+    translate: 0 -.4rem;
+  }
+  html.pad-app .stageList button:hover {
+    translate: 0;
+  }
+  html.pad-app .stageList button:active {
+    translate: 0 -.35rem;
+  }
+  html.pad-app .placed:hover span {
+    filter: none;
+  }
+  html.pad-app .scale-game .sc-pick:not(:disabled):hover,
+  html.pad-app .isle-stop:hover,
+  html.pad-app .isle-nav > button:hover,
+  html.pad-app .skill-list button:hover,
+  html.pad-app .extra-pool button:hover {
+    translate: 0;
+    scale: 1;
+    filter: none;
+  }
+  html.pad-app .garden .yard-shop button:not(:disabled):hover {
+    translate: 0;
+  }
+}
+
+/* 手指没有“悬停提示”：已种下的植物常驻一个小 ×，提示点一下可以收回。 */
+html.pad-app .placed:not(:disabled)::before {
+  position: absolute;
+  right: -.3rem;
+  top: .7rem;
+  width: 2.7rem;
+  line-height: 2.7rem;
+  content: '×';
+  color: #fff;
+  text-align: center;
+  background: #df4b39;
+  border: .23rem solid #903916;
+  border-radius: 50%;
+  box-shadow: 0 .16rem .25rem #5d1d1655;
+  z-index: 3;
+  pointer-events: none;
+}
+
+html.pad-app .placed:not(:disabled):active span {
+  filter: brightness(1.16);
+}
+
+/* 弹窗里允许顺滑的纵向滑动，但不把滑动传给背后的棋盘。 */
+html.pad-app dialog {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}

@@ -1,0 +1,159 @@
+/* 智慧游乐岛 • tablet and compact portrait shelf */
+.isle-nav button[data-action=arcade] i{height:5.8rem;width:5.8rem}
+.isle-nav button[data-action=arcade] small{font-size:1.45rem;line-height:1.25;color:#734012}
+.fence-tile{--back:#b5e777}.bee-tile{--back:#ffdb63}.gems-tile{--back:#cab2ff}
+.juice-tile{--back:#ffbfa4}.tangram-tile{--back:#93e2e9}.push-tile{--back:#ffd493}
+dialog.arcade{width:115rem;background:linear-gradient(#ffedb7,#fff8d5 29%,#ffe9a7)}
+.arcade #panel{padding:1.9rem 2.65rem 2.3rem}
+.arcade #popTitle{margin:0 0 1.4rem;line-height:1.45;font-size:3.65rem;text-shadow:0 .3rem #fff7df}
+.arcade .dismiss{z-index:3;top:1.9rem;right:2.1rem}
+.pk-score,.pk-links,.pk-settings,.pk-links button,.pk-settings button,.pk-zones button,.pk-rank,.pk-tick{
+ display:flex;align-items:center;justify-content:center;gap:.6rem
+}
+.pk-score{position:absolute;left:3rem;top:2.2rem;background:#844821;color:#fff4ba;border:.3rem solid #60391b;border-radius:4rem;box-shadow:inset 0 .28rem #673418,0 .22rem #fff;padding:.18rem 1.6rem .3rem .8rem;font-size:2.2rem}
+.pk-score i{width:3.65rem;height:3.65rem}
+.pk-links{position:absolute;right:8.3rem;top:1.99rem;gap:1rem}
+.pk-zones{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin:0 0 1.5rem}
+.pk-links button,.pk-settings button,.pk-zones button{
+ border-radius:1.7rem;min-height:5.25rem;white-space:nowrap;line-height:1.16;padding:.2rem 1.1rem .42rem;
+ border:.27rem solid #9f5c22;background:linear-gradient(#fffcef,#ffdf88);box-shadow:inset 0 .32rem #fff9dd,inset 0 -.3rem #ffc657,0 .28rem #8f5326;
+ font-weight:900;font-size:2.06rem
+}
+.pk-links button{font-size:1.8rem;min-height:4.88rem;gap:.4rem;padding-inline:.88rem}
+.pk-links button i{height:2.6rem;width:2.6rem}
+.pk-links button:first-child{background:linear-gradient(#fff9aa,#ffc342)}
+.arcade button[aria-pressed=true],.gw-game .gw-erase button[aria-pressed=true]{
+ color:#fffef1;text-shadow:0 .18rem #3d6623;background:linear-gradient(#91cd3c,#55a02c 55%,#499427);
+ border-color:#326327;box-shadow:inset 0 .27rem #c3eb69,inset 0 -.27rem #357525,0 .28rem #375523
+}
+.pk-shelf{min-height:50.95rem;display:grid;align-content:center;position:relative}
+dialog.arcade .arcade-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.15rem 1.35rem}
+dialog.arcade .arcade-grid .camp-tile{height:11.85rem;min-height:0;padding:.2rem .2rem .6rem;gap:.15rem;border:.34rem solid #844721;border-radius:2rem}
+dialog.arcade .arcade-grid .mini-pic{width:9rem;height:7.65rem}
+dialog.arcade .arcade-grid .mini-pic>span{width:4rem;height:4rem}
+dialog.arcade .arcade-grid .scale-tile .mini-pic span{top:1.65rem;left:.9rem;width:1.9rem;height:1.9rem}
+dialog.arcade .arcade-grid strong{line-height:1.32;font-size:2.23rem;letter-spacing:.06rem}
+dialog.arcade .arcade-grid .camp-tile small{display:none}
+.pk-new,.pk-rank,.pk-tick{position:absolute;top:.64rem;left:.72rem;background:#f95b2f;border:.21rem solid #ac3d19;
+ font-size:1.48rem;color:#fffce1;border-radius:1.5rem;line-height:1.38;padding:.08rem .78rem;box-shadow:0 .2rem #fff9}
+.pk-rank{background:#fff4b7;color:#824112;gap:.2rem;border-color:#bf7a24;font-size:1.6rem;padding:.04rem .66rem .04rem .2rem}
+.pk-rank i{width:2.3rem;height:2.3rem}
+.pk-tick{left:auto;right:.8rem;color:white;background:#62ba39;border-color:#397d28;padding:.28rem;border-radius:50%}
+.pk-filtered{background:linear-gradient(#fffbcb55,#ddffab22),url('../assets/arcade/garden.jpg') center/cover;border-radius:2.4rem;box-shadow:inset 0 0 0 .38rem #a16930;align-content:center}
+dialog.arcade .pk-filtered .arcade-grid{display:flex;justify-content:center;gap:1.8rem}
+dialog.arcade .pk-filtered .camp-tile{width:24rem;height:28rem;gap:.66rem;padding-bottom:1.4rem}
+dialog.arcade .pk-filtered .mini-pic{width:18rem;height:16rem}
+dialog.arcade .pk-filtered .mini-pic>span{width:7rem;height:7rem}
+dialog.arcade .pk-filtered .scale-tile .mini-pic span{top:3.6rem;left:2.4rem;width:4rem;height:4rem}
+dialog.arcade .pk-filtered strong{font-size:2.8rem}
+dialog.arcade .pk-filtered .arcade-grid .camp-tile small{font-size:1.85rem;line-height:1.2;display:grid;min-height:4.4rem;align-items:center;padding-inline:1rem}
+.pk-settings{margin-top:1.55rem;gap:1.15rem}
+.pk-settings>span{margin-right:.7rem}
+.pk-settings button{min-width:10.2rem;padding-inline:2.1rem;min-height:5.1rem}
+.pk-settings button:last-child{margin-left:3rem;background:linear-gradient(#ffe673,#ffad31);color:#6d3210}
+.pk-daily{margin:0 auto 2.2rem;border-radius:3rem;background:#fff5c4;border:.36rem solid #91551f;padding:.85rem 3rem;box-shadow:0 .35rem #854525;font-size:2.42rem;text-align:center}
+.pk-result{text-align:center;font-size:2rem;color:#734525}
+.free-win .stars i{width:5rem;height:5rem}
+.free-win .trophy{position:relative}
+.free-win .trophy>span{position:absolute;bottom:0;right:0;width:6.2rem;height:6.2rem}
+dialog.pk-book{width:80rem}
+.pk-book #panel{padding:2.1rem 3.2rem 2.3rem}
+.pk-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.pk-gallery button{background:linear-gradient(#fffcee,#ffe49d);border:.32rem solid #a15c2e;border-radius:1.9rem;box-shadow:0 .3rem #89421d;display:grid;justify-items:center;padding:.6rem;gap:.26rem}
+.pk-gallery button.collected{background:linear-gradient(#e9ffb9,#b2e679);border-color:#4b832e}
+.pk-gallery span{height:7.6rem;width:7.6rem;padding:.52rem;background:#89c96e;border-radius:1.3rem;box-shadow:inset 0 .25rem #4c9042}
+.pk-gallery button:not(.collected) span{background:#ffefba;box-shadow:inset 0 .25rem #edc677}
+.pk-gallery button:not(.collected) span svg{filter:saturate(.65) drop-shadow(0 .16rem #8e5726);opacity:.75}
+.ar-game .ar-btn.pk-pick{position:absolute;top:2rem;left:1.1rem;flex-direction:column;gap:.1rem;padding:.7rem 1rem}
+.pk-score::after{content:'›';font-size:2.6rem;line-height:1}
+dialog.pk-awards{width:92rem}
+.pk-medals{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem;margin:2.8rem 0}
+.pk-medals button{display:grid;justify-items:center;align-content:center;gap:.8rem;background:linear-gradient(#fffefa,#ffe398);border:.3rem solid #a66b2c;border-radius:2rem;padding:1.6rem .5rem;box-shadow:0 .34rem #714015}
+.pk-medals span{display:grid;place-items:center;background:linear-gradient(#fff3c4,#ddb470);border:.5rem solid #b88949;border-radius:50%;width:9rem;height:9rem;box-shadow:inset 0 .35rem white,0 .3rem #93571c}
+.pk-medals button.earned span{background:linear-gradient(#b5f489,#6eb342);border-color:#498a35}
+.pk-medals button.gold span{background:linear-gradient(#fff7bc,#ffbe26);border-color:#e78b10}
+.pk-medals span i{width:6.5rem;height:6.5rem}
+.pk-medals b{display:flex;gap:.5rem;color:#743d0e;align-items:center}
+.pk-medals small{font-size:1.6rem}
+.pk-medals strong{font-size:2.05rem}
+.pk-gallery small{font-size:1.53rem}
+.pk-gallery button strong{font-size:2.2rem}
+/* Large grids use thicker group boundaries, with distinct alternating garden beds. */
+.gw-game.gw-square .gw-grid{grid-template:repeat(var(--dim),minmax(0,1fr))/repeat(var(--dim),minmax(0,1fr));background:#915227}
+.gw-game.gw-square .gw-grid:before,.gw-game.gw-square .gw-grid:after{display:none}
+.gw-game.gw-square .gw-grid .gw-cell{margin:0;min-width:0;min-height:0;padding:0}
+.gw-game.gw-square .gw-grid .gw-rowbreak{margin-top:.46rem}
+.gw-game.gw-square .gw-grid .gw-colbreak{margin-left:.46rem}
+.gw-game.gw-square:not([data-size="4"]) .gw-cell{border-radius:.8rem;border-width:.17rem}
+.gw-game.gw-square:not([data-size="4"]) .gw-cell b{font-size:2.9rem}
+.gw-game.gw-square:not([data-size="4"]) .gw-grid{gap:.22rem;padding:.8rem}
+.gw-game.gw-square:not([data-size="4"]) .gw-seeds{grid-template-columns:repeat(3,1fr)}
+.gw-game.gw-square:not([data-size="4"]) .gw-seeds button{height:5.88rem;flex-direction:row;font-size:1.8rem}
+.gw-game.gw-square:not([data-size="4"]) .gw-seeds button i{width:4.8rem;height:4.8rem}
+.gw-game.gw-square .gw-erase{gap:1rem}
+.gw-game.gw-square .gw-erase button{min-width:9.9rem;font-size:2rem}
+.gw-marks{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.gw-marks span{position:relative}
+.gw-square[data-size="9"] .gw-log{padding:1.1rem 1.65rem 1.8rem}
+.gw-square[data-size="9"] .gw-title{font-size:3.15rem}
+.gw-square[data-size="9"] .gw-rule{font-size:2rem;line-height:1.3}
+.gw-square[data-size="9"] .gw-feedback{font-size:1.9rem;line-height:1.3;padding:.5rem;min-height:7rem}
+.gw-square[data-size="9"] .gw-controls{gap:.77rem}
+.gw-square[data-size="9"] .gw-seeds{gap:.56rem}
+.gw-square[data-size="9"] .gw-tools button{height:5.7rem}
+.ar-game .ar-nono-cell.pk-painted{background:var(--paint);border-color:#74401a55;box-shadow:inset 0 .22rem #ffffff75;transition:background .32s}
+.pk-review{max-height:19rem;overflow-y:auto;overscroll-behavior:contain;line-height:1.5;background:#fff9da;border-radius:1.4rem;text-align:left;padding:.6rem 1rem;font-size:1.85rem}
+.pk-review b{color:#3d732a}
+.pk-review div+div{border-top:.1rem dashed #c69d64}
+@media(max-aspect-ratio:1/1){
+ .pk-medals{grid-template-columns:repeat(3,1fr)}
+ .ar-game .ar-btn.pk-pick{left:.5rem;top:.6rem;font-size:1.8rem;padding:.5rem .8rem}
+ .isle-nav button[data-action=arcade] small{display:none}
+ .isle-nav button[data-action=arcade] i{width:6.7rem;height:6.7rem}
+ dialog.arcade,dialog.pk-book{width:63rem}
+ .arcade #panel{padding:2rem 1.75rem}
+ .arcade #popTitle{margin-bottom:1rem}
+ .pk-links{position:static;margin-bottom:1.2rem}
+ .pk-links button{min-width:23rem;font-size:2.25rem}
+ .pk-score{left:2rem;font-size:1.9rem;padding-right:.82rem}
+ .pk-zones{grid-template-columns:repeat(3,1fr);gap:1.1rem}
+ .pk-zones button{padding-inline:.24rem;font-size:2.16rem}
+ .pk-shelf{min-height:0;max-height:64rem;overflow:auto;overscroll-behavior:contain;padding:.3rem .22rem .75rem;display:block;scrollbar-width:thin}
+ dialog.arcade .arcade-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.16rem .9rem}
+ dialog.arcade .arcade-grid .camp-tile{height:14.5rem}
+ dialog.arcade .arcade-grid .mini-pic{height:9.4rem;width:10.2rem}
+ dialog.arcade .arcade-grid .camp-tile strong{font-size:2.58rem}
+ dialog.arcade .pk-filtered{padding:1.2rem 0 1.7rem}
+ dialog.arcade .pk-filtered .arcade-grid{display:flex;flex-wrap:wrap;gap:1.15rem}
+ dialog.arcade .pk-filtered .camp-tile{width:26rem;height:23rem}
+ dialog.arcade .pk-filtered .mini-pic{width:14rem;height:12rem}
+ dialog.arcade .pk-filtered .scale-tile .mini-pic span{width:3.2rem;height:3.2rem;left:1.66rem;top:2.7rem}
+ .pk-settings{gap:.58rem;flex-wrap:wrap;margin-top:1.16rem}
+ .pk-settings>span{display:none}
+ .pk-settings button{padding-inline:.9rem;min-width:7rem;font-size:2rem}
+ .pk-settings button:last-child{margin:0}
+ .pk-settings i{display:none}
+ .pk-gallery{grid-template-columns:repeat(3,1fr)}
+ .pk-review{max-height:11.5rem;font-size:2rem}
+ .gw-game.gw-square:not([data-size="4"]) .gw-seeds button{height:4.55rem;padding:.12rem}
+ .gw-game.gw-square:not([data-size="4"]) .gw-seeds button i{width:3.96rem;height:3.96rem}
+ .gw-game.gw-square:not([data-size="4"]) .gw-seeds button span{display:none}
+ .gw-game.gw-square .gw-erase button{height:4.75rem}
+ .gw-game.gw-square .gw-erase{gap:.5rem}
+ .gw-game.gw-square .gw-feedback{font-size:2rem}
+ .gw-game.gw-square:not([data-size="4"]) .gw-controls{gap:.4rem}
+ .gw-game.gw-square:not([data-size="4"]) .gw-seeds{gap:.4rem}
+ .gw-game.gw-square .gw-grid{width:39rem;height:39rem}
+ .gw-game.gw-square[data-size="9"] .gw-grid{width:44rem}
+ .gw-game.gw-square .gw-grid .gw-rowbreak{margin-top:.24rem}
+ .gw-game.gw-square .gw-grid .gw-colbreak{margin-left:.24rem}
+ .gw-game.gw-square .gw-log{grid-template-rows:5.2rem 1fr 5.9rem;padding:1.45rem 1.98rem 1.9rem}
+ .gw-game.gw-square .gw-rule{font-size:1.96rem;line-height:1.27}
+ .gw-game.gw-square .gw-tools button{height:5.85rem}
+ .ar-game:has(.pk-review) .ar-info{display:none}
+ .ar-game:has(.pk-review) .ar-count{display:none}
+}
+@media(hover:none){
+ .arcade .camp-tile:hover,.fork-cards .camp-tile:hover{translate:0}
+ .camp-tile:hover .mini-pic{transform:none}
+}

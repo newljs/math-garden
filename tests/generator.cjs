@@ -1,0 +1,221 @@
+'use strict';
+
+// Run with node tests/generator.cjs. Solve from displayed information, without
+// reading the generator's hidden random parameters, answer or explanation.
+const assert = require('node:assert/strict');
+global.window = {};
+require('../src/generator.js');
+const {generate, topics} = window.GardenGenerator;
+const numbers = s => (s.match(/\d+(?:\.\d+)?/g) || []).map(Number);
+const range = (start, end) => Array.from({length:end - start + 1}, (_, i) => start + i);
+const only = arr => {
+  assert.equal(arr.length, 1);
+  return arr[0];
+};
+
+const solvers = {
+  等量代换([, a, b, c, x]) { return x * a * c / b; },
+  余数定位([k, r, edge], text) {
+    const step = text.includes('少于') ? -1 : 1;
+    return range(1, k).map(i => edge+i*step).find(v => v%k === r);
+  },
+  周期推理(values, text) {
+    const colors = text.match(/按(.+?)的顺序/)[1].split('、');
+    const offset = values.length===1 ? 0 : values[0]*values[1];
+    for (let i=0; i<offset+values.at(-1)-1; i++) colors.push(colors.shift());
+    return colors[0]+'色';
+  },
+  极端情况([red, blue, green, limit]) {
+    let worst = 0;
+    for (let i=0; i<=red; i++) for (let j=0; j<=blue; j++) for (let k=0; k<=green; k++) {
+      if (i<limit && j<limit && k<limit) worst=Math.max(worst, i+j+k);
+    }
+    return worst+1;
+  },
+  移多补少([gap, target=0], text) {
+    return only(range(1, gap).filter(v => gap-v-v === (text.includes('反而') ? -target : target)));
+  },
+  逆向还原([take, nights, left]) {
+    return only(range(1, 30).filter(x => {
+      for (let i=0; i<nights; i++) x=x*2-take;
+      return x===left;
+    }));
+  },
+  间隔计数([k, total, n]) { return (n-1)*total/(k-1); },
+  终点判断([pos, rise, fall, target]) {
+    for (let day=1; day<50; day++) {
+      pos+=rise;
+      if (pos>=target) return day;
+      pos-=fall;
+    }
+    assert.fail('目标不可达');
+  },
+  数位统计([lo, hi, digit]) { return range(lo,hi).join('').split(String(digit)).length-1; },
+  方阵分层([h,w,t]) {
+    let replaced=0;
+    for (let y=0;y<h;y++) for (let x=0;x<w;x++) if (Math.min(y,x,h-1-y,w-1-x)<t) replaced++;
+    return replaced;
+  },
+  分类枚举(nums, text) {
+    const floor = text.includes('不小于') ? nums.pop() : 10;
+    return range(floor,99).filter(n => n%10!==Math.floor(n/10) &&
+      nums.includes(n%10) && nums.includes(Math.floor(n/10))).length;
+  },
+  盈亏比较([a, extra, b, missing]) {
+    const bags = only(range(1, 60).filter(k => k*a+extra===k*b-missing));
+    return bags*b-missing;
+  },
+  行程比较(nums) {
+    if (nums.length===3) nums.unshift(0);
+    const [bridge, shortTime, tunnel, longTime]=nums;
+    return only(range(1,1000).filter(v => (v+bridge)*longTime === (v+tunnel)*shortTime));
+  },
+  统筹安排([count, time, cap]) {
+    // Find the shortest actual schedule. Each state counts untouched and
+    // half-baked pancakes. Newly flipped pancakes cannot finish this round.
+    let states=[[count,0]];
+    for (let turn=1; turn<=2*count; turn++) {
+      const next=new Map();
+      for (const [fresh, half] of states) {
+        for (let i=0; i<=Math.min(cap,fresh); i++) for (let j=0; j<=Math.min(cap-i,half); j++) {
+          if (!i && !j) continue;
+          const a=fresh-i, b=half+i-j;
+          if (!a && !b) return time*turn;
+          next.set(a*100+b,[a,b]);
+        }
+      }
+      states=[...next.values()];
+    }
+    assert.fail('没有排程');
+  },
+  三角形边界([a,b,lo,hi]) {
+    return range(lo,hi).filter(c => a+b>c && b+c>a && a+c>b).length;
+  },
+  平均数还原([n,avg,m,end]) {
+    return ((n+m)*Math.round(end*10)-n*avg*10)/10;
+  },
+  假设替换([initial,total,gain,loss,score]) {
+    return only(range(0,total).filter(k => initial+gain*k-loss*(total-k)===score));
+  },
+  小数区间([label,price,n], text) {
+    const mass=range(1,500).filter(i => Math.round(i/10)===Math.round(label*10));
+    return (text.includes('最多') ? mass.at(-1) : mass[0])*price*n/100;
+  },
+  共边建模([len,total],text) {
+    const sides='〇一二三四五六七'.indexOf(text.match(/正(.)边形/)[1]);
+    return only(range(1,30).filter(k => Math.round(len*10)*(sides*k-k+1)===Math.round(total*10)));
+  },
+  水量守恒([a,b,factor]) {
+    return only(range(1,Math.round(a*10)).filter(k => Math.round(a*10)-k === factor*(Math.round(b*10)+k)))/10;
+  },
+  公倍数筛选([,a,b,skip]) {
+    for (let t=skip+1; t<=skip+a*b; t++) if (t%a===0 && t%b===0) return t;
+    assert.fail('不存在共同周期');
+  },
+  空间分类([n,faces]) {
+    const edge=i => Number(i===0 || i===n-1);
+    let count=0;
+    for (let x=0;x<n;x++) for (let y=0;y<n;y++) for (let z=0;z<n;z++) {
+      if (edge(x)+edge(y)+edge(z)===faces) count++;
+    }
+    return count;
+  },
+  分数筛选([den,lo,hi]) {
+    return range(lo,hi).filter(num => !range(2,num).some(k => num%k===0 && den%k===0)).length;
+  },
+  比例变化([red,blue,drop,r,b]) {
+    return only(range(drop+1,300).filter(v => red*v*b === blue*(v-drop)*r));
+  },
+  百分数基准(nums) {
+    const [rise,cut,final]=nums.length===2 ? [nums[0],0,nums[1]] : nums;
+    return only(range(1,1000).filter(initial => initial*(100+rise)*(100-cut)===final*10000));
+  },
+  分数倒推(nums) {
+    if (nums.length===5) nums.splice(2,0,0);
+    const [,first,extra,,second,final]=nums;
+    return only(range(1,500).filter(x => {
+      const remaining=x-x/first-extra;
+      return x%first===0 && remaining%second===0 && remaining-remaining/second===final;
+    }));
+  },
+  比例尺面积([,a,src,,b]) { return src*a*a/(b*b); },
+  工程进度([workers,days,done,gone]) { return done+workers*(days-done)/(workers-gone); },
+  排水体积([a,b,rise]) { return rise*a*a/(b*b); },
+  必胜策略([start,,limit],text) {
+    const wins=[text.includes('输')];
+    for (let n=1;n<=start;n++) wins[n]=range(1,Math.min(n,limit)).some(k=>!wins[n-k]);
+    return only(range(1,limit).filter(k => !wins[start-k]));
+  },
+  路径计数([width,height,blockedX,blockedY]) {
+    const dp=Array(width+1).fill(0);
+    dp[0]=1;
+    for (let y=0;y<=height;y++) for (let x=1;x<=width;x++) {
+      dp[x]=x===blockedX && y===blockedY ? 0 : dp[x]+dp[x-1];
+    }
+    return dp[width];
+  },
+  消长平衡([a,t,b,u,c]) {
+    const growth=only(range(0,Math.min(a,b)-1).filter(k => (a-k)*t===(b-k)*u));
+    return (b-growth)*u/(c-growth);
+  },
+  容斥计数([a,b,c,ab,ac,bc,all],text) {
+    const singles=(a-ab-ac+all)+(b-ab-bc+all)+(c-ac-bc+all);
+    const doubles=ab+ac+bc-3*all;
+    if (text.includes('至少')) return singles+doubles+all;
+    return text.includes('恰好') ? doubles : singles;
+  }
+};
+
+function verify(q) {
+  assert.equal(q.choices.length,4);
+  assert.equal(new Set(q.choices).size,4);
+  assert.ok(q.topic.length>0 && q.prompt.length<=85 && q.hint.length>5 && q.explanation.length>10);
+  assert.ok(q.explanation.length<=85 && q.hint.length<=45);
+  assert.ok(q.choices.every(s => typeof s==='string' && s.length && s.length<=12));
+  assert.doesNotMatch(JSON.stringify(q), /undefined|NaN|Infinity|\d\.\d{5}|\$\{|-\d/);
+  const expected=solvers[q.skill](numbers(q.prompt),q.prompt);
+  if (typeof expected==='number') assert.ok(Number.isFinite(expected) && expected>0);
+  const matches=q.choices.map((str,i) => (typeof expected==='number'?parseFloat(str):str)===expected ? i : -1).filter(i=>i!==-1);
+  assert.deepEqual(matches,[q.answer],JSON.stringify({q,expected}));
+}
+
+let checked=0;
+const exercised=new Map();
+for (let c=0;c<10;c++) for (let s=0;s<3;s++) {
+  const types=topics(c,s);
+  assert.ok(types.length>=4 && new Set(types).size===types.length);
+  for (let d=0;d<3;d++) {
+    const seen=new Set();
+    for (let i=0;i<400;i++) {
+      const seed=i<100 ? i : (Math.imul(c*10000+s*1000+d*400+i,2246822519) >>> 0);
+      const q=generate(c,s,seed,d);
+      if (i<types.length) seen.add(q.skill);
+      assert.ok(types.includes(q.skill));
+      if (i<10) {
+        assert.deepEqual(q,generate(c,s,seed,d));
+        assert.deepEqual(q,generate(c,s,seed,d,'无此类型'));
+      }
+      if (!exercised.has(q.skill)) exercised.set(q.skill,{positions:new Set(),prompts:new Set()});
+      const stats=exercised.get(q.skill);
+      stats.positions.add(q.answer);
+      stats.prompts.add(q.prompt);
+      verify(q);
+      checked++;
+    }
+    assert.deepEqual(seen,new Set(types));
+    for (const type of types) {
+      const targeted=generate(c,s,42,d,type);
+      assert.equal(targeted.skill,type);
+      verify(targeted);
+      checked++;
+    }
+  }
+}
+assert.deepEqual(new Set(exercised.keys()),new Set(Object.keys(solvers)));
+let variations=0;
+for (const [skill,stats] of exercised) {
+  assert.equal(stats.positions.size,4,skill);
+  assert.ok(stats.prompts.size>=10,skill);
+  variations+=stats.prompts.size;
+}
+console.log('Verified',checked,'questions across',exercised.size,'skills and',variations,'different prompts.');

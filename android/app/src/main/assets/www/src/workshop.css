@@ -1,0 +1,219 @@
+.gw-game {
+  height:100%; width:100%; display:grid; grid-template-columns:minmax(0,1fr) 44rem;
+  grid-template-rows:minmax(0,1fr); gap:2.3rem; padding:.55rem .6rem 1.3rem;
+  color:#563018; font-size:2.2rem; position:relative; isolation:isolate;
+}
+.gw-game :is(.gw-play,.gw-log) {
+  border:.48rem solid #6a351e; border-radius:3.28rem; position:relative;
+  background:linear-gradient(#fff9dc,#ffe59e); text-align:center;
+  box-shadow:inset 0 0 0 .5rem #ffc567,inset 0 .62rem #fffef8,inset 0 -.9rem #db8439,0 .55rem #542d18,0 1.4rem .85rem #42280f55;
+}
+.gw-game .gw-play {
+  background:url(../assets/meadow.png) center / cover, #abe260; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:space-between; align-items:stretch;
+  padding:2.2rem; isolation:isolate;
+}
+.gw-game .gw-log {
+  padding:1.9rem 2.35rem 2.25rem; display:flex; flex-direction:column; justify-content:space-between;
+  min-height:0; min-width:0; align-items:stretch;
+}
+.gw-game :is(button,.gw-title,.gw-tools,.gw-feedback,.gw-counter,.gw-farm-data,.gw-swap,.gw-history,.gw-erase) {
+  display:flex; justify-content:center; align-items:center; gap:1rem;
+}
+.gw-game button {
+  height:5.75rem; font:inherit; line-height:1.12; font-weight:900;
+  border:.32rem solid #6c361b; background:linear-gradient(#fffbd4,#ffd27c);
+  box-shadow:inset 0 .36rem #fffde6,inset 0 -.42rem #e28b3a,0 .3rem #733915;
+  border-radius:1.8rem; white-space:nowrap; gap:.6rem;
+}
+.gw-game button:disabled:not(.gw-cell) { opacity:.58; filter:saturate(.6); }
+.gw-game button i { height:3.5rem; width:3.5rem; }
+.gw-game .gw-title {
+  font-size:3.85rem; font-weight:1000; text-shadow:0 .22rem white;
+  color:#6a3317; line-height:1.25; letter-spacing:.15rem;
+}
+.gw-game .gw-title i { width:5rem; height:5rem; transform:rotate(-8deg); }
+.gw-game .gw-rule { line-height:1.5; font-size:2.27rem; text-wrap:balance; }
+.gw-game .gw-rule b,.gw-game .gw-erase b { color:#a43c0b; font-size:1.16em; }
+.gw-game .gw-rule strong { display:block; color:#b03915; }
+.gw-game .gw-controls { display:grid; gap:1.12rem; }
+.gw-game .gw-feedback {
+  border:.24rem dashed #d4a054; background:#fffae4; padding:.7rem 1.1rem;
+  border-radius:1.85rem; color:#6e4726; font-size:2.08rem; line-height:1.44;
+  min-height:10.4rem; text-wrap:balance;
+}
+.gw-game .gw-feedback.gw-hint { background:#fffaaf; border-color:#e2ac33; }
+.gw-game .gw-feedback.gw-error { background:#ffdfb8; border-color:#db7348; color:#9d391f; }
+.gw-game .gw-feedback.gw-success { background:#e5f7b9; border-color:#88af4d; color:#315d22; }
+.gw-game .gw-tools button { flex:1; height:6.65rem; }
+.gw-game :is([data-work=test],[data-work=finish]) {
+  background:linear-gradient(#ffdf62 0%,#ffaf1d 49%,#ff971d 51%,#f37310);
+  box-shadow:inset 0 .38rem #fff4a3,inset 0 -.51rem #d94d0d,0 .32rem #703314;
+  color:#fffde0; font-size:2.66rem; text-shadow:0 .26rem #a24a16;
+}
+.gw-game [data-work=finish] { font-size:3.06rem; }
+.gw-game .gw-tools [data-work=test] { flex:1.22; }
+.gw-game.gw-won .gw-controls { display:none; }
+.gw-game.gw-won .gw-feedback { min-height:13rem; padding:1.3rem; font-size:2.34rem; }
+.gw-game.gw-won .gw-title::before { content:'\2726'; color:#e8a019; }
+.gw-game.gw-won .gw-title::after { content:'\2726'; color:#e8a019; }
+
+/* Farm — a fenced meadow and two animal counters. */
+.gw-game.gw-farm .gw-farm-data {
+  background:#fff6ce; border:.36rem solid #683922; border-radius:2.4rem; height:8.1rem;
+  font-size:2.35rem; box-shadow:inset 0 -.48rem #ecbf6b,0 .36rem #61391d66;
+}
+.gw-game.gw-farm .gw-farm-data span { display:flex; align-items:center; gap:.85rem; padding:0 .75rem; }
+.gw-game.gw-farm .gw-farm-data span+span { border-left:.27rem solid #dda157; padding-left:2rem; }
+.gw-game.gw-farm .gw-farm-data b { color:#a94215; font-size:2.95rem; }
+.gw-game.gw-farm .gw-pens { display:grid; grid-template-columns:1fr 1fr; gap:2rem; height:40rem; }
+.gw-game.gw-farm .gw-pen { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; }
+.gw-game.gw-farm .gw-animal {
+  width:26rem; height:26rem; filter:drop-shadow(0 .4rem .13rem #7142293d);
+  transform-origin:50% 83%; animation:gw-bob 2.75s ease-in-out infinite;
+}
+.gw-game.gw-farm .gw-pen + .gw-pen .gw-animal { animation-delay:-1.4s; }
+@keyframes gw-bob { 50% { transform:translateY(-.34rem) rotate(-1deg); } }
+.gw-game.gw-farm .gw-trait {
+  font-size:2.12rem; padding:.5rem 1.8rem; background:#fff7c9; border-radius:2.5rem;
+  border:.29rem solid #73441f; white-space:nowrap; box-shadow:0 .25rem #6a381f;
+  position:relative; z-index:1; margin-bottom:-1.12rem;
+}
+.gw-game.gw-farm .gw-counter {
+  width:100%; justify-content:space-between; font-size:4.3rem; padding:1.9rem 1.1rem 1.14rem;
+  border:.39rem solid #6a361d; border-radius:2.45rem; background:var(--grain),var(--wood);
+  box-shadow:inset 0 .4rem #ffe496,inset 0 -.55rem #af5726,0 .32rem #632f13;
+}
+.gw-game.gw-farm .gw-counter strong { font-size:4rem; color:#fff8d6; text-shadow:0 .31rem #823916; }
+.gw-game.gw-farm .gw-counter button { width:6.6rem; height:6.25rem; font-family:Arial,sans-serif; padding-bottom:.5rem; }
+.gw-game.gw-farm .gw-counter button:last-child,.gw-farm .gw-swap button:first-child,.gw-duel .gw-controls button {
+  background:linear-gradient(#d2f574,#93ce48); color:#284e25; border-color:#476523;
+  box-shadow:inset 0 .38rem #f3ffc3,inset 0 -.47rem #6aa532,0 .28rem #365820;
+}
+.gw-game.gw-farm .gw-swap button { flex:1; }
+
+/* Duel — the pile shows every move; each player has a running total. */
+.gw-game.gw-duel .gw-play { background:radial-gradient(ellipse at 50% 15%,#fffab4,#cfe876 50%,#85b44f); }
+.gw-game.gw-duel .gw-arena { display:flex; justify-content:space-between; align-items:center; gap:.6rem; }
+.gw-game.gw-duel .gw-side { display:flex; align-items:center; flex-direction:column; width:16.5rem; }
+.gw-game.gw-duel .gw-side i { width:13rem; height:13rem; filter:drop-shadow(0 .36rem .2rem #532e2030); }
+.gw-game.gw-duel .gw-side b {
+  min-width:13.5rem; line-height:1.5; border-radius:2rem; padding:0 .85rem; margin-top:-.65rem;
+  background:#4b8b42; color:white; position:relative; border:.28rem solid #375023; text-shadow:0 .19rem #436d2a;
+}
+.gw-game.gw-duel .gw-side:last-child b { background:#894eae; border-color:#5b3075; text-shadow:0 .19rem #532a70; }
+.gw-game.gw-duel .gw-left {
+  padding:.45rem 1.95rem; border:.38rem solid #633619; border-radius:2.5rem; background:var(--grain),var(--wood);
+  box-shadow:inset 0 .44rem #ffe794,inset 0 -.55rem #ae562a,0 .32rem #663213;
+  text-shadow:0 .25rem #763b12; color:white; font-size:2.6rem; white-space:nowrap;
+}
+.gw-game.gw-duel .gw-left b { font-size:5.5rem; color:#fff4a2; vertical-align:middle; }
+.gw-game.gw-duel .gw-pile {
+  height:27.4rem; border:.38rem solid #6e411e; border-radius:2.7rem; background:#fff5c6;
+  display:grid; grid-template-columns:repeat(var(--gw-cols,7),1fr);
+  grid-template-rows:repeat(var(--gw-rows,4),minmax(0,1fr)); padding:1.3rem 1.55rem;
+  box-shadow:inset 0 .37rem #e5b561,inset 0 -.4rem #fff9dc,0 .3rem #694126; gap:.3rem;
+}
+.gw-game.gw-duel .gw-pile i { width:100%; height:100%; position:relative; display:grid; place-items:center; }
+.gw-game.gw-duel .gw-pile i svg { position:absolute; }
+.gw-game.gw-duel .gw-gone::before { content:''; height:50%; aspect-ratio:1; border-radius:50%; background:#e7cf8c; box-shadow:inset 0 .2rem #d7b264; }
+.gw-game.gw-duel .gw-history { min-height:4.1rem; font-size:2.04rem; gap:1.4rem; color:#374b1e; }
+.gw-game.gw-duel .gw-history span { background:#fff5bf; border-radius:2rem; padding:.35rem 1.25rem; }
+.gw-game.gw-duel .gw-controls { grid-template-columns:repeat(2,1fr); }
+.gw-game.gw-duel .gw-controls button { height:6.45rem; font-size:2.56rem; }
+.gw-game.gw-duel .gw-controls button:nth-child(3):last-child { grid-column:1/-1; }
+
+/* Sudoku — heavier dividers mark the four plots. */
+.gw-game.gw-square .gw-play {
+  background:url(../assets/grass.svg) center / 24rem auto,linear-gradient(#a7dc63,#75b545);
+  display:grid; place-content:center; padding:1rem;
+}
+.gw-game.gw-square .gw-grid {
+  position:relative; width:51.8rem; height:51.8rem; border:.44rem solid #653416; border-radius:2.8rem;
+  background:var(--grain),var(--wood); display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-rows:repeat(4,minmax(0,1fr)); padding:1.1rem; gap:.44rem;
+  box-shadow:inset 0 .4rem #ffe0a1,inset 0 -.36rem #994b21,0 .4rem #65361f;
+}
+.gw-game.gw-square .gw-grid::before,.gw-square .gw-grid::after {
+  content:''; position:absolute; background:#925225; border-radius:1rem; pointer-events:none;
+  top:50%; left:.36rem; right:.36rem; transform:translateY(-50%); height:.71rem;
+  box-shadow:inset 0 .14rem #653210,0 .12rem #ffe688;
+}
+.gw-game.gw-square .gw-grid::after {
+  left:50%; right:auto; top:.36rem; bottom:.36rem; height:auto; width:.71rem;
+  transform:translateX(-50%); box-shadow:inset .14rem 0 #653210,.12rem 0 #ffe688;
+}
+.gw-game.gw-square .gw-grid .gw-cell {
+  border:.28rem solid #82552b; border-radius:1.45rem; background:#fff9d8; height:auto;
+  box-shadow:inset 0 .3rem #efc77c,0 .15rem #68381c; position:relative; isolation:isolate;
+}
+.gw-game.gw-square .gw-cell:nth-child(4n+2) { margin-right:.65rem; }
+.gw-game.gw-square .gw-cell:nth-child(4n+3) { margin-left:.65rem; }
+.gw-game.gw-square .gw-cell:nth-child(n+5):nth-child(-n+8) { margin-bottom:.65rem; }
+.gw-game.gw-square .gw-cell:nth-child(n+9):nth-child(-n+12) { margin-top:.65rem; }
+.gw-game.gw-square .gw-grid .gw-moss { background:#edffca; }
+.gw-game.gw-square .gw-grid .gw-given { background:#a3c966; box-shadow:inset 0 .36rem #cfee86,inset 0 -.4rem #78a843; }
+.gw-game.gw-square .gw-grid .gw-given:not(.gw-moss) { background:#e7ba67; box-shadow:inset 0 .36rem #fddd88,inset 0 -.4rem #ca8c45; }
+.gw-game.gw-square .gw-cell svg { position:absolute; inset:2%; width:96%; height:96%; }
+.gw-game.gw-square .gw-cell b { font-size:4.85rem; line-height:1; color:#9d7c41aa; }
+.gw-game.gw-square .gw-grid .gw-conflict { background:#ffbaa9; border-color:#c93121; }
+.gw-game.gw-square .gw-grid .gw-active {
+  outline:.55rem solid #1f8ad6; outline-offset:-.25rem; box-shadow:inset 0 0 0 .65rem white,0 0 1rem #fffaa9;
+  z-index:1;
+}
+.gw-game.gw-square .gw-grid .gw-open:focus-visible { outline:.54rem solid #196fbe; outline-offset:-.17rem; }
+.gw-game.gw-square .gw-seeds { display:grid; grid-template-columns:repeat(4,1fr); gap:.65rem; }
+.gw-game.gw-square .gw-seeds button { flex-direction:column; height:11.45rem; padding:.3rem 0 .74rem; font-size:1.97rem; gap:.18rem; }
+.gw-game.gw-square .gw-seeds button i { width:7.2rem; height:7.2rem; }
+.gw-game.gw-square .gw-erase { gap:2.2rem; }
+.gw-game.gw-square .gw-erase button { min-width:12.5rem; height:5rem; }
+
+@media(max-aspect-ratio:1/1){
+  .gw-game {
+    grid-template-columns:minmax(0,1fr); grid-template-rows:42rem minmax(0,1fr);
+    gap:1.7rem; padding:.08rem 0 1rem; font-size:2.4rem;
+  }
+  .gw-game .gw-log {
+    display:grid; grid-template-columns:minmax(0,1fr) 21.3rem; grid-template-rows:7.9rem 1fr 7.1rem;
+    padding:1.45rem 1.98rem 1.7rem; gap:1rem;
+  }
+  .gw-game .gw-title { display:none; }
+  .gw-game .gw-rule { grid-area:1/1/2/3; align-self:center; font-size:2.36rem; line-height:1.37; }
+  .gw-game .gw-rule strong { display:inline; }
+  .gw-game .gw-controls { grid-area:2/1/3/2; min-height:0; align-content:center; gap:.82rem; }
+  .gw-game .gw-feedback {
+    grid-area:2/2/3/3; min-height:0; height:100%; font-size:2.25rem; padding:.25rem .75rem;
+    line-height:1.23; text-wrap:pretty;
+  }
+  .gw-game .gw-tools { grid-area:3/1/4/3; }
+  .gw-game .gw-tools button { height:6.9rem; font-size:2.65rem; }
+  .gw-game.gw-won .gw-controls { display:none; }
+  .gw-game.gw-won .gw-feedback { grid-area:2/1/3/3; font-size:2.55rem; line-height:1.42; padding:.35rem 1.6rem; }
+  .gw-game .gw-play { padding:1.3rem 1.72rem 1.9rem; }
+  .gw-game.gw-farm .gw-farm-data { height:6.54rem; }
+  .gw-game.gw-farm .gw-farm-data span { gap:.45rem; padding:0 .3rem; }
+  .gw-game.gw-farm .gw-farm-data span+span { padding-left:1.12rem; }
+  .gw-game.gw-farm .gw-farm-data b { font-size:2.85rem; }
+  .gw-game.gw-farm .gw-pens { height:31rem; }
+  .gw-game.gw-farm .gw-animal { width:18.45rem; height:18.45rem; }
+  .gw-game.gw-farm .gw-counter { padding:1.3rem .85rem .86rem; }
+  .gw-game.gw-farm .gw-counter button { height:6.43rem; width:6.5rem; }
+  .gw-game.gw-farm .gw-trait { font-size:2.35rem; }
+  .gw-game.gw-farm .gw-controls button { height:6.16rem; }
+  .gw-game.gw-duel .gw-side i { width:9.25rem; height:9.25rem; }
+  .gw-game.gw-duel .gw-left { padding:.2rem 1.25rem; }
+  .gw-game.gw-duel .gw-left b { font-size:4.3rem; }
+  .gw-game.gw-duel .gw-pile { height:20rem; padding:.87rem 1.1rem; }
+  .gw-game.gw-duel .gw-history { font-size:2.27rem; gap:.72rem; white-space:nowrap; }
+  .gw-game.gw-duel .gw-history span { padding:.36rem .77rem; }
+  .gw-game.gw-duel .gw-controls button { height:6.14rem; }
+  .gw-game.gw-square .gw-play { padding:.82rem 1.1rem 1.2rem; }
+  .gw-game.gw-square .gw-grid { width:48rem; height:38.5rem; padding:.75rem; gap:.34rem; }
+  .gw-game.gw-square .gw-log { grid-template-rows:6.3rem 1fr 6.8rem; }
+  .gw-game.gw-square .gw-seeds button { height:9.1rem; font-size:2.24rem; border-radius:1.4rem; }
+  .gw-game.gw-square .gw-seeds button i { width:5.8rem; height:5.8rem; }
+  .gw-game.gw-square .gw-erase button { height:5.3rem; }
+}
+@media(max-height:550px) and (min-aspect-ratio:1/1) {
+  .gw-game .gw-feedback { font-size:2.24rem; }
+}

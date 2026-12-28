@@ -1,0 +1,78 @@
+/* The expedition entry lives on the island, leaving the five dock buttons in place. */
+.set-sail {
+  position:absolute;left:54.5%;top:71%;translate:-50% -50%;width:22.4rem;height:8.5rem;
+  background:linear-gradient(#39dce4,#11b6cb 48%,#0b9eb5 49%,#0683a1);
+  color:#fffde5;border:.39rem solid #613018;border-radius:2.65rem;
+  box-shadow:inset 0 .4rem #beffef,inset 0 -.52rem #076886,0 .38rem #693615,0 .87rem .65rem #553e1b55;
+  display:flex;align-items:center;justify-content:flex-end;padding-right:1.7rem;z-index:2;
+}
+.set-sail i{position:absolute;left:-1.25rem;bottom:.1rem;width:10.4rem;height:10.4rem;filter:drop-shadow(0 .32rem .15rem #08446975);animation:float 3s infinite ease-in-out}
+.set-sail span{font-size:2.79rem;line-height:1.22;font-weight:1000;text-shadow:0 .22rem #08577c}
+.set-sail small{display:block;font-size:1.42rem;color:#ffffbb;line-height:1.65}
+.set-sail:hover{scale:1.045}
+.map-friend b{background:linear-gradient(#a1662b,#753918)}
+#game:not([data-view=battle]) #leader{display:none}
+#leader{position:absolute;left:26rem;top:.7rem;width:8.4rem;height:8rem;border-radius:50%;
+  background:radial-gradient(#ffffdf,#ffdb51 73%,#ffaa33);border:.35rem solid #73391a;box-shadow:inset 0 .33rem #fff9bd,0 .34rem #6d391d}
+#leader i{position:absolute;inset:-1.2rem -.34rem auto;width:8.35rem;height:8.35rem}
+#leader b{position:absolute;bottom:-.75rem;left:50%;translate:-50% 0;background:#5a8527;color:#fff9cb;font-size:1.76rem;line-height:1.55;
+  width:8.2rem;border:.23rem solid #532b12;border-radius:3rem;box-shadow:0 .17rem #713914}
+#leader.spent{filter:grayscale(.64)}
+.has-plans #house{width:17.6rem;left:0;top:3rem}
+#strategy{position:absolute;left:-1.45rem;bottom:21.3rem;width:15.35rem;border-radius:2.1rem;
+  background:var(--grain),linear-gradient(#ffd47e,#d49546);border:.36rem solid var(--bark);padding:.5rem .8rem .9rem;
+  box-shadow:0 .37rem #5d340d,inset 0 .34rem #ffe8a3,inset 0 -.37rem #b66624,0 .7rem .46rem #52351d33}
+#strategy b{font-size:2.18rem;line-height:1.5}
+#strategy span{display:flex;background:#fff1cb;border:.2rem solid #985726;border-radius:2rem;gap:.5rem;margin-top:.28rem;
+  align-items:center;justify-content:center;font-size:1.86rem;height:3.85rem}
+#strategy span.aimed{background:#ddf6ff;border-color:#1284aa;color:#08607b}
+#strategy span.found{background:#dbff93;color:#2c641b;border-color:#558728}
+#strategy .icon{width:2.8rem;height:2.8rem}
+dialog.plans{width:70rem}
+.plan-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.plan-cards button{display:flex;align-items:center;flex-direction:column;gap:.7rem;padding:1.5rem .7rem;
+  background:linear-gradient(#f1ffff,#a8e5f9);border:.32rem solid #82431c;border-radius:2.45rem;box-shadow:inset 0 .43rem #fff,0 .38rem #82431c}
+.plan-cards button+button{background:linear-gradient(#ffffeb,#ffe395)}
+.plan-cards button[aria-pressed=true]{outline:.5rem solid #ffb528}
+.plan-cards button:disabled{filter:grayscale(.85)}
+.plan-cards i{width:8.7rem;height:8.7rem}
+.plan-cards b{font-size:2.6rem}
+.plan-cards span{font-size:1.92rem}
+.plan-cards small{font-size:1.9rem;color:white;padding:.45rem 1.5rem;border-radius:2rem;background:#087b93}
+.plan-cards button+button small{background:#aa5309}
+.extra-pool.sun{display:flex;justify-content:center}
+.extra-pool.sun button{min-width:17rem}
+#hand[data-size="8"] .cardLabel{font-size:2.25rem}
+#hand[data-size="8"] .cardLabel.long{font-size:1.62rem}
+#hand[data-size="8"] .where{padding:.3rem .68rem}
+.sea-quiz .actions{flex-wrap:wrap}
+.land .analysis{line-height:1.55}
+.sea-quiz .secondary{font-size:2.1rem}
+dialog.nursery{width:87rem}
+.seedlings{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4rem}
+.seedlings button{display:grid;justify-items:center;gap:.5rem;background:linear-gradient(#efffc4,#aff08d);
+  padding:1rem .4rem 1.5rem;width:15rem;border:.3rem solid #713917;border-radius:2.2rem;box-shadow:0 .34rem #713917}
+.seedlings i{width:12rem;height:12rem}
+.seedlings small{font-size:1.95rem;color:#385a1d}
+.evo-toast{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem;margin:1.2rem auto}
+.evo-toast span{display:flex;align-items:center;gap:.55rem;background:#deef9c;color:#365e18;
+  font-size:1.85rem;padding:0 1.25rem 0 .25rem;border-radius:4rem}
+.evo-toast i{width:5.2rem;height:5.2rem}
+@media(max-aspect-ratio:1/1){
+  .set-sail{left:74%;top:47.3%;width:24rem}
+  .set-sail span{font-size:3rem}
+  .set-sail small{font-size:1.74rem}
+  #leader{left:20.8rem;top:.38rem}
+  #leader b{font-size:1.84rem}
+  .tools:has(#strategy:not([hidden])){display:grid;grid-template-columns:11.8rem 1fr;gap:.6rem;min-width:0}
+  .tools:has(#strategy:not([hidden])) .tiny{height:5.3rem;width:100%;flex-direction:row;font-size:2.32rem}
+  .tools:has(#strategy:not([hidden])) .tiny i{height:3.5rem;width:3.5rem}
+  #strategy{grid-row:1 / 3;position:static;width:100%;padding:.25rem 0 .6rem;height:11.45rem;border-radius:1.8rem}
+  #strategy span{border:none;background:transparent;height:3.1rem;gap:.2rem;font-size:1.96rem}
+  #strategy b{font-size:2.32rem}
+  #hand .where{padding-inline:.5rem}
+  #hand[data-size="8"] .cardLabel.long{font-size:1.56rem}
+  .plan-cards span{font-size:2.22rem}
+  .plan-cards small{font-size:2.15rem}
+  #game[data-view=battle] #level{font-size:2.2rem}
+}

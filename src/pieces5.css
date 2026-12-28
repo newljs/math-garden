@@ -1,0 +1,84 @@
+/* 智慧游乐岛 · 七巧花园和仓鼠搬家共用乐园木框 */
+.p5-game [hidden] {display:none!important}
+.p5-game .ar-play {touch-action:none;isolation:isolate}
+.p5-game .p5-actions {display:flex;gap:.7rem;margin-bottom:.65rem}
+.p5-game .p5-actions .ar-btn {flex:1;min-height:6rem}
+.p5-game .ar-mini .ar-btn {min-height:5.6rem}
+.p5-game .ar-title-ic {width:5.8rem;height:5.8rem}
+.p5-game .ar-head>span {font-size:2.2rem}
+.p5-game .ar-info {min-height:9.3rem}
+.p5-game .ar-rule b {color:#bf4d19}
+.p5-game .ar-play button {touch-action:none}
+.p5-game.p5-won .ar-info {color:#2d681c}
+.p5-game.p5-tangram .ar-play {grid-template-rows:minmax(0,1fr) auto;background:url('../assets/arcade/cards.jpg') center/cover}
+.p5-sheet {position:relative;min-height:0;margin:1.65rem 2.7rem 1.5rem;border-radius:2.8rem;
+  background:radial-gradient(ellipse at top,#fffdf4,#fff2c9 80%);border:.35rem solid #964e23;
+  box-shadow:inset 0 0 0 .44rem #ffd476,inset 0 -.8rem #ffbe55,0 .43rem #813c1c,0 .85rem 1rem #6a371c47;cursor:pointer}
+.p5-sheet:before {content:"";position:absolute;inset:1.3rem;border:.22rem dashed #eabc7c;border-radius:1.6rem}
+.p5-target {position:absolute;inset:0;width:100%;height:100%}
+.p5-shadow {fill:#a16a3a;stroke:#794118;stroke-width:.1}
+.p5-seam {fill:#bf925e;stroke:#fff7d7;stroke-width:.04;stroke-dasharray:.1 .07}
+.p5-glow {fill:#6fb9e7;stroke:#f8ffff;stroke-width:.085;stroke-dasharray:.19 .1;
+  animation:p5-trace 1s linear infinite}
+@keyframes p5-trace {to{stroke-dashoffset:-.58}}
+.p5-ghost {opacity:.8}
+.p5-won .p5-hint path {animation:p5-tada 1.6s infinite ease-in-out;transform-origin:center;transform-box:fill-box}
+@keyframes p5-tada {0%,100%{scale:.65}50%{scale:1;rotate:27deg}}
+.p5-rack {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.82rem;padding:.95rem 1.25rem 1.3rem;
+  background:var(--grain),linear-gradient(#f9c466,#c16d2f);border-top:.32rem solid #77371f;box-shadow:inset 0 .34rem #ffecac}
+.p5-rack button {position:relative;display:flex;align-items:center;justify-content:center;height:8.5rem;border-radius:1.65rem;
+  background:linear-gradient(#fffce4,#ffe3a5);border:.33rem solid #733816;padding:.2rem;box-shadow:inset 0 .33rem white,inset 0 -.5rem #ecac5f,0 .35rem #692f18;
+  cursor:grab}
+.p5-rack button[aria-pressed=true] {background:#e8fffa;outline:.39rem solid #fffef0;border-color:#199cdc;translate:0 -.65rem;
+  box-shadow:inset 0 -.44rem #87d1ec,0 .53rem #2172a4,0 .8rem .5rem #74371973}
+.p5-rack button>svg {max-height:100%;min-height:0;max-width:100%;filter:drop-shadow(0 .15rem .06rem #94401677)}
+.p5-rack button:disabled {background:#d09048;border-color:#a15b2c;box-shadow:inset 0 .38rem #b66b2d,0 .22rem #f5be78}
+.p5-rack button:disabled>svg {opacity:.35}
+.p5-rack button i {position:absolute;width:4.3rem;height:4.3rem;border:.23rem solid white;border-radius:50%;padding:.45rem;background:#70bf36;
+  box-shadow:inset 0 .26rem #a8ea4f,0 .34rem .22rem #64341855}
+.p5-game.p5-push .ar-play {display:flex;align-items:center;justify-content:center;background:url('../assets/arcade/garden.jpg') center/cover;padding:1.65rem}
+.p5-mat {position:relative;height:100%;max-width:100%;aspect-ratio:var(--w)/var(--h);
+  border:.4rem solid #643e1e;border-radius:2.5rem;background:linear-gradient(#e8b468,#aa5726);
+  padding:.85rem;box-shadow:inset 0 .34rem #ffeb97,0 .5rem #703d1c,0 .95rem 1rem #4a271655}
+.p5-floor {position:relative;display:grid;grid-template-rows:repeat(var(--h),1fr);grid-template-columns:repeat(var(--w),1fr);
+  width:100%;height:100%;border-radius:1.6rem;background:#aa7036;overflow:hidden}
+.p5-cell {position:relative;min-height:0;min-width:0;background:linear-gradient(#ffe6a2,#fdd88c);
+  border-radius:.92rem;border:.13rem solid #cb914e;box-shadow:inset 0 .24rem #fff1bd,inset 0 -.25rem #f2b763}
+.p5-cell:nth-child(3n+1) {background:linear-gradient(#fff1b6,#ffda86)}
+.p5-cell>svg {position:absolute;inset:4%;width:92%;height:92%}
+.p5-cell.p5-wall {background:linear-gradient(#9acf4f,#76a537);border-color:#558232;box-shadow:inset 0 -.3rem #5b8b32}
+.p5-cell.p5-goal {background:linear-gradient(#fff3a2,#ffba42);outline:.3rem dashed #b76823;outline-offset:-.45rem}
+.p5-cell.p5-goal svg {inset:9%;width:82%;height:82%}
+.p5-cell.p5-adj:after {content:"";position:absolute;border-radius:50%;width:15%;height:15%;top:42.5%;left:42.5%;background:#a5793f5e}
+.p5-cell.p5-adj.p5-goal:after {display:none}
+.p5-pet,.p5-crate,.p5-stand,.p5-next {position:absolute;top:0;left:0;width:calc(100% / var(--w));height:calc(100% / var(--h));
+  pointer-events:none;display:grid;place-items:center;transition:transform .105s ease-out}
+.p5-crate,.p5-pet {filter:drop-shadow(0 .3rem .15rem #632b142f)}
+.p5-pet svg {animation:p5-breathe 2.25s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes p5-breathe {50%{transform:scale(1.012,.966)}}
+.p5-crate b {display:none;position:absolute;top:0;right:0;width:41%;height:41%;background:#77bd2d;
+  border-radius:50%;border:.2rem solid white;padding:.2rem;box-shadow:0 .2rem .12rem #47312088}
+.p5-crate.p5-home b {display:block;animation:p5-stamp .3s ease-out}
+@keyframes p5-stamp {from{scale:1.6;opacity:.2}}
+.p5-stand {outline:.46rem dashed #0088da;outline-offset:-.5rem;border-radius:1rem;transition:none}
+.p5-next {transition:none}
+.p5-next i {padding:4%;width:80%;height:80%;background:#099ce9;border:.23rem solid #fff;border-radius:50%;box-shadow:0 .4rem #12508d}
+.p5-game .p5-actions .p5-move {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  min-height:8.6rem;color:white;font-size:1.85rem;background:linear-gradient(#92dffb,#33ace0 48%,#1d9ed3 50%,#1784cb);
+  box-shadow:inset 0 .4rem #c8faff,inset 0 -.44rem #116fa9,0 .33rem #6e361a;text-shadow:0 .2rem #145a91}
+.p5-game .p5-actions .p5-move i {width:4.7rem;height:4.7rem}
+@media(max-aspect-ratio:1/1){
+  .p5-game.ar-game {grid-template-rows:minmax(0,1fr) 31.4rem}
+  .p5-game.ar-game .ar-note {padding:1.1rem 1.3rem 1.5rem;gap:.62rem;justify-content:space-around}
+  .p5-game .ar-info {min-height:5.9rem}
+  .p5-game .ar-title-ic {width:4rem;height:4rem}
+  .p5-game .ar-head>span {font-size:2.05rem}
+  .p5-game .ar-rule,.p5-game .ar-info {font-size:2rem;line-height:1.23}
+  .p5-rack {gap:.64rem;padding:.9rem .95rem 1rem}
+  .p5-rack button {height:6.8rem;border-radius:1.25rem}
+  .p5-sheet {margin:1rem 1.5rem 1.1rem}
+  .p5-game .p5-actions {margin-bottom:0}
+  .p5-game .p5-actions .p5-move {min-height:5.7rem;flex-direction:row;gap:.5rem}
+  .p5-game .p5-actions .p5-move i {width:3.8rem;height:3.8rem}
+  .p5-game.p5-push .ar-play {padding:1.1rem}
+}

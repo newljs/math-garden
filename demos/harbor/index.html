@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8dca43">
+<title>苹果岛奇航 · 点亮归途</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="harbor.css">
+<link rel="stylesheet" href="../../src/harbor/canal.css">
+<link rel="stylesheet" href="../../src/harbor/cargo.css">
+<link rel="stylesheet" href="../../src/harbor/beacon.css">
+</head>
+<body>
+<main id="island">
+  <header>
+    <h1><span id="mark"></span><span>苹果岛奇航<small>点 亮 归 途</small></span></h1>
+    <nav aria-label="选择关卡"></nav>
+    <button id="sound" class="wood" aria-label="音效"></button>
+  </header>
+  <section class="deck">
+    <div id="stage"></div>
+    <aside>
+      <div id="chapter"></div>
+      <div id="host" aria-hidden="true"></div>
+      <h2 id="heading"></h2>
+      <p id="task"></p>
+      <p id="note" role="status"></p>
+      <div id="controls">
+        <button id="undo">撤销</button>
+        <button id="reset">重来</button>
+        <button id="hint" class="gold">提示</button>
+      </div>
+      <button id="next" class="gold" hidden></button>
+    </aside>
+  </section>
+</main>
+<script src="../../src/icons.js"></script>
+<script src="../../src/sprites.js"></script>
+<script>window.Harbor={};</script>
+<script src="../../src/harbor/canal.js"></script>
+<script src="../../src/harbor/cargo.js"></script>
+<script src="../../src/harbor/beacon.js"></script>
+<script src="harbor.js"></script>
+</body>
+</html>

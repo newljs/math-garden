@@ -1,0 +1,70 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{font-size:min(.83vw,1.28vh);font-size:min(.83vw,1.28dvh);--grain:repeating-linear-gradient(177deg,transparent 0 1.2rem,#8c4e1e16 1.22rem 1.43rem,transparent 1.5rem 2.2rem);--ink:#5b3015}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#a6d354 url('../../assets/meadow.png') center/cover fixed;display:grid;place-items:center;font:800 2.1rem/1.42 "Trebuchet MS","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#5551d009,#1766220a);transition:background 1s}
+body[data-chapter=cargo]:before{background:linear-gradient(#feb44146,#dd633027)}
+body[data-chapter=beacon]:before{background:linear-gradient(#0a154ace,#17205399)}
+button{cursor:pointer;color:inherit;font:inherit;transition:filter .14s,scale .13s;background:none;border:0;padding:0;touch-action:manipulation}
+button:focus-visible{outline:.42rem solid #147aca;outline-offset:.25rem}
+@media(hover:hover){button:enabled:hover{filter:brightness(1.07)}}
+button:active{scale:.965}
+svg{display:block;width:100%;height:100%;pointer-events:none;overflow:visible}
+#island{width:114rem;display:grid;gap:2rem;padding-bottom:1.3rem}
+header,nav,nav button,#controls,#controls button,#chapter,.wood,h1{display:flex;align-items:center;justify-content:center}
+header{justify-content:space-between;gap:2rem;padding:0 .7rem 0 1.3rem}
+h1{flex:none;font-size:4.6rem;line-height:1.1;margin:0;letter-spacing:.09rem;transform:rotate(-3deg);font-weight:1000;color:#fff4bc;paint-order:stroke fill;-webkit-text-stroke:.73rem #633216;filter:drop-shadow(0 .44rem #4a220f) drop-shadow(0 .35rem .28rem #68371966)}
+h1 small{display:block;letter-spacing:.3rem;font-size:1.88rem;margin-top:.45rem;color:#ffdc41;text-align:center;-webkit-text-stroke:.55rem #633216}
+#mark{display:block;width:8rem;height:9rem;transform:rotate(-9deg);margin-right:.4rem}
+nav,.wood,.deck{background:var(--grain),linear-gradient(#ffd885,#eda24d 50%,#d88638);border:.48rem solid #6a361d;box-shadow:inset 0 .5rem #ffefb0,inset 0 -.62rem #b05820,0 .51rem #5b2b16,0 1.1rem 1.6rem #45250c4a}
+nav{gap:.9rem;padding:1rem 1.25rem 1.3rem;border-radius:2.6rem}
+nav button,#controls button,#next{line-height:1.15;border:.3rem solid #763c1c;border-radius:1.65rem;box-shadow:inset 0 .39rem #fffcef,inset 0 -.38rem #efa344,0 .3rem #77391a;background:linear-gradient(#fffbee,#ffde87);font-weight:900;white-space:nowrap;gap:.5rem}
+nav button{height:5.7rem;padding:0 1.83rem .15rem;font-size:2.3rem}
+i{display:inline-block;width:3.3rem;height:3.3rem;flex:none}
+nav button[aria-pressed=true]{background:linear-gradient(#a4df47,#65ae30 55%,#438f1c);color:#fffceb;text-shadow:0 .24rem #38630d;border-color:#38621b;box-shadow:inset 0 .33rem #d2f779,inset 0 -.4rem #337720,0 .27rem #254c11}
+nav button.cleared:not([aria-pressed=true]){color:#326c20;background:linear-gradient(#fffbc9,#c5ec8a);box-shadow:inset 0 -.4rem #8cc255,0 .27rem #533517}
+.wood{width:6rem;height:6rem;border-radius:50%;padding:1.04rem;flex:none}
+.deck{display:grid;grid-template-columns:minmax(0,1fr) 34.8rem;gap:1.55rem;height:58rem;border-radius:3.8rem;padding:1.45rem 1.45rem 1.7rem}
+#stage,aside{border-radius:2.45rem;border:.39rem solid #763b1d;min-width:0;min-height:0;overflow:hidden;position:relative;box-shadow:0 .28rem #fff4c3}
+.harbor-scene{position:relative;container-type:size;isolation:isolate;width:100%;height:100%;overflow:hidden;display:grid}
+.canal{background:#b7da74 url('../../assets/arcade/garden.jpg') center/cover}
+.cargo{background:#8fe0d9 url('../../assets/arcade/pond.jpg') center/cover}
+.beacon{background:#26397d}
+aside{background:radial-gradient(ellipse at 47% 14%,white,#fffae0 44%,#ffdf8e 120%);box-shadow:inset 0 0 0 .46rem #ffd576,0 .28rem #ffefc2;padding:1.85rem 1.65rem 2rem;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:.72rem;text-align:center}
+#chapter{border-radius:3rem;color:#fffce9;border:.26rem solid #34641e;text-shadow:0 .14rem #36631b;background:linear-gradient(#81bd3c,#49812d);box-shadow:inset 0 .24rem #baea67;padding:.2rem 1.7rem .29rem;font-size:1.94rem;line-height:1.26}
+#host{width:12.7rem;height:12.7rem;flex-shrink:1;min-height:6rem;filter:drop-shadow(0 .45rem .12rem #69402744);animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-.35rem) rotate(2deg)}}
+h2,p{margin:0}
+h2{font-size:3.56rem;line-height:1.26;letter-spacing:.08rem;text-shadow:0 .25rem white}
+#task,#note{font-size:2.02rem;line-height:1.5;text-wrap:pretty}
+#task{padding:0 .45rem}
+#note{background:#ffdf92;color:#794219;box-shadow:inset 0 .25rem #f4bd66;border-radius:1.65rem;min-height:10.3rem;padding:.86rem 1rem;width:100%;display:grid;place-items:center;font-size:1.94rem}
+.won #note{background:#d7f5aa;color:#356a21;box-shadow:inset 0 .23rem #95cb66}
+.won #host{width:15rem;height:15rem}
+#controls{width:100%;gap:.55rem}
+#controls button{flex:1;height:5.66rem;font-size:1.95rem;gap:.32rem;padding-bottom:.25rem}
+#controls button i{width:2.8rem;height:2.8rem}
+#island .gold{background:linear-gradient(#ffda52,#ffa315 50%,#ff8b0a 51%,#ff6e06);box-shadow:inset 0 .4rem #fff6aa,inset 0 -.4rem #de4d08,0 .3rem #7c3b1b;color:#fffced;text-shadow:0 .2rem #ac530c}
+#next{width:100%;height:6.6rem;font-size:2.6rem}
+@media (max-aspect-ratio:1/1){
+  :root{font-size:min(1.54vw,.885dvh)}
+  #island{width:62rem;gap:1.4rem}
+  header{display:grid;grid-template-columns:1fr auto;gap:1rem;padding:0}
+  h1{font-size:4.25rem;justify-self:start;transform:rotate(-1.5deg)}
+  #mark{width:6rem;height:6.7rem}
+  h1 small{display:inline-block;margin-left:1.8rem;font-size:2rem;letter-spacing:0}
+  nav{grid-row:2;grid-column:1/-1;padding:.84rem 1rem 1.05rem;gap:.7rem}
+  nav button{flex:1;height:5.8rem;font-size:2.36rem;padding:0 .4rem}
+  .wood{margin-right:1rem}
+  .deck{height:auto;grid-template-columns:1fr;grid-template-rows:47.9rem auto;gap:1.1rem;padding:1.14rem 1.14rem 1.53rem}
+  aside{display:grid;grid-template-columns:10rem 1fr auto;align-items:center;justify-items:center;gap:1rem;padding:1.6rem 2rem 2.1rem}
+  #host,.won #host{grid-area:1 / 1 / 3 / 2;width:10.3rem;height:10.3rem}
+  h2{grid-area:1/2;justify-self:start;font-size:3.2rem}
+  #chapter{grid-area:1/3}
+  #task{grid-area:2/2/3/4;text-align:left;justify-self:start;font-size:2.25rem;line-height:1.35;padding:0}
+  #note{grid-area:3/1/4/4;font-size:2.16rem;line-height:1.36;min-height:7.7rem;align-self:stretch}
+  #controls,#next{grid-area:4/1/5/4}
+  #controls button{height:6.65rem;font-size:2.44rem;gap:.8rem}
+  #controls button i{width:3.25rem;height:3.25rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

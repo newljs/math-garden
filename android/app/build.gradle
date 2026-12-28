@@ -1,0 +1,58 @@
+plugins {
+    id 'com.android.application'
+}
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+
+def signingValue = { String key, String fallback ->
+    System.getenv(key) ?: keystoreProperties.getProperty(key, fallback)
+}
+
+android {
+    namespace 'com.mathgarden.pad'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.mathgarden.pad'
+        minSdk 26
+        targetSdk 35
+        versionCode 6
+        versionName '6.0.0'
+    }
+
+    signingConfigs {
+        release {
+            // Local demo signing key. Keep keystore/math-garden-pad.jks to ship updates
+            // that install over an existing copy.
+            storeFile rootProject.file(signingValue('storeFile', 'keystore/math-garden-pad.jks'))
+            storePassword signingValue('storePassword', 'MathGardenPad7-2026')
+            keyAlias signingValue('keyAlias', 'mathgarden')
+            keyPassword signingValue('keyPassword', 'MathGardenPad7-2026')
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            // Same web assets; debug builds only add WebView remote debugging.
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

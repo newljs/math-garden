@@ -1,0 +1,171 @@
+/* The juice shop and jewel lock share the arcade's painted rim and instruction panel. */
+.juice-tile {--back:#ffc094}
+.gems-tile {--back:#cbb4ff}
+.ar-game.mx-game .ar-head strong {font-size:3.5rem}
+.mx-game .ar-play {isolation:isolate}
+.mx-game button {touch-action:manipulation}
+.mx-game .ar-play button:disabled {opacity:.63;filter:saturate(.5)}
+.mx-game .ar-play.mx-won {box-shadow:inset 0 0 1.6rem .7rem #fff87a}
+
+/* Striped awning, order slip and graduated tumbler. */
+.ar-game.mx-juice .ar-play {background:url('../assets/arcade/pond.jpg') center / cover no-repeat}
+.mx-shop {
+  display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.4rem;min-height:0;
+  position:relative;padding:3.5rem 1.1rem 1.35rem;
+}
+.mx-awning {
+  position:absolute;left:0;top:0;width:100%;height:3.4rem;
+  background:linear-gradient(#fff6,transparent 38%,#84271722),repeating-linear-gradient(90deg,#fa5249 0 10%,#fff2be 10% 20%);
+  border-bottom:.27rem solid #804021;box-shadow:0 .7rem 1rem #4a221852;
+}
+.mx-awning:after {
+  content:'';position:absolute;top:80%;left:0;width:100%;height:2.2rem;
+  background:radial-gradient(ellipse 25% 100% at 25% 0%,#f75644 83%,#bd382a 86% 92%,#783017 94% 99%,transparent 100%),
+    radial-gradient(ellipse 25% 100% at 75% 0%,#ffedb7 83%,#eab764 86% 92%,#783017 94% 99%,transparent 100%);
+  background-size:20% 100%;filter:drop-shadow(0 .25rem .17rem #50251443);
+}
+.mx-display {display:flex;align-items:center;justify-content:center;gap:4%;min-height:0;padding-top:2rem}
+.mx-ticket {
+  position:relative;width:42%;padding:1.15rem 1.45rem 1.45rem;border:.45rem solid #71391b;border-radius:2rem;
+  background:linear-gradient(#fffdf2,#ffefbd);color:#633416;rotate:-2deg;
+  box-shadow:inset 0 0 0 .44rem #ffd479,0 .45rem #8b4b22,0 .94rem .7rem #4a28144a;
+}
+.mx-ticket:before {
+  content:'';position:absolute;left:37%;top:-1.45rem;width:26%;height:2.5rem;
+  border:.31rem solid #693516;border-radius:.85rem;background:var(--wood);
+  box-shadow:inset 0 .23rem #ffdf84,inset 0 -.34rem #cb7835,0 .2rem #895421;
+}
+.mx-ticket strong {display:block;text-align:center;color:#a84021;font-size:2.65rem;line-height:1.5;margin:.4rem 0 .5rem;text-shadow:0 .2rem white}
+.mx-ticket>div {display:flex;align-items:center;border-top:.26rem dashed #dcab68;gap:.45rem;padding:.48rem 0;white-space:nowrap}
+.mx-ticket>div>b {font-size:2.25rem}
+.mx-ticket>div>span:last-child {margin-left:auto;font-size:2.32rem;color:#376932}
+.mx-fruit {display:block;width:5.5rem;height:5.5rem;filter:drop-shadow(0 .18rem .09rem #6f35223a)}
+.mx-glass {position:relative;height:100%;aspect-ratio:5/7;max-height:39rem;flex:none;filter:drop-shadow(0 .45rem .25rem #284c4a40)}
+.mx-glass:before {content:'';position:absolute;bottom:7.6%;left:9%;width:82%;height:6%;border-radius:50%;background:#63361955;z-index:-1}
+.mx-glass>svg,.mx-front {position:absolute;inset:0}
+.mx-fill {
+  position:absolute;inset:27.5% 22.5% 14.286%;display:flex;flex-direction:column-reverse;
+  border-radius:0 0 9% 9%;overflow:hidden;background:linear-gradient(105deg,#e5fbffb0,#e8feff60 45%,#7ad4fa88);
+}
+.mx-liquid {
+  flex:none;position:relative;width:100%;overflow:hidden;transition:height .32s cubic-bezier(.18,.77,.38,1);height:0;
+  background:radial-gradient(circle at 70% 20%,#ffffffa1 0 .22rem,transparent .25rem),
+    radial-gradient(circle at 39% 60%,#ffffff83 0 .15rem,transparent .18rem),
+    radial-gradient(circle at 64% 74%,#ffffff67 0 .38rem,transparent .42rem),
+    linear-gradient(0deg,var(--juice-low),var(--juice-high));
+  box-shadow:inset 0 .33rem #ffffff49,inset 0 -.26rem #76283a20;
+}
+.mx-flavor0 {--juice-low:#df2645;--juice-high:#ff7863}
+.mx-flavor1 {--juice-low:#ff8c0a;--juice-high:#ffdc4d}
+.mx-flavor2 {--juice-low:#4944bd;--juice-high:#9da0ff}
+.mx-counter {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.82rem}
+.mx-control {
+  min-width:0;display:flex;align-items:stretch;height:9.1rem;position:relative;overflow:hidden;
+  border:.38rem solid #713b1d;border-radius:2.15rem;background:linear-gradient(#fffdf1,#ffe59e);
+  box-shadow:inset 0 .38rem #fffeea,inset 0 -.5rem #edaa50,0 .38rem #813e20,0 .7rem .48rem #60320e4f;
+}
+.mx-control button {display:flex;align-items:center;justify-content:center;padding-bottom:.2rem}
+.mx-control button:first-child {
+  width:24%;font-size:3.35rem;font-weight:1000;color:#8e3a21;
+  border-right:.21rem solid #ce7b34;background:#ffb45344;
+}
+.mx-control button:last-child {width:76%;gap:.45rem}
+.mx-control button b,.mx-portions {display:block;line-height:1.21;white-space:nowrap}
+.mx-control button b {font-size:1.88rem}
+.mx-portions {font-size:2.28rem;color:#803415}
+.mx-control .mx-fruit {width:4.9rem;height:4.9rem}
+.mx-control em {
+  font-style:normal;border-radius:50%;background:linear-gradient(#94d946,#419e34);color:#fff;
+  border:.23rem solid #357128;display:grid;place-items:center;width:3rem;height:3rem;
+  line-height:1;font-size:2.25rem;font-weight:1000;
+}
+.mx-won .mx-glass,.mx-won .mx-open {animation:mx-happy .58s ease}
+@keyframes mx-happy {35% {transform:translateY(-1.3rem) rotate(3deg)} 72% {transform:translateY(-.45rem) rotate(-3deg)}}
+
+/* Jewel ledger, brass lock and stone tray. */
+.ar-game.mx-gems .ar-play {background:url('../assets/arcade/cards.jpg') center / cover no-repeat}
+.mx-vault {
+  display:grid;grid-template-rows:minmax(0,1fr) 10rem 10rem;gap:1.35rem;min-height:0;
+  padding:1.6rem 1rem 1.45rem;justify-items:center;
+}
+.mx-ledger {
+  display:flex;flex-direction:column;width:80%;min-height:0;overflow:hidden;border:.42rem solid #653217;
+  background:linear-gradient(#fffef0,#ffedbd);border-radius:2.35rem;
+  box-shadow:inset 0 0 0 .3rem #ffce75,0 .4rem #703b16,0 .75rem .7rem #5431114d;
+}
+.mx-legend,.mx-record {display:grid;grid-template-columns:minmax(0,1fr) 8.5rem 8.5rem;gap:.7rem;align-items:center;text-align:center}
+.mx-legend {
+  background:var(--grain),linear-gradient(#f5b857,#df8843);padding:.6rem 1.35rem .72rem;
+  border-bottom:.3rem solid #8b451e;box-shadow:inset 0 .35rem #ffda91,inset 0 -.35rem #c77730;
+}
+.mx-legend>b:first-child {color:#56270f;letter-spacing:.16rem;font-size:2.4rem;text-shadow:0 .14rem #ffda93}
+.mx-exact,.mx-moved {
+  display:inline-block;justify-self:center;font-size:2rem;padding:.12rem 1.1rem;line-height:1.31;border-radius:3rem;
+  color:#fff9e7;text-shadow:0 .17rem #4f230d61;border:.25rem solid;white-space:nowrap;box-shadow:inset 0 .16rem #ffffff57;
+}
+.mx-exact {background:#3c872e;border-color:#29571e}
+.mx-moved {background:#3d78b5;border-color:#214a82}
+.mx-records {
+  min-height:0;flex:1;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;
+  scrollbar-width:thin;padding:0 1.35rem;scrollbar-color:#cc8749 transparent;
+}
+.mx-record {padding:.4rem 0}
+.mx-record+.mx-record {border-top:.21rem dashed #d9a560}
+.mx-record>span {display:flex;align-items:center;justify-content:center;gap:.85rem}
+.mx-record small {font-size:1.85rem;color:#84542a;min-width:2.3rem}
+.mx-record i {height:4.12rem;width:4.12rem}
+.mx-record b {min-width:4.6rem;font-size:2.2rem}
+.mx-treasure {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;height:100%;font-size:2.23rem;color:#813e1f}
+.mx-treasure>span {width:20rem;height:64%;filter:drop-shadow(0 .43rem .15rem #603c214d);animation:ar-bob 2.8s infinite ease-in-out}
+.mx-lock {
+  position:relative;display:flex;justify-content:center;align-items:center;gap:1.05rem;padding:.5rem 2.4rem;
+  border:.45rem solid #673719;border-radius:2.3rem;background:linear-gradient(#ffc862,#e18128);
+  box-shadow:inset 0 0 0 .42rem #ffce54,inset 0 0 0 .72rem #9a531f,inset 0 .34rem #fff68b,0 .4rem #693718,0 .84rem .58rem #74431b63;
+}
+.mx-lock button {
+  display:grid;place-items:center;position:relative;width:7.3rem;height:7.3rem;padding:.26rem;
+  color:#ebbd85;font-size:3.25rem;border-radius:1.6rem;border:.28rem solid #672919;background:linear-gradient(#773d23,#a95f34);
+  box-shadow:inset 0 .52rem .1rem #5629168a,0 .22rem #fff188;
+}
+.mx-lock .mx-active {color:#fff6c4;background:#9d5427;outline:.39rem solid #ffffc8;box-shadow:0 0 1.2rem .3rem #fff155}
+.mx-lock button svg {animation:mx-place .18s ease-out}
+@keyframes mx-place {from {transform:translateY(-.57rem) scale(.87)}}
+.mx-palette {display:flex;justify-content:center;gap:1.3rem}
+.mx-palette button {
+  display:flex;flex-direction:column;justify-content:center;align-items:center;width:10rem;padding:.2rem .48rem .75rem;
+  border:.39rem solid #703916;border-radius:2rem;background:linear-gradient(#fffdf0,#ffefb2);
+  box-shadow:inset 0 .34rem #fff,inset 0 -.5rem #eaa64a,0 .39rem #6e3219,0 .7rem .45rem #53281355;
+  font-size:2.05rem;line-height:1.1;
+}
+.mx-palette button>span {display:block;width:5.85rem;height:5.85rem;filter:drop-shadow(0 .21rem .12rem #52334755)}
+.mx-open {position:absolute;left:-8rem;bottom:0;width:8rem;height:8rem}
+
+@media(max-aspect-ratio:1/1) {
+  .ar-game.mx-game {grid-template-rows:minmax(0,1fr) 32rem}
+  .ar-game.mx-game .ar-head strong {font-size:3rem}
+  .ar-game.mx-game .ar-note {justify-content:space-evenly}
+  .mx-shop {padding:3rem .9rem 1.25rem}
+  .mx-display {gap:3%}
+  .mx-ticket {width:46%;padding:.9rem 1.2rem 1.15rem}
+  .mx-ticket strong {font-size:2.33rem}
+  .mx-ticket>div>b,.mx-ticket>div>span:last-child {font-size:2.05rem}
+  .mx-fruit {width:4.4rem;height:4.4rem}
+  .mx-counter {gap:.5rem}
+  .mx-control {height:8.2rem;border-radius:1.7rem}
+  .mx-control button:first-child {width:27%;font-size:2.95rem}
+  .mx-control button:last-child {width:73%;gap:.1rem}
+  .mx-control button b {font-size:1.8rem}
+  .mx-control .mx-fruit {width:4.35rem;height:4.35rem}
+  .mx-control em {width:2.5rem;height:2.5rem;font-size:1.83rem}
+  .mx-portions {font-size:2.02rem}
+  .mx-vault {grid-template-rows:minmax(0,1fr) 8.8rem 8.6rem;gap:1.15rem;padding:1.15rem .8rem 1.4rem}
+  .mx-ledger {width:92%}
+  .mx-record,.mx-legend {grid-template-columns:minmax(0,1fr) 7.45rem 7.45rem}
+  .mx-record>span {gap:.6rem}
+  .mx-record i {width:3.85rem;height:3.85rem}
+  .mx-lock {gap:.8rem;padding:.5rem 1.7rem}
+  .mx-lock button {width:6.4rem;height:6.4rem}
+  .mx-palette {gap:.9rem}
+  .mx-palette button {width:9rem;font-size:1.9rem}
+  .mx-palette button>span {width:5rem;height:5rem}
+}

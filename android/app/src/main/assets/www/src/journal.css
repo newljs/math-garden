@@ -1,0 +1,169 @@
+/* Two notebook spreads. Keep the controls and dismiss button outside the long record list. */
+dialog.garden { width:95rem; }
+dialog.report { width:83rem; }
+:is(.garden,.report) #panel { padding:2.2rem 3.1rem 2.5rem; }
+:is(.garden,.report) h2 { margin:0 5.2rem 1.35rem; text-shadow:0 .2rem #fff; }
+:is(.garden,.report) .dismiss { z-index:5; }
+:is(.garden,.report) :is(.yard-note,.report-note) {
+  margin:1.32rem auto 0; color:#805028; font-size:1.85rem; line-height:1.45; text-align:center;
+  text-wrap:balance;
+}
+
+/* Place the status tags in the sky and leave the meadow open for the collection. */
+.garden .yard-top {
+  position:absolute; top:10.1rem; left:5.05rem; right:5.05rem; gap:1.2rem;
+  display:flex; justify-content:space-between; align-items:center; z-index:3;
+  font-size:2rem; font-variant-numeric:tabular-nums; pointer-events:none;
+}
+.garden .yard-top :is(b,span) {
+  height:4.86rem; display:flex; align-items:center; gap:.7rem; white-space:nowrap;
+  border-radius:3rem; border:.3rem solid #724319; color:#582c14;
+  padding:.35rem 1.5rem .5rem; background:linear-gradient(#fff8d4,#ffe293);
+  box-shadow:inset 0 .33rem #fffdf1,inset 0 -.33rem #ecb259,0 .27rem #744719,0 .48rem .5rem #422e1b40;
+}
+.garden .yard-top b { font-size:2.67rem; padding-left:.45rem; min-width:9.6rem; }
+.garden .yard-top span { background:linear-gradient(#f8ffdf,#d8ed99); box-shadow:inset 0 .34rem #fffdec,inset 0 -.3rem #9fbd64,0 .27rem #523b17; }
+.garden .yard {
+  height:31.4rem; position:relative; isolation:isolate; overflow:hidden;
+  background:#9eda4e url(../assets/meadow.png) center / 100% 100% no-repeat;
+  border:.4rem solid #764324; border-radius:2.6rem;
+  box-shadow:inset 0 .48rem .22rem #5b351a30,0 .4rem #bd7433,0 .6rem .34rem #8b4b1c2b;
+}
+.garden .yard > div { position:absolute; transform:translateX(-50%); pointer-events:none; }
+.garden .yard .cottage {
+  left:49%; width:29%; height:78%; bottom:14%;
+  filter:drop-shadow(0 .45rem .18rem #55390c44);
+}
+.garden .yard .swing { left:18%; bottom:21%; width:23%; height:64%; }
+.garden .yard .flowers { left:29%; bottom:3%; width:16%; height:46%; z-index:1; }
+.garden .yard .wind { left:81%; bottom:17%; width:24%; height:65%; }
+.garden .yard .pond { left:72%; bottom:0; width:17.5%; height:46%; z-index:1; }
+.garden .yard .mascot {
+  left:56%; bottom:2.8%; height:36%; aspect-ratio:1; z-index:2;
+  filter:drop-shadow(0 .25rem .17rem #4a2e163d);
+}
+.garden .yard .mascot.grow2 { height:40%; }
+.garden .yard .mascot.grow3 { height:43%; }
+.garden .mascot > svg { transform-origin:50% 90%; animation:breath 3.5s ease-in-out infinite; }
+.garden .mascot i { width:34%; height:34%; position:absolute; top:-5%; right:3%; rotate:12deg; }
+.garden .yard-shop {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.35rem 1.04rem; margin-top:2.05rem;
+}
+.garden .yard-shop button {
+  display:grid; grid-template-columns:9rem minmax(0,1fr); grid-template-rows:1fr 1fr;
+  align-items:center; justify-items:center; gap:.35rem; min-width:0; height:10.65rem;
+  padding:.45rem .65rem .72rem .34rem; border-radius:2.04rem; border:.32rem solid #9f5724;
+  box-shadow:inset 0 .4rem #fffeec,inset 0 -.52rem #e9a74d,0 .3rem #85431f;
+  background:linear-gradient(122deg,#fffef0 24%,#ffe5a2);
+}
+.garden .yard-shop button:not(:disabled):hover { translate:0 -.25rem; border-color:#773818; }
+.garden .yard-shop button > span { width:100%; height:100%; min-height:0; grid-row:1/3; }
+.garden .yard-shop button b { align-self:end; font-size:2.2rem; white-space:nowrap; }
+.garden .yard-shop small {
+  display:flex; align-items:center; justify-content:center; align-self:start; gap:.6rem;
+  font-size:1.84rem; min-width:7.4rem; min-height:3.15rem; border-radius:2rem; white-space:nowrap;
+  padding:.1rem .85rem .23rem; color:#7c3c13; background:#ffcd50; box-shadow:inset 0 .18rem #eea239;
+}
+.garden .yard-shop .goldcoin { width:2.45rem; height:2.45rem; border-width:.18rem; box-shadow:inset 0 0 0 .21rem #ffe78c,0 .11rem #a55818; }
+.garden .yard-shop button.built {
+  color:#325c21; border-color:#55802c; background:linear-gradient(125deg,#f7ffe1,#cbef8d);
+  box-shadow:inset 0 .45rem #fbffeb,inset 0 -.5rem #92ca51,0 .27rem #436523;
+}
+.garden .yard-shop .built small { color:#fffced; background:#4a8735; box-shadow:inset 0 .21rem #37642a; }
+.garden .yard-shop button:disabled:not(.built) {
+  border-color:#bb9460; background:#f3e6c4; color:#805735; box-shadow:inset 0 .35rem #fff9e7,inset 0 -.41rem #d3b98a,0 .28rem #9a7548;
+}
+.garden .yard-shop button:disabled:not(.built) span { filter:saturate(.68); }
+.garden .yard-shop button:disabled:not(.built) small { background:#e6c89b; color:#7c482a; box-shadow:inset 0 .2rem #cfaa72; }
+.garden .yard-note { margin-top:1.9rem; }
+
+/* Learning log. Keep rates and counts aligned when skill names wrap. */
+.report .metrics {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.05rem;
+  text-align:center; font-variant-numeric:tabular-nums;
+}
+.report .metrics > div {
+  --tone:#8a4a14; --wash:#ffdc7b; --rim:#e4a634;
+  padding:1.08rem .3rem 1.32rem; border:.25rem solid var(--rim); border-radius:2.1rem;
+  background:linear-gradient(#fffdf2,var(--wash)); color:var(--tone); box-shadow:inset 0 .36rem #fffefa,0 .25rem var(--rim);
+}
+.report .metrics > :nth-child(2) { --tone:#305f25; --wash:#c7ed97; --rim:#8aba56; }
+.report .metrics > :nth-child(3) { --tone:#29587b; --wash:#abebf8; --rim:#63b1d2; }
+.report .metrics > :nth-child(4) { --tone:#643d89; --wash:#dec3fa; --rim:#b98ed8; }
+.report .metrics b {
+  display:block; font-size:4.15rem; font-weight:1000; text-shadow:0 .19rem white;
+  line-height:1.22; margin-bottom:.18rem; overflow-wrap:anywhere;
+}
+.report .metrics small { font-size:2.06rem; }
+.report .actions { margin-top:1.8rem; gap:1.6rem; }
+.report .actions button { flex:1; font-size:2.47rem; padding:.7rem 1rem; }
+.report .actions button:disabled { opacity:.72; filter:saturate(.42); }
+.report .study-body {
+  max-height:34.5rem; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#cc9353 #fff6d1;
+  background:#fffdf0; border:.26rem solid #ebc982; border-radius:2.2rem; padding:1.45rem 1.9rem 1.8rem;
+  box-shadow:inset 0 .28rem .22rem #8f541217; margin-top:1.2rem;
+}
+.report .study-body::-webkit-scrollbar { width:.82rem; }
+.report .study-body::-webkit-scrollbar-thumb { border-radius:1rem; background:#c28848; }
+.report .focus-line {
+  color:#3c642b; background:#e8f5bd; padding:1.02rem 1.5rem;
+  border-radius:1.4rem; font-size:2.02rem; text-align:center; text-wrap:balance;
+}
+.report .study-body h3 {
+  margin:1.45rem 0 .8rem; font-size:2.44rem; color:#774015; display:flex; align-items:center; gap:.92rem;
+}
+.report .study-body h3:first-child { margin-top:0; }
+.report .study-body h3::before {
+  content:''; display:block; background:linear-gradient(140deg,#c6ea62,#5ca23a);
+  width:1.72rem; height:1.72rem; border:.2rem solid #526727; border-radius:1.5rem .25rem;
+}
+.report .study-row {
+  display:grid; grid-template-columns:minmax(0,1fr) 14rem 14rem; align-items:center;
+  font-variant-numeric:tabular-nums; font-size:1.95rem; padding:.92rem .6rem .92rem 1.05rem;
+  border-bottom:.16rem dashed #ebd4ab; color:#623d21;
+}
+.report .study-row > :not(:first-child) { text-align:center; }
+.report h3 + .study-row { background:#ffe8af; border:none; border-radius:1.08rem; color:#784016; }
+.report .study-row b + span { color:#39702a; }
+.report .study-body p:not(.report-note) { margin:.64rem .8rem; color:#674221; font-size:1.96rem; line-height:1.5; }
+.report .study-body .report-note { border-top:.14rem dashed #dbba83; margin-top:1.3rem; padding-top:1.15rem; }
+@media (max-aspect-ratio:1/1) {
+  dialog.garden,dialog.report { width:62.5rem; }
+  :is(.garden,.report) #panel { padding:3rem 2.3rem 3rem; }
+  :is(.garden,.report) h2 { margin-bottom:1.8rem; font-size:4rem; }
+  :is(.garden,.report) :is(.yard-note,.report-note) { font-size:2.2rem; margin-top:1.6rem; }
+  .garden .yard { height:37rem; background-size:auto 100%; }
+  .garden .yard-top { left:3.8rem; right:3.8rem; top:11.7rem; font-size:2.14rem; }
+  .garden .yard-top :is(b,span) { height:5rem; }
+  .garden .yard .cottage { width:42%; bottom:16%; left:50%; }
+  .garden .yard .swing { width:34%; bottom:17.5%; left:17%; height:61%; }
+  .garden .yard .wind { width:34%; bottom:18%; left:83%; height:60%; }
+  .garden .yard .flowers { width:27%; left:23%; bottom:1.1%; height:44%; }
+  .garden .yard .pond { width:28%; left:78%; bottom:1%; height:45%; }
+  .garden .yard .mascot { left:51%; bottom:3%; height:34%; }
+  .garden .yard .mascot.grow2 { height:37%; }
+  .garden .yard .mascot.grow3 { height:41%; }
+  .garden .yard-shop { gap:1.5rem .92rem; }
+  .garden .yard-shop button {
+    display:flex; flex-direction:column; justify-content:space-evenly; align-items:center; gap:0;
+    height:19.75rem; padding:.5rem .25rem .92rem; border-radius:1.8rem;
+  }
+  .garden .yard-shop button > span { height:10.3rem; flex:none; }
+  .garden .yard-shop button b { font-size:2.5rem; align-self:center; }
+  .garden .yard-shop small { align-self:center; min-width:9.2rem; min-height:3.7rem; font-size:2.26rem; }
+  .garden .yard-shop .goldcoin { width:2.94rem; height:2.94rem; }
+  .report .metrics { gap:.73rem; }
+  .report .metrics > div { padding:1.7rem .2rem; border-radius:1.86rem; }
+  .report .metrics b { font-size:4.09rem; }
+  .report .metrics small { font-size:2.32rem; }
+  .report .actions button { font-size:2.54rem; }
+  .report .study-body { max-height:60rem; padding:1.8rem 1.32rem; }
+  .report .focus-line,.report .study-body p:not(.report-note) { font-size:2.35rem; }
+  .report .study-body h3 { font-size:2.79rem; }
+  .report .study-row { font-size:2.28rem; grid-template-columns:minmax(0,1fr) 12.4rem 11rem; }
+}
+@media (max-height:550px) and (min-aspect-ratio:1/1) {
+  :is(.garden,.report) :is(.yard-note,.report-note),.garden .yard-shop small { font-size:2.1rem; }
+  .report .study-row,.report .study-body p:not(.report-note) { font-size:2.24rem; }
+  .report .study-body { max-height:31rem; }
+}

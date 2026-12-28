@@ -1,0 +1,153 @@
+/* Third adventure — the route is laid out in map coordinates. */
+body:has(#game[data-view=camp]) #scene{background-image:url('../assets/island.png');background-position:50% 50%;background-size:100% 100%;filter:hue-rotate(var(--season,0deg))}
+#game:not([data-view=camp]) #purse{display:none}
+#game[data-view=camp] #hub{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 12.7rem;gap:0;width:100%;height:100%;min-height:0}
+.isle{position:relative;width:100%;height:100%;isolation:isolate}
+.map-road{position:absolute;inset:0;z-index:-1;overflow:visible}
+.map-road path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.map-road .edge{stroke:#865a2a88;stroke-width:37}
+.map-road .sand{stroke:#f4c564;stroke-width:32}
+.map-road .dots{stroke:#fff3bc;stroke-width:6;stroke-dasharray:11 20}
+.narrow{display:none}
+.isle-stop{width:25rem;height:26rem;position:absolute;translate:-50% -57%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;isolation:isolate}
+.stop0{left:21%;top:55%}
+.stop1{left:51.5%;top:28%}
+.stop2{left:76%;top:62%}
+.stop-figure{width:16rem;height:16rem;filter:drop-shadow(0 .38rem .15rem #47290948);z-index:2;position:absolute;bottom:8.35rem;transform-origin:bottom;animation:breath 3s infinite}
+.stop1 .stop-figure{animation-delay:-1s}
+.stop2 .stop-figure{width:18rem;height:18rem;animation-delay:-2s}
+.stop-pad{position:absolute;bottom:6.9rem;width:19rem;height:7rem;border:.48rem solid #753c17;border-radius:50%;background:linear-gradient(#dafe85,#83c633);box-shadow:inset 0 .3rem 0 .36rem #e3ff95,0 .55rem #5b8e2c,0 1.3rem #ad5e27,0 1.65rem #703415,0 2.2rem .9rem #45280147}
+.stop1 .stop-pad{background:linear-gradient(#d3fdfa,#51c5d4);box-shadow:inset 0 .3rem 0 .36rem #dcffff,0 .55rem #3285aa,0 1.3rem #ad5e27,0 1.65rem #703415,0 2.2rem .9rem #45280147}
+.stop2 .stop-pad{background:linear-gradient(#f8ccff,#cc87f3);box-shadow:inset 0 .3rem 0 .36rem #f8dcff,0 .55rem #8b56ab,0 1.3rem #ad5e27,0 1.65rem #703415,0 2.2rem .9rem #45280147}
+.stop-banner{border-radius:2.8rem;border:.34rem solid #592c1a;display:flex;align-items:center;gap:.7rem;padding:.44rem 1.65rem .5rem .68rem;position:relative;z-index:3;background:linear-gradient(#fff9cb,#ffdd86);box-shadow:inset 0 .33rem #fffedb,inset 0 -.31rem #e7a348,0 .33rem #71391f,0 .57rem .46rem #40351844;font-size:2.24rem;color:#663517}
+.stop-banner b{border-radius:2rem;background:#7c4926;color:#fff2b2;padding:.19rem 1.07rem;font:1000 2rem/1.4 Arial}
+.isle-stop .stars{background:#6b381cf7;padding:.2rem 1.5rem .46rem;border-radius:0 0 2rem 2rem;box-shadow:0 .28rem .45rem #35250d38}
+.isle-stop .stars i{width:3.2rem;height:3.2rem}
+.isle-stop .lost{filter:sepia(1) grayscale(.5) brightness(1)!important;opacity:.68}
+.pointer{position:absolute;top:-2rem;width:5.3rem;height:4.2rem;animation:point .85s alternate infinite;z-index:5;filter:drop-shadow(0 .35rem .1rem #63361e80)}
+.pointer:before,.pointer:after{content:'';position:absolute;inset:0;clip-path:polygon(2% 3%,98% 3%,98% 36%,50% 98%,2% 36%);background:#6e3013}
+.pointer:after{inset:.47rem;background:linear-gradient(#fffb8d,#ffab00 57%,#ff8200)}
+@keyframes point{from{transform:translateY(-1.3rem)}to{transform:translateY(-.26rem)}}
+.isle-stop:hover{scale:1.06}
+.map-bonus,.map-friend{position:absolute;width:10rem;height:10rem;translate:-50% -50%;filter:drop-shadow(0 .48rem .15rem #5c371947)}
+.map-bonus{top:34%;left:68%;rotate:8deg;animation:float 3s ease-in-out infinite}
+.map-bonus b{position:absolute;right:.1rem;top:-.95rem;background:#f55338;color:white;border:.3rem solid var(--bark);border-radius:50%;font-size:2.7rem;width:3.9rem;height:3.9rem}
+.map-friend{left:38%;top:69%}
+.map-friend b{position:absolute;bottom:-1.3rem;left:50%;translate:-50% 0;color:#fff5cd;border:.26rem solid var(--bark);white-space:nowrap;background:#ae6123;padding:.26rem 1.5rem;font-size:1.8rem;border-radius:2rem}
+.isle-nav{height:11.7rem;align-self:end;justify-self:center;display:flex;align-items:center;justify-content:space-evenly;width:97rem;max-width:100%;border-radius:3.1rem;padding:0 1rem;position:relative;z-index:2}
+.isle-nav>button{display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;font-weight:1000;width:16rem;font-size:2.05rem;color:#582911;text-shadow:0 .2rem #ffe3a6}
+.isle-nav>button:hover{translate:0 -.45rem}
+.isle-nav i{width:6.9rem;height:6.9rem;filter:drop-shadow(0 .25rem .15rem #56281466)}
+.isle-nav>button.primary{width:27.5rem;height:12.4rem;gap:.55rem;padding:0 .35rem;border:.43rem solid #763410;flex-direction:row;color:#fffee7;font-size:3.45rem;border-radius:3rem;text-shadow:0 .28rem #aa4210;translate:0 -.84rem}
+.isle-nav small{display:block;font-size:1.78rem;white-space:nowrap;line-height:1.62}
+.chapter-arrow{height:7.3rem;width:6.1rem;color:#fff7cc;background:var(--grain),var(--wood);text-shadow:0 .3rem #904216;border:.38rem solid #632b13;box-shadow:inset 0 .3rem #ffed9e,0 .46rem #713414;border-radius:2.2rem;position:absolute;top:44%;font:1000 6rem/5.3rem Arial;padding-bottom:.8rem}
+.west{left:0}.east{right:0}
+.goldcoin{display:inline-grid;place-items:center;position:relative;border:.26rem solid #98430c;background:#ffbb21;box-shadow:inset 0 0 0 .29rem #ffe586,0 .2rem #a7531c;border-radius:50%;width:3.54rem;height:3.54rem}
+.goldcoin>svg{width:78%;height:78%;filter:saturate(.9)}
+#game[data-view=camp] .nav-map,#purse{height:5.65rem;border-radius:3rem;min-width:9.35rem;padding:0 1.36rem;gap:.5rem;font-size:2.22rem}
+#purse{gap:.75rem;position:static}
+#game[data-view=camp] .nav-map i{width:3.5rem;height:3.5rem}
+#game[data-view=camp] .nav-map{background:linear-gradient(#fff7cc,#ffde84)}
+#game[data-view=camp] header{z-index:3}
+.arcade{width:92rem}
+.arcade #panel{padding:2.35rem 3.2rem 3rem}
+.arcade h2{margin-bottom:1rem}
+.arcade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.arcade-grid .camp-tile{border-radius:2.3rem;min-height:17rem;padding:.5rem;background:linear-gradient(#fffce7,#fff1b0);box-shadow:inset 0 -.34rem #efa847,0 .36rem #693f1c}
+.arcade-grid .mini-pic{width:13rem;height:10.2rem}
+.arcade-grid .mini-pic>span{top:auto;bottom:0;width:5rem;height:5rem}
+.arcade-grid .scale-tile .mini-pic span{top:2.2rem;left:1rem;width:3rem;height:3rem}
+.arcade-grid .camp-tile strong{font-size:2.35rem}
+.arcade-grid .camp-tile small{font-size:1.75rem}
+.farm-tile{--back:#ffa886}.river-tile{--back:#7ee1ff}.color-tile{--back:#e6b4fc}.duel-tile{--back:#e0b2ff}.sticks-tile{--back:#ffc476}.square-tile{--back:#ade587}
+.sudoku-icon{position:absolute;width:78%;height:94%;inset:2% 11%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:.3rem solid var(--bark);border-radius:1.5rem;background:#ffe4a1;align-items:center;justify-items:center}
+.sudoku-icon svg{width:95%;height:95%;min-height:0;min-width:0}
+@media(max-aspect-ratio:1/1){
+  body:has(#game[data-view=camp]) #scene{background-size:auto 100%;background-position:55% 50%}
+  #game[data-view=camp] #hub{height:91rem;align-self:center;grid-template-rows:1fr 11.7rem}
+  #game[data-view=camp] h1{font-size:4.2rem}
+  #game[data-view=camp] nav{gap:.68rem}
+  #game[data-view=camp] .nav-map,#purse{padding:0 .75rem;min-width:8.3rem;font-size:2rem}
+  #game[data-view=camp] .nav-map i{width:2.7rem;height:2.7rem}
+  #game[data-view=camp] .board-name{top:10rem}
+  .chapter-arrow{top:-10.9rem;height:7rem;width:7.3rem}
+  .west{left:8rem}.east{right:8rem}
+  .wide{display:none}.narrow{display:block}
+  .isle-stop{width:24rem}
+  .stop0{left:65%;top:76%}.stop1{left:27%;top:49%}.stop2{left:73%;top:21%}
+  .map-bonus{left:28%;top:13%;width:12rem;height:12rem}
+  .map-friend{top:82%;left:21%;width:11rem;height:11rem}
+  .map-friend b{font-size:2.2rem}
+  .isle-nav{padding:0;width:63rem;height:11.4rem}
+  .isle-nav>button{width:10.45rem;font-size:2.22rem}
+  .isle-nav>button.primary{width:18.7rem;flex-direction:column;font-size:3.2rem;gap:.1rem}
+  .isle-nav>button.primary i{display:none}
+  .isle-nav small{font-size:1.94rem}
+  .isle-nav i{width:6.7rem;height:6.7rem}
+  .arcade #panel{padding:3rem 1.8rem}
+  .arcade-grid{gap:1.2rem}
+  .arcade-grid .camp-tile{min-height:21rem;padding:.8rem .38rem 1.2rem}
+  .arcade-grid .camp-tile small{font-size:2rem;min-height:5.5rem;display:grid;place-items:center}
+  .arcade-grid .camp-tile strong{font-size:2.54rem}
+  .arcade-grid .mini-pic{height:10.4rem}
+}
+@media(max-height:550px) and (min-aspect-ratio:1/1){.arcade-grid .camp-tile small{font-size:2.2rem}.arcade-grid .camp-tile strong{font-size:2.65rem}}
+/* Active abilities, battle spoils and three-way junctions */
+#magic,#game[data-view=battle] h1{display:none}
+#game[data-view=battle] #magic{display:flex;min-width:23rem;height:8.4rem;padding:.5rem 1.8rem .5rem .6rem;gap:.9rem;font-size:2.62rem}
+#magic i{width:7.4rem;height:7.4rem}
+#magic small{display:block;font-size:1.75rem;color:#5c310d}
+#hand .card{min-width:0}
+#hand:not([data-size="5"]){gap:.78rem}
+#hand:not([data-size="5"]) .pic{width:96%}
+#hand .cardLabel{white-space:nowrap}
+#hand .cardLabel.long{font-size:2.42rem;letter-spacing:0}
+#hand:not([data-size="5"]) .cardLabel{font-size:2.64rem;letter-spacing:0}
+#hand:not([data-size="5"]) .cardLabel.long{font-size:2.02rem}
+#hand[data-size="7"] .cardLabel.long{font-size:1.86rem}
+#hand[data-size="7"] .cardLabel{font-size:2.43rem}
+.skill-menu{width:80rem}
+.skill-list,.extra-pool,.relay-pets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;text-align:center}
+.extra-pool{grid-template-columns:repeat(5,minmax(0,1fr))}
+.extra-pool.wild{grid-template-columns:repeat(9,minmax(0,1fr));gap:1rem .5rem}
+.skill-list button,.extra-pool button,.relay-pets div{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.56rem;border-radius:2rem;border:.34rem solid #90521d;box-shadow:inset 0 .4rem #fffeee,0 .38rem #bb8136;background:linear-gradient(#fffef4,#ffdb85);padding:.96rem .6rem 1.38rem;font-size:2.7rem}
+.skill-list button:first-child,.relay-pets div:first-child{background:linear-gradient(#fffde6,#bee872)}
+.skill-list button:nth-child(2){background:linear-gradient(#fff7ff,#dfb4ff)}
+.skill-list button:last-child,.relay-pets div:last-child{background:linear-gradient(#fffbef,#ffb782)}
+.skill-list small{font-size:1.96rem;min-height:5.2rem;line-height:1.28;padding:0 .65rem}
+.skill-list i,.relay-pets svg{display:block;width:14rem;height:14rem}
+.extra-pool i{display:block;width:9rem;height:9rem}
+.extra-pool button{font:bold 2.38rem Arial,sans-serif}
+.extra-pool.wild button{padding:1.42rem 0;border-radius:1.5rem}
+.extra-pool.wild button:nth-child(n+10){background:linear-gradient(#ffffff,#bde377)}
+.skill-list button:hover,.extra-pool button:hover{translate:0 -.36rem;filter:brightness(1.05)}
+.skill-note,.skill-menu .focus-line{font-size:2rem;color:#804410;background:#fbe9ae;border-radius:1.6rem;padding:1.25rem 1.6rem;text-align:center;line-height:1.5;margin:2rem 0 0}
+.skill-menu .focus-line{color:#396214;background:#e5f2bb}
+.lab-head{margin-bottom:2.5rem}
+.loot{display:flex;align-items:center;justify-content:center;gap:.8rem;color:#8a4d0e;font-size:2.14rem;margin:1.8rem 0 0}
+.fork-cards .camp-tile:before{bottom:47%}
+.prize{display:grid;grid-template-columns:5rem auto;justify-content:center;align-items:center;gap:.1rem .45rem;background:#f7e4a7;border-radius:1.6rem;padding:.92rem .5rem;width:94%;margin-top:1rem;text-align:left;color:#744016}
+.prize b{font-size:2rem}
+.prize i{display:block;width:5.1rem;height:5.1rem;grid-row:1/3}
+.fork-cards .prize small{font-size:1.56rem;line-height:1.38}
+@media(max-aspect-ratio:1/1){
+  .arcade,.skill-menu{width:62rem}
+  #game[data-view=battle] #magic{min-width:19rem;font-size:2.45rem;height:7.6rem;padding:0 1rem 0 .4rem}
+  #magic i{width:6.5rem;height:6.5rem}
+  #magic small{font-size:1.96rem}
+  #hand:not([data-size="5"]){gap:.52rem}
+  #hand:not([data-size="5"]) .card{padding:0 .15rem .9rem}
+  #hand:not([data-size="5"]) .pic{width:106%}
+  #hand:not([data-size="5"]) .where{font-size:2rem}
+  .skill-menu #panel,.magic-pick #panel{padding:3rem 2rem}
+  .skill-list small{font-size:2.24rem;min-height:7.5rem;padding:0}
+  .skill-note,.skill-menu .focus-line{font-size:2.26rem}
+  .fork-cards .mini-pic{grid-row:1/4}
+  .fork-cards .camp-tile:before{bottom:0;right:63%}
+  .fork-cards .camp-tile strong,.fork-cards .camp-tile>small{margin-left:1.9rem}
+  .fork-cards .camp-tile>small{font-size:2.12rem}
+  .fork-cards .prize{margin:.8rem 0 0 1.6rem;gap:0 .55rem;padding:.72rem .45rem;justify-content:start;width:calc(100% - 1.6rem)}
+  .fork-cards .prize b{font-size:2.37rem}
+  .fork-cards .prize small{font-size:2.08rem;margin:0}
+}
+

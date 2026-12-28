@@ -1,0 +1,209 @@
+/* Flower bed and apiary, using the same wooden cabinet as the lake puzzles. */
+.fence-tile { --back:#ffd0ae; }
+.bee-tile { --back:#ffef95; }
+.ar-game.md-game .ar-play {
+  display:flex; flex-direction:column; align-items:stretch;
+  background:url('../assets/arcade/garden.jpg') center/cover no-repeat;
+}
+.md-game .ar-rule b { color:#ae411e; }
+.md-game .ar-head strong { font-size:3.55rem; }
+.md-game .ar-info { min-height:7.2rem; line-height:1.32; }
+.md-game .ar-tools { gap:1rem; }
+.md-game .md-field {
+  display:flex; align-items:center; justify-content:center;
+  flex:1; min-height:0; min-width:0; padding:2.15rem 2.6rem 2.65rem;
+}
+.md-game .md-grid {
+  height:100%; max-width:100%; aspect-ratio:var(--mx) / var(--my);
+  position:relative; display:grid; min-height:0; min-width:0;
+  grid-template-columns:repeat(var(--mx), minmax(0,1fr));
+  grid-template-rows:repeat(var(--my), minmax(0,1fr));
+  border-radius:1rem; background:#6b9d38;
+  box-shadow:0 0 0 .33rem #5c7228,0 0 0 .83rem #fae784,0 0 0 1.15rem #793e21,
+      0 .55rem 0 1.14rem #693111,0 .9rem .9rem 1.2rem #3a321744;
+}
+.md-game .md-cell {
+  position:relative; margin:.12rem; min-height:0; min-width:0; border-radius:.9rem;
+  background:url('../assets/grass.svg') center / 25rem auto,linear-gradient(#cbea74,#99ce43);
+  box-shadow:inset 0 .35rem #e0f88d, inset 0 -.45rem #74b436;
+}
+.md-game .md-cell:nth-child(3n) { background-position:75% 8%,center; }
+.md-game .md-cell:nth-child(3n+2) { background-position:20% 75%,center; }
+.md-game .md-cell>span {
+  position:absolute; inset:5%; pointer-events:none; filter:drop-shadow(0 .25rem .15rem #48401142);
+}
+.md-game .md-walled { margin-top:1.2rem; height:calc(100% - 1.2rem); }
+
+/* Fence and corner grip. Each post stands on one grid intersection. */
+.md-fence .md-caption {
+  display:flex; align-items:center; justify-content:center; gap:1rem;
+  padding:1.2rem .45rem .35rem;
+}
+.md-fence .md-caption span {
+  padding:.36rem 1.45rem .47rem; font-size:2.2rem; line-height:1.15;
+  background:linear-gradient(#fffcec,#ffe28a); border:.35rem solid #784621;
+  box-shadow:inset 0 -.32rem #e9a252,0 .27rem #673517,0 .65rem .32rem #24140e3d;
+  border-radius:4rem;
+}
+.md-fence .md-caption b { font-size:2.85rem; color:#b74813; }
+.md-fence .md-caption .md-ready {
+  background:linear-gradient(#e6ffc0,#9ad952); box-shadow:inset 0 -.32rem #80c143,0 .27rem #62441b;
+}
+.md-fence .md-caption .md-ready b { color:#246828; }
+.md-fence .md-caption .md-over { background:linear-gradient(#ffead0,#ffa373); }
+.md-fence .md-grid,.md-fence .md-cell { touch-action:none; }
+.md-fence .md-grid .md-cell:active { scale:1; }
+.md-fence .md-cell.md-in {
+  background:radial-gradient(ellipse,#ffef8e,#ffc764);
+  box-shadow:inset 0 .3rem #fff6a6,inset 0 -.36rem #d7953c;
+}
+.md-fence .md-cell.md-rock.md-in {
+  background:#ff8366; box-shadow:inset 0 0 0 .45rem #b2411b;
+}
+.md-fence .md-soil span {
+  inset:9%; transform-origin:50% 90%; scale:0; transition:scale .18s cubic-bezier(.2,1.6,.6,1);
+}
+.md-fence .md-soil.md-in span { scale:1; }
+.md-game.md-won .md-soil.md-in svg { transform-origin:50% 85%; animation:md-bloom 1.6s ease-in-out infinite; }
+.md-fence .md-example::after {
+  content:''; position:absolute; inset:6%; border:.5rem dashed #2691d0;
+  border-radius:50%; filter:drop-shadow(0 0 .38rem white);
+}
+.md-fence .md-cell:focus-visible { z-index:2; }
+.md-fence .md-pen {
+  position:absolute; left:0; top:0; pointer-events:none; z-index:3;
+  filter:drop-shadow(0 .23rem .12rem #61250866);
+}
+.md-fence .md-pen::before,.md-fence .md-pen::after,.md-fence .md-post::before,.md-fence .md-post::after {
+  content:''; position:absolute; background:#ffbf60; border:.23rem solid #78411c; border-radius:1rem;
+}
+.md-fence .md-pen::before,.md-fence .md-pen::after {
+  width:calc(100% + 1.2rem); height:.85rem; left:-.83rem;
+  background:linear-gradient(90deg,#8d4b23 0 .27rem,#fff4b1 .27rem .7rem,#8d4b23 .7rem .9rem,transparent .9rem),
+             linear-gradient(#ffe585,#e68a31);
+  background-size:calc((100% - 1.2rem) / var(--x)) 100%,100% 100%;
+}
+.md-fence .md-pen::before { top:-.66rem; }
+.md-fence .md-pen::after { bottom:-.66rem; }
+.md-fence .md-walled .md-pen::before { display:none; }
+.md-fence .md-post::before,.md-fence .md-post::after {
+  height:calc(100% + 1.2rem); width:.85rem; top:-.83rem;
+  background:linear-gradient(0deg,#915324 0 .22rem,#fff2b0 .22rem .6rem,#915324 .6rem .85rem,transparent .85rem),
+             linear-gradient(90deg,#ffe896,#e88930);
+  background-size:100% calc((100% - 1.2rem) / var(--y)),100% 100%;
+}
+.md-fence .md-post::before { left:-.66rem; }
+.md-fence .md-post::after { right:-.66rem; }
+.md-fence .md-wall {
+  position:absolute; top:-2.2rem; left:-1rem; right:-1rem; height:2.35rem; z-index:1;
+  background:repeating-linear-gradient(90deg,#734527 0 .23rem,transparent .23rem 4rem),linear-gradient(#fff1bf,#af7047);
+  border:.25rem solid #663519; box-shadow:inset 0 .35rem #ffe9a1,0 .24rem #764021; border-radius:.7rem;
+}
+.md-fence .md-handle {
+  pointer-events:auto; touch-action:none; position:absolute; right:0; bottom:0; z-index:3;
+  translate:48% 48%; width:4.6rem; height:4.6rem; padding:.25rem;
+  border-radius:50%; border:.34rem solid #134875; background:linear-gradient(#62ddfc,#1386db);
+  box-shadow:inset 0 .28rem #e1fffb,inset 0 -.4rem #186cc1,0 0 0 .28rem white,0 .36rem .6rem #30251166;
+  cursor:nwse-resize;
+}
+.md-fence .md-dragging .md-handle { background:#1077b5; }
+.md-fence.md-won .md-handle { display:none; }
+.md-fence .md-controls { display:grid; gap:.7rem; }
+.md-fence .md-control {
+  display:flex; align-items:center; justify-content:space-between; padding:.42rem .5rem .68rem;
+  border-radius:1.8rem; box-shadow:inset 0 .24rem #e7b365; background:#ffe1a3;
+  font-size:2.35rem;
+}
+.md-fence .md-control .ar-btn { width:6.3rem; min-height:4.8rem; font-size:3rem; line-height:1; }
+.md-fence .md-control b { color:#246528; font-size:2.8rem; }
+
+/* Program tape, arrow tiles and a moving bee. */
+.md-bee .md-grid .md-nectar {
+  background:radial-gradient(ellipse,#fff8aa,#ffdc58);
+  box-shadow:inset 0 .3rem #fffcd1,inset 0 -.4rem #e7a832;
+}
+.md-bee .md-cell.md-home { background:#ffeab0; box-shadow:inset 0 -.35rem #e8b65a; }
+.md-bee .md-cell.md-hit { background:#ff8057; box-shadow:inset 0 0 0 .4rem #c33720; }
+.md-bee .md-cell b {
+  position:absolute; inset:24%; display:grid; place-items:center; color:#396527;
+  border:.23rem dashed #639a31; border-radius:50%; background:#eaffac; font-size:2rem;
+}
+.md-bee .md-nectar.md-taken>span { scale:.65; opacity:.75; }
+.md-bee .md-nectar.md-taken::after {
+  content:'✓'; display:grid; place-items:center; position:absolute; z-index:2;
+  top:-.25rem; right:-.25rem; width:2.45rem; height:2.45rem; font-size:1.85rem;
+  background:#3b9e33; color:#fff; border:.24rem solid white; border-radius:50%;
+}
+.md-bee .md-track { position:absolute; inset:0; }
+.md-bee .md-flyer {
+  position:absolute; left:0; top:0; width:calc(100% / var(--mx)); height:calc(100% / var(--my));
+  transition:transform .32s ease; z-index:3; pointer-events:none;
+}
+.md-bee .md-flyer svg {
+  filter:drop-shadow(0 .34rem .2rem #3e300e66); animation:ar-bob 1.35s ease-in-out infinite;
+}
+.md-bee .md-flyer.md-left svg { scale:-1 1; }
+.md-bee .md-script,.md-bee .md-strip,.md-bee .md-pad,.md-bee .md-repeat {
+  display:flex; align-items:center; justify-content:center; gap:.75rem;
+}
+.md-bee .md-script {
+  background:var(--grain),linear-gradient(#f9c969,#c67837); border-top:.38rem solid #834723;
+  box-shadow:inset 0 .4rem #ffe692; padding:1rem .7rem 1.24rem;
+}
+.md-bee .md-strip {
+  padding:.6rem .9rem .86rem; border-radius:1.75rem; background:#97542a;
+  box-shadow:inset 0 .32rem #783b22,0 .2rem #ffd672;
+}
+.md-bee .md-slot,.md-bee .md-ins.ar-btn {
+  width:6.55rem; height:6.55rem; min-height:0; padding:.26rem; line-height:1; border-radius:1.3rem;
+}
+.md-bee .md-slot {
+  display:grid; place-items:center; color:#ffe2a6; background:#844322;
+  border:.26rem dashed #f7c079; font-size:2.6rem;
+}
+.md-bee .md-ins.ar-btn {
+  background:linear-gradient(#77d8f0,#2195dc); box-shadow:inset 0 .37rem #ffffff6b,inset 0 -.4rem #34193536,0 .3rem #582c16;
+}
+.md-bee .md-ins.md-U { background:linear-gradient(#b8ea4e,#42a837); }
+.md-bee .md-ins.md-D { background:linear-gradient(#ffbd70,#f67524); }
+.md-bee .md-ins.md-R { background:linear-gradient(#ffb0b8,#ec5572); }
+.md-bee .md-strip .md-ins:disabled { opacity:1; filter:none; }
+.md-bee .md-ins.md-active { outline:.42rem solid #fffba8; translate:0 -.35rem; }
+.md-bee .md-ins.md-error { outline-color:#ff583c; }
+.md-bee .md-times {
+  padding:.5rem .95rem; background:#fffaca; color:#7a3718; border:.3rem solid #834221;
+  box-shadow:inset 0 -.35rem #edb85b,0 .2rem #65371d; border-radius:1.45rem; font-size:2.75rem;
+}
+.md-bee .md-repeat .ar-btn { min-height:4.6rem; padding:.4rem 1rem .65rem; }
+.md-bee .md-repeat .ar-btn[aria-pressed=true] {
+  background:linear-gradient(#c8ef6c,#8dd038); box-shadow:inset 0 -.35rem #68ad31,0 .2rem #563421;
+}
+.md-bee .ar-submit { flex-direction:row; gap:.9rem; }
+.md-bee .ar-submit .ar-btn { flex:1; }
+.md-bee .ar-submit .ar-btn.is-big { flex:1.7; }
+@keyframes md-bloom {
+  0%,100% { transform:rotate(-7deg) scale(.95); }
+  50% { transform:rotate(6deg) scale(1.05); }
+}
+@media(max-aspect-ratio:1/1) {
+  .ar-game.md-game { grid-template-rows:minmax(0,1fr) 33rem; }
+  .ar-game.md-bee { grid-template-rows:minmax(0,1fr) 36rem; }
+  .md-game .ar-head strong { font-size:3.2rem; }
+  .md-game .ar-info { min-height:4rem; font-size:2rem; }
+  .md-game .ar-rule { font-size:2.05rem; }
+  .md-game .ar-tools { gap:.65rem; }
+  .md-fence .md-controls { grid-template-columns:1fr 1fr; }
+  .md-fence .md-control { font-size:2.05rem; }
+  .md-fence .md-control b { font-size:2.45rem; }
+  .md-fence .md-control .ar-btn { width:5.4rem; }
+  .md-fence .md-caption { padding-top:.7rem; }
+  .md-fence .md-caption span { font-size:2.1rem; }
+  .md-bee .md-script { padding:.68rem .5rem .95rem; }
+  .md-bee .md-slot,.md-bee .md-ins.ar-btn { width:5.8rem; height:5.8rem; }
+  .md-bee .md-pad .ar-btn { width:6.8rem; }
+  .md-bee .ar-tools { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; }
+  .md-bee .ar-mini { grid-column:1/-1; }
+  .md-bee .md-repeat { gap:.48rem; font-size:0; }
+  .md-bee .md-repeat::before { content:'执行'; font-size:2rem; }
+  .md-bee .md-repeat .ar-btn { font-size:1.95rem; padding:.5rem .65rem; min-width:5.5rem; min-height:5rem; }
+}
