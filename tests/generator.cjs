@@ -253,6 +253,28 @@ const solvers = {
     if (text.includes('最后一天')) return shift(nums.at(-1) - 1);
     if (text.includes('某月')) return shift(nums.at(-1) - nums[0]);
     return shift(nums[0]);
+  },
+  数线段(_nums, _text, figure) {
+    const groups = new Map();
+    for (const item of figure.items) {
+      if (item.type !== 'dot') continue;
+      const y = item.cy ?? item.y;
+      groups.set(y, (groups.get(y) || 0) + 1);
+    }
+    let total = 0;
+    for (const count of groups.values()) total += count*(count-1)/2;
+    return total;
+  },
+  数角(_nums, _text, figure) {
+    const lines = figure.items.filter(item => item.type === 'line');
+    let total = 0;
+    for (const dot of figure.items) {
+      if (dot.type !== 'dot') continue;
+      const x = dot.cx ?? dot.x, y = dot.cy ?? dot.y;
+      const rays = lines.filter(l => (l.x1 === x && l.y1 === y) || (l.x2 === x && l.y2 === y)).length;
+      total += rays*(rays-1)/2;
+    }
+    return total;
   }
 };
 
@@ -268,7 +290,7 @@ function verify(q) {
     assert.match(html, /^<figure class="q-figure">/);
     assert.doesNotMatch(html, /undefined|NaN|Infinity/);
   }
-  const expected=solvers[q.skill](numbers(q.prompt),q.prompt);
+  const expected=solvers[q.skill](numbers(q.prompt),q.prompt,q.figure);
   if (typeof expected==='number') assert.ok(Number.isFinite(expected) && expected>0);
   const matches=q.choices.map((str,i) => (typeof expected==='number'?parseFloat(str):str)===expected ? i : -1).filter(i=>i!==-1);
   assert.deepEqual(matches,[q.answer],JSON.stringify({q,expected}));
@@ -293,7 +315,7 @@ for (let c=0;c<10;c++) for (let s=0;s<3;s++) {
       if (!exercised.has(q.skill)) exercised.set(q.skill,{positions:new Set(),prompts:new Set()});
       const stats=exercised.get(q.skill);
       stats.positions.add(q.answer);
-      stats.prompts.add(q.prompt);
+      stats.prompts.add(q.prompt + (q.figure ? JSON.stringify(q.figure) : ''));
       verify(q);
       checked++;
     }
