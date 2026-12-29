@@ -1,0 +1,53 @@
+.quest-scene.shoot{background:#8adef9}
+.sh9-game{display:grid;grid-template-rows:1fr 20.5%;height:100%;min-height:0}
+.sh9-sky{position:relative;min-height:0;isolation:isolate}
+.sh9-view{position:absolute;inset:0;z-index:-1}
+.sh9-hud,.sh9-goal,.sh9-math,.sh9-pause,.sh9-tray,.sh9-ammo,.sh9-recall{display:flex;align-items:center;justify-content:center}
+.sh9-hud{position:absolute;inset:1.3cqw 1.8cqw auto;height:8.5cqw;gap:1.4cqw;white-space:nowrap;z-index:2}
+.sh9-hud>*{height:100%;border:.42cqw solid #683620;gap:.6cqw;font-size:3.28cqw;border-radius:3cqw;background:linear-gradient(#fffedf,#ffe7ab);box-shadow:inset 0 .45cqw #fff,inset 0 -.5cqw #ebb050,0 .47cqw #713918;padding-bottom:.35cqw}
+.sh9-goal{width:25%;border-radius:5cqw}
+.sh9-goal i{width:5.8cqw;height:5.8cqw}
+.sh9-goal b,.sh9-math b{font:1000 5.5cqw/1 "Trebuchet MS",Arial,sans-serif;color:#bb390c}
+.sh9-math{flex:1;gap:1cqw;background:linear-gradient(#276557,#144e45);color:white;border-color:#492d1c;box-shadow:inset 0 0 0 .53cqw #e4a54b,inset 0 .86cqw .36cqw #513420,0 .48cqw #663416;font-size:4cqw;letter-spacing:.05cqw}
+.sh9-math b{color:#fff077}
+.sh9-math.sh9-compact{font-size:3.6cqw;gap:.6cqw}
+.sh9-math.sh9-done{background:#328447}
+.sh9-pause{width:19.4%;background:linear-gradient(#fbffff,#99e2ff);box-shadow:inset 0 .45cqw #fff,inset 0 -.5cqw #4da6df,0 .47cqw #713918;color:#125176}
+.sh9-pause:before{content:"";border-inline:1.12cqw solid currentColor;width:1cqw;height:3.55cqw;margin-right:.44cqw;border-radius:.2cqw}
+.sh9-pause[aria-pressed=true]:before{border:2cqw solid transparent;border-left:3.5cqw solid currentColor;width:0;height:0;border-right:none}
+.sh9-ball{position:absolute;width:15.5%;aspect-ratio:1;translate:-50% -50%;animation:sh9-drift var(--speed) ease-in-out var(--delay) alternate infinite;filter:drop-shadow(0 .46cqw .11cqw #45240d45);touch-action:manipulation}
+.sh9-ball b{position:absolute;inset:45% auto auto 50%;translate:-50% -50%;font:1000 6.27cqw/1 "Trebuchet MS",Arial,sans-serif;text-shadow:0 .3cqw #ffdf95;color:#462812;pointer-events:none}
+.sh9-ball:hover,.sh9-ball:focus-visible,.sh9-fixed .sh9-ball,.busy9 .sh9-ball,.sh9-ball.tip9{animation-play-state:paused}
+.sh9-ball:hover{z-index:2}
+.sh9-loaded .sh9-ball{cursor:crosshair}
+.sh9-loaded .sh9-ball:hover:after,.sh9-ball.tip9:after{content:"";position:absolute;inset:-.5cqw;border:.6cqw dashed white;border-radius:50%;box-shadow:0 0 0 .45cqw #b94723,0 0 1cqw #fe693d}
+.sh9-ball.tip9:after{border:.68cqw solid #ffff6b;box-shadow:0 0 0 .44cqw #f56515,0 0 2cqw 1cqw #ffec39c2}
+@keyframes sh9-drift{
+  0%{translate:calc(-50% - var(--range)) -53%}
+  50%{translate:-50% -45%}
+  100%{translate:calc(-50% + var(--range)) -51%}
+}
+.sh9-gun{position:absolute;left:50%;bottom:0;width:24%;aspect-ratio:180/137;transform:translateX(-50%);pointer-events:none}
+.sh9-nozzle{transform-origin:90px 87px;transition:transform .135s}
+.sh9-recall{position:absolute;top:48%;left:50%;translate:-50% -50%;background:linear-gradient(#ffe368,#ff8423);border:.49cqw solid #6b3017;border-radius:3cqw;padding:1.4cqw 2.5cqw 1.7cqw;box-shadow:inset 0 .44cqw #ffef97,inset 0 -.55cqw #e95615,0 .44cqw #6b3017;font-size:3.45cqw;z-index:3}
+.sh9-tray{background:var(--grain),linear-gradient(#ffd47a,#da8841);border-top:.54cqw solid #75441c;box-shadow:inset 0 .55cqw #ffed9d;padding:1.8cqw 2.3cqw 2.25cqw;gap:1.85cqw}
+.sh9-ammo{height:100%;flex:1;max-width:32cqw;gap:1.16cqw;font-size:3.88cqw;line-height:1.1;background:linear-gradient(#fffde6,#ffeab9);border:.5cqw solid #6b321a;border-radius:3cqw;box-shadow:inset 0 .39cqw #fff,inset 0 -.6cqw #efa64d,0 .41cqw #713614;white-space:nowrap;position:relative}
+.sh9-green{--tint:#c2ff65;--rim:#429732;--dark:#235b23}
+.sh9-blue{--tint:#7deaff;--rim:#1586ce;--dark:#174678}
+.sh9-pink{--tint:#ff9ba8;--rim:#ed4769;--dark:#98243f}
+.sh9-kernel{display:grid;place-items:center;width:8.36cqw;height:8.36cqw;font:1000 6.2cqw/.94 "Trebuchet MS",Arial,sans-serif;border:.41cqw solid var(--dark);color:#fff;background:linear-gradient(var(--tint),var(--rim) 65%);text-shadow:0 .28cqw var(--dark);border-radius:50% 50% 45% 45%;box-shadow:inset 0 .4cqw #ffffff95,inset 0 -.6cqw #0002;position:relative}
+.sh9-kernel:before{content:"";position:absolute;top:-1.27cqw;left:12%;height:1.54cqw;width:2.15cqw;background:#77db44;border:.33cqw solid #375729;border-radius:100% 0;rotate:65deg}
+.sh9-ammo[aria-pressed=true]{background:linear-gradient(#fff9bd,#ffe05f);translate:0 -.46cqw;box-shadow:inset 0 .51cqw #fff,inset 0 -.54cqw #ff9d20,0 0 0 .42cqw #fcff9d,0 .9cqw #933d18}
+.sh9-ammo[aria-pressed=true]:after{content:"";position:absolute;top:-2.45cqw;border:1.46cqw solid transparent;border-top-color:#69311a}
+.sh9-ammo:disabled{background:#af662e;color:#ffe6a2;box-shadow:inset 0 .33cqw .5cqw #69381d,0 .4cqw #ffdb7c}
+.sh9-ammo:disabled .sh9-kernel{filter:grayscale(.55);opacity:.76}
+.sh9-ammo.tip9,.sh9-recall.tip9{outline:.74cqw solid #fdff5b;box-shadow:0 0 2cqw .55cqw #fff8b1}
+.sh9-kernel.sh9-projectile,.sh9-burst{position:absolute;z-index:4;translate:-50% -50%;pointer-events:none}
+.sh9-burst{width:12cqw;height:12cqw;opacity:0;animation:sh9-pop .22s ease-out}
+@keyframes sh9-pop{from{opacity:1;scale:.5}to{opacity:0;scale:1.9;rotate:36deg}}
+@media(max-aspect-ratio:1/1) and (max-width:600px){
+  .sh9-hud{height:10cqw}
+  .sh9-goal,.sh9-pause{font-size:3.65cqw}
+  .sh9-ammo{font-size:4.07cqw;gap:.7cqw}
+}
+@media(prefers-reduced-motion:reduce){.sh9-ball,.sh9-burst{animation:none}}

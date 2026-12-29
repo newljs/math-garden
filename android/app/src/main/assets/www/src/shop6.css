@@ -28,7 +28,9 @@
 .sh6-order .sh6-ticket svg{width:9cqw}
 .sh6-line{display:flex;align-items:center;justify-content:space-between;gap:.52cqw}
 .sh6-line svg{width:7.1cqw}
-.sh6-line span{display:flex;justify-content:center;align-items:center;background:#ffdc89;border-radius:3cqw;min-width:13cqw;min-height:5.1cqw}
+.sh6-line b{white-space:nowrap}
+.sh6-line span{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#ffdc89;border-radius:3cqw;min-width:13cqw;min-height:5.1cqw;font-size:2.6cqw;line-height:1.12;padding:.2cqw 0}
+.sh6-line span em{font-style:normal}
 .sh6-ok span{background:#c0ec7a;color:#336310}
 .sh6-over span{background:#ffa587;color:#88250f}
 .sh6-sundae{position:absolute;top:12%;left:46%;width:53%;height:57%}

@@ -1,4 +1,11 @@
 /* Campaign map and shared frame for touch puzzles. */
+.isle .stop3 .stop-figure{animation-delay:-1.5s}
+.isle .stop3 .stop-pad{background:linear-gradient(#fff4aa,#ffb028);box-shadow:inset 0 .3rem 0 .36rem #fffcd8,0 .55rem #d17924,0 1.3rem #ad5e27,0 1.65rem #703415,0 2.2rem .9rem #45280147}
+:is(.stop3,.stop4,.stop5) .q6-badge b{position:absolute;top:88%;white-space:nowrap;color:white;font-size:1.74rem;line-height:1.4;padding:0 .96rem .2rem;border:.25rem solid var(--bark);border-radius:1rem;background:linear-gradient(#fd7848,#d93423);text-shadow:0 .16rem #992619;box-shadow:inset 0 .2rem #ffba69}
+.stageList button:nth-child(4){background:linear-gradient(#ffdb7c,#fffced 64%);border-color:#d68c26}
+@media(min-aspect-ratio:1/1){
+  .map:has(.stageList button:nth-child(4)){width:103rem}
+}
 .q6-badge{position:absolute;right:2rem;bottom:12.2rem;width:5.95rem;height:5.95rem;display:grid;place-items:center;background:linear-gradient(#fffce8,#ffd774);border:.32rem solid var(--bark);border-radius:50%;box-shadow:inset 0 .3rem #fff, inset 0 -.35rem #e38d2b,0 .35rem #603213;rotate:9deg;z-index:2}
 .q6-badge i{width:4.2rem;height:4.2rem}
 .q6-secret{position:absolute;top:17%;left:30%;translate:-50% -50%;display:grid;justify-items:center;align-items:center;color:#fffbcd;filter:drop-shadow(0 .39rem .15rem #61414168)}
@@ -32,6 +39,7 @@ body:has(#game[data-view=quest] #quest:is([data-kind=beacon],[data-kind=gear])) 
 .q6-cleared .q6-note{background:#d7f5aa;color:#356a21;box-shadow:inset 0 .23rem #95cb66}
 .q6-controls{display:flex;width:100%;gap:.54rem}
 .q6-controls button{flex:1;min-height:5.85rem;font-size:1.95rem;gap:.32rem;padding:.2rem 0 .45rem;white-space:nowrap;border-radius:1.65rem}
+.q6-controls button.armed{filter:saturate(1.25) brightness(1.04);box-shadow:inset 0 0 0 .34rem #e4581e,inset 0 .35rem #fffce6,inset 0 -.4rem #e79946,0 .26rem #773c1c}
 .q6-controls button i{width:2.78rem;height:2.78rem}
 .q6-next{width:100%;min-height:6.3rem;padding-inline:.45rem}
 @media(max-aspect-ratio:1/1){

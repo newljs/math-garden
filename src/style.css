@@ -65,6 +65,9 @@ h2 i{width:5.2rem!important;height:5.2rem!important}
 .question .q-figure{margin:1rem auto 0;padding:.7rem 1rem .8rem;border-radius:1.5rem;background:#fff8de;border:.22rem solid #e3b76b;display:flex;flex-direction:column;align-items:center;gap:.4rem;max-width:100%}
 .question .q-figure svg{display:block;width:100%;max-width:46rem;height:auto;max-height:22dvh}
 .q-figure figcaption{font-size:1.7rem;line-height:1.35;color:#7a4a23;font-weight:700;text-align:center}
+.question .q-steps{list-style:none;margin:1.1rem 0 .2rem;padding:1rem 1.2rem;border-radius:1.5rem;background:#fff7e3;border:.2rem dashed #d9b06c;counter-reset:step;display:grid;gap:.55rem}
+.question .q-steps li{counter-increment:step;display:flex;gap:.9rem;align-items:flex-start;font-size:2.05rem;line-height:1.42}
+.question .q-steps li:before{content:counter(step);flex:0 0 3rem;height:3rem;border-radius:50%;background:#ffd166;color:#6b4708;font-weight:800;font-size:1.9rem;display:flex;align-items:center;justify-content:center;margin-top:.15rem;box-shadow:inset 0 -.2rem #e0a93a}
 .answers{display:grid;grid-template-columns:repeat(2,1fr);gap:1.44rem;margin-top:1.7rem}
 .answers button{padding:.9rem 1.5rem;justify-content:flex-start;min-height:6.5rem;font-size:2.28rem;gap:1.2rem}
 .answers button b{width:3.8rem;height:3.8rem;flex-shrink:0;color:#9c571a;background:#ffe29a;line-height:3.8rem;border-radius:50%}

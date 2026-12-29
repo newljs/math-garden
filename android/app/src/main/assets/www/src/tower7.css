@@ -1,0 +1,93 @@
+/* The map shares the quest frame in both orientations. Coordinates are local
+   to the field, so route markers, buttons and moving sprites stay aligned. */
+.tower7{
+  position:absolute;inset:0;isolation:isolate;overflow:hidden;color:#623316;
+  background:#b0da65 url('../assets/arcade/garden.jpg') center/cover;
+  font-size:3cqw;font-weight:900;user-select:none
+}
+.tower7 button{touch-action:manipulation}
+.tower7 button:focus-visible{outline:.65cqw solid #0876e0;outline-offset:.25cqw}
+.tower7-top,.tower7-top>div,.tower7-deck,.tower7-card b{display:flex;align-items:center;justify-content:center}
+.tower7-top{position:absolute;inset:1.8% 2% auto;height:11%;gap:1.25cqw;z-index:3;pointer-events:none}
+.tower7-top>div{
+  gap:.6cqw;height:100%;border:.45cqw solid #703714;border-radius:6cqw;
+  background:linear-gradient(#fffceb,#ffe38a);box-shadow:inset 0 .38cqw #fff,inset 0 -.6cqw #efb958,0 .45cqw #633916,0 .9cqw 1cqw #52341249;
+  white-space:nowrap;line-height:1.12;text-shadow:0 .18cqw white
+}
+.tower7-sun{width:32%}
+.tower7-sun i{width:6cqw;height:6cqw}
+.tower7-sun b{font:1000 4.2cqw/1 "Trebuchet MS",Arial,sans-serif}
+.tower7-sun small{font-size:2.4cqw;color:#476324}
+.tower7-status{flex:1;font-size:2.85cqw}
+.tower7-status span{margin-left:.75cqw;padding-left:1.25cqw;border-left:.3cqw solid #c9883f;color:#804197}
+.tower7-hearts{width:19%}
+.tower7-hearts i{width:6cqw;height:6cqw}
+.tower7-lost{filter:grayscale(1) brightness(.7);opacity:.5}
+.tower7-field{position:absolute;inset:15% 2.5% 23.8%}
+.tower7-trail{position:absolute;inset:0;filter:drop-shadow(0 .65cqw .2cqw #445e2270)}
+.tower7-home,.tower7-bed,.tower7-enemy,.tower7-ring,.tower7-shot{position:absolute;translate:-50% -50%;aspect-ratio:1}
+.tower7-home{width:15.2%;filter:drop-shadow(0 .5cqw .25cqw #5439184d)}
+.tower7-ring{width:10.2%;border-radius:50%;pointer-events:none}
+.tower7-lit{border:.54cqw solid #fffbc8;box-shadow:0 0 0 .44cqw #398ed7,0 0 1cqw .4cqw #effdff;background:#8bffea67}
+.tower7-bed{
+  width:11.8%;border-radius:50%;padding:0;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 50% 72%,#c68c42,#95531e 78%);
+  border:.5cqw solid #703810;box-shadow:0 .42cqw #544321,inset 0 0 0 .58cqw #ffda81,0 .7cqw .7cqw #36401a6b
+}
+.tower7-bed span{font:bold 7.4cqw/1 Arial,sans-serif;color:#fff9b5;text-shadow:0 .32cqw #673a17}
+.tower7-bed.tower7-available{background:linear-gradient(#badb47,#4c932b);border-color:#3e681c;box-shadow:0 .4cqw #294916,inset 0 0 0 .52cqw #fffaa7,0 0 1cqw .35cqw #ffffa9}
+.tower7-available span{color:white;text-shadow:0 .33cqw #396b1a}
+.tower7-bed.tower7-grown{border:none;background:none;box-shadow:none}
+.tower7-grown svg{position:absolute;width:115%;height:115%;filter:drop-shadow(0 .38cqw .18cqw #38472c55)}
+.tower7-focus svg{filter:drop-shadow(0 0 .4cqw white) drop-shadow(0 0 .75cqw #4ceadf)}
+.tower7-enemy{width:11.4%;pointer-events:none;z-index:1}
+.tower7-enemy svg{position:absolute;top:-9%;filter:drop-shadow(0 .33cqw .12cqw #753f2066)}
+.tower7-enemy b{
+  position:absolute;bottom:-2%;left:50%;translate:-50%;min-width:5.6cqw;line-height:1;
+  font-size:3cqw;color:white;border:.33cqw solid #63282a;border-radius:5cqw;
+  background:linear-gradient(#ff6344,#ce2b34);padding:.11cqw .78cqw .28cqw;text-align:center;text-shadow:0 .2cqw #9e2431;
+  box-shadow:0 .2cqw .16cqw #74351466,inset 0 .16cqw #ffa36c
+}
+.tower7-deck{
+  position:absolute;inset:auto 0 0;height:22%;padding:1.5% 2% 2%;gap:1.6cqw;
+  background:var(--grain),linear-gradient(#ffd27a,#d98735);
+  border-top:.54cqw solid #723818;box-shadow:inset 0 .5cqw #fff1a5
+}
+.tower7-deck button{
+  position:relative;flex:1;height:100%;border:.48cqw solid #703722;border-radius:2.7cqw;
+  background:radial-gradient(ellipse at 28% 25%,#fffdee,#c2ef82);
+  box-shadow:inset 0 .35cqw #fffcea,inset 0 -.55cqw #e6ac4a,0 .55cqw #7a3c15,0 .8cqw .38cqw #59331645
+}
+.tower7-deck [data-tower7-seed="1"]{background:radial-gradient(ellipse at 28% 25%,#fff7ec,#ffa285)}
+.tower7-deck [data-tower7-seed="2"]{background:radial-gradient(ellipse at 28% 25%,#fdf5ff,#cc9aff)}
+.tower7-card span{position:absolute;left:1%;top:0;width:58%;height:96%}
+.tower7-card b,.tower7-card strong{position:absolute;right:3%;border-radius:3cqw;line-height:1.25}
+.tower7-card b{top:6%;font-size:3.6cqw;background:#fff8c3;border:.25cqw solid #cb8642;padding-right:1cqw}
+.tower7-card i{width:4.2cqw;height:4.2cqw}
+.tower7-card strong{bottom:7%;padding:.18cqw .92cqw;background:#fff9cf;box-shadow:0 .2cqw #c4803a;font-size:2.65cqw}
+.tower7-card.tower7-dim{filter:saturate(.4) brightness(.86)}
+.tower7-dim b{color:#b12224}
+.tower7-deck [aria-pressed=true]{box-shadow:inset 0 0 0 .6cqw #ffffc2,0 0 0 .65cqw #fff985,0 0 0 1cqw #f0790c,0 1.2cqw 1cqw #8c441670;translate:0 -.58cqw}
+.tower7-deck .tower7-fire{
+  color:#fffbe2;text-shadow:0 .3cqw #ac4214;
+  background:linear-gradient(#ffd44b,#ffad23 46%,#ff8b0a 48%,#f66b12);
+  box-shadow:inset 0 .6cqw #fff399,inset 0 -.7cqw #ce4809,0 .55cqw #7c3c13,0 .9cqw .38cqw #59331645
+}
+.tower7-fire b,.tower7-fire small{display:block;line-height:1.3}
+.tower7-fire b{font-size:4.35cqw}
+.tower7-fire small{font-size:2.38cqw}
+.tower7 button.tower7-tip{
+  outline:.62cqw solid #107aca;outline-offset:.06cqw;box-shadow:0 0 0 1.07cqw #fff,0 0 2.2cqw 1.2cqw #ffe933;
+  z-index:3;animation:tower7-tip .8s ease-in-out infinite alternate
+}
+.tower7-defeat{
+  position:absolute;inset:0;z-index:2;background:#48281469;display:grid;align-content:center;text-align:center;
+  color:#733b22;font-size:3cqw
+}
+.tower7-defeat>*{width:53%;margin:auto;background:#fff5c9}
+.tower7-defeat b{font-size:4cqw;padding-top:2.2cqw;border-radius:3cqw 3cqw 0 0}
+.tower7-defeat span{padding:1cqw 0 2.5cqw;border-radius:0 0 3cqw 3cqw}
+.tower7-busy{pointer-events:none}
+.tower7-shot{width:3.3%;border:.34cqw solid #fffecc;border-radius:50%;box-shadow:0 0 .9cqw .5cqw #fff873,inset .28cqw .27cqw .16cqw #fff9;z-index:5}
+.tower7-damage{position:absolute;translate:-50% -50%;z-index:6;color:#fffbcb;paint-order:stroke fill;-webkit-text-stroke:.85cqw #9a2030;text-shadow:0 .65cqw #8d2819;font-size:5cqw;font-weight:1000}
+@keyframes tower7-tip{to{filter:brightness(1.24)}}

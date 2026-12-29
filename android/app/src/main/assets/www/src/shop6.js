@@ -67,7 +67,11 @@
       start,
       draw(s){
         return `<div class="sh6-order sh6-paper">${top('小熊的订单')}
-          ${fruit.map((pic,i)=>`<div class="sh6-line ${count(s,i)===goal[i]?'sh6-ok':count(s,i)>goal[i]?'sh6-over':''}">${pic}<b>${fruits[i]}</b><span>${count(s,i)} / ${goal[i]}</span></div>`).join('')}
+          ${fruit.map((pic,i)=>{
+            const now=count(s,i),need=goal[i];
+            const label=now<need?['已有 '+now,'还要 '+(need-now)]:now===need?['已有 '+now,'够了']:['已有 '+now,'多了 '+(now-need)];
+            return `<div class="sh6-line ${now===need?'sh6-ok':now>need?'sh6-over':''}">${pic}<b>${fruits[i]}</b><span>${label.map(t=>'<em>'+t+'</em>').join('')}</span></div>`;
+          }).join('')}
           </div>
           <div class="sh6-sundae">${cup}${s.map((f,k)=>button('take'+k,'取回'+fruits[f],fruit[f],'sh6-fruit',`style="left:${spots[k][0]}%;top:${spots[k][1]}%"`)).join('')}</div>
           <div class="sh6-stock">${fruit.map((f,i)=>button('put'+i,'放一颗'+fruits[i],f+fruits[i])).join('')}</div>`;
@@ -80,7 +84,7 @@
       result(s){return goal.every((n,i)=>count(s,i)===n)&&'三种水果都配好啦，小熊的圣代做好了！';},
       status(s){
         const off=goal.findIndex((n,i)=>count(s,i)>n);
-        return off>=0?fruits[off]+'放多了，点圣代上的水果取回。':'左边是放好的数量，右边是订单要的数量。';
+        return off>=0?fruits[off]+'放多了，点圣代上的水果取回。':'按订单把每种水果加到「够了」；点圣代上的水果可以取回。';
       },
       hint(s){
         const off=goal.findIndex((n,i)=>count(s,i)>n);

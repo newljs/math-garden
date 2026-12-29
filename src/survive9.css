@@ -1,0 +1,65 @@
+/* Weather and resources share one island in both portrait and landscape. */
+.sv9{position:absolute;inset:0;isolation:isolate;overflow:hidden;font-size:3.05cqw;line-height:1.18;font-weight:900;color:#612e18;background:var(--grain),var(--wood);--sv9-sky:#49c9ff;--sv9-horizon:#e4fff5;--sv9-sea:#19cfc8;--sv9-sand:#ffdc86}
+.sv9-day-rain{--sv9-sky:#597cb9;--sv9-horizon:#d1e5f2;--sv9-sea:#35abc6;--sv9-sand:#f4c477}
+.sv9-day-sun{--sv9-sky:#47beff;--sv9-horizon:#fffedb;--sv9-sand:#ffe497}
+.sv9-day-wind{--sv9-sky:#578bff;--sv9-horizon:#cff3fd;--sv9-sea:#1cbed0}
+.sv9-island{position:absolute;inset:0 0 45%;isolation:isolate;overflow:hidden;box-shadow:0 .6cqw #8e481d,0 .92cqw #ffe9a6}
+.sv9-island>*,.sv9-sky:before,.sv9-sky:after{position:absolute;pointer-events:none}
+.sv9-sky,.sv9-air,.sv9-island>svg{inset:0}
+.sv9-sky{background:linear-gradient(var(--sv9-sky),var(--sv9-horizon) 50%)}
+.sv9-sky:before,.sv9-sky:after{content:"";left:38%;top:36%;width:14%;height:7%;border-radius:6cqw;background:#fff;box-shadow:3.8cqw -1.5cqw white,-2cqw -.4cqw #fff,3.3cqw -1.6cqw 0 .8cqw white,-.8cqw -1.1cqw #fff;opacity:.7}
+.sv9-sky:after{left:76%;top:34%;scale:.74}
+.sv9-orb,.sv9-evening{top:24%;left:52%;width:11cqw;height:11cqw;filter:drop-shadow(0 0 1cqw #ffff99)}
+.sv9-evening,.sv9-stars,.sv9-day-rain .sv9-orb{opacity:0}
+.sv9-day-rain .sv9-air{background:repeating-linear-gradient(112deg,#f7ffff80 0 .35cqw,transparent .38cqw 5cqw);mask-image:repeating-linear-gradient(15deg,#fff 0 2cqw,transparent 2cqw 6cqw);animation:sv9-rain 1.2s linear infinite}
+.sv9-day-wind .sv9-air{height:52%;background:radial-gradient(ellipse 4cqw .26cqw at 15% 42%,#fff,transparent),radial-gradient(ellipse 5cqw .3cqw at 60% 27%,#fff,transparent);background-size:30cqw 16cqw;animation:sv9-wind 1.8s linear infinite}
+.sv9-hero{bottom:10%;left:19.5%;width:25%;height:58%;filter:drop-shadow(0 .4cqw .16cqw #af510747);animation:breath 3.2s infinite;transform-origin:bottom}
+.sv9-camp,.sv9-site{left:65%;bottom:8%;width:24%;height:53%;filter:drop-shadow(0 .45cqw .14cqw #ba570852)}
+.sv9-site{opacity:.49;filter:grayscale(.8)}
+.sv9-fire{bottom:7%;left:44%;width:19%;height:41%;filter:drop-shadow(0 0 1.6cqw #ffae17)}
+.sv9-flame{transform-origin:50% 74%;animation:sv9-flame .52s ease-in-out infinite alternate}
+.sv9-night .sv9-sky{background:linear-gradient(#17105f,#6c68ba 50%)}
+.sv9-night .sv9-sky:before,.sv9-night .sv9-sky:after,.sv9-night .sv9-orb,.sv9-night .sv9-air{opacity:0}
+.sv9-night .sv9-stars,.sv9-night .sv9-evening{opacity:1}
+.sv9-night .sv9-island>svg,.sv9-night .sv9-camp,.sv9-night .sv9-site{filter:brightness(.58) hue-rotate(24deg)}
+.sv9-night .sv9-fire{filter:drop-shadow(0 0 1.8cqw #f72) drop-shadow(0 0 3.8cqw #ffdc20)}
+.sv9-night .sv9-hero{rotate:-9deg;translate:0 1cqw}
+.sv9-row,.sv9-supplies,.sv9-tools{position:absolute;left:1.7%;width:96.6%;display:flex;align-items:stretch;gap:1.1cqw}
+.sv9-row{top:2%;height:11.3%;justify-content:space-between}
+.sv9-row>strong,.sv9-forecast,.sv9-store,.sv9-tools button,.sv9-back{border:.48cqw solid #703617;border-radius:2.45cqw;background:linear-gradient(#fffbdb,#ffdf8b);box-shadow:inset 0 .42cqw #fffce9,inset 0 -.5cqw #d88932,0 .52cqw #814220,0 .8cqw .56cqw #56280755}
+.sv9-row>strong,.sv9-forecast,.sv9-store{display:flex;align-items:center;justify-content:center;gap:.4cqw}
+.sv9-row>strong{min-width:23%;font-size:3.08cqw;padding:0 1.16cqw .25cqw}
+.sv9-row>strong i{width:3.7cqw;height:4.4cqw}
+.sv9-forecast{border-radius:5cqw;background:linear-gradient(#814423,#9d592b);box-shadow:0 .4cqw #633316,inset 0 .36cqw #e2a461;padding:0 .7cqw}
+.sv9-forecast button{width:7.6cqw;height:7.6cqw;border-radius:50%;padding:.55cqw;background:#fff6d7;border:.32cqw solid #652d15}
+.sv9-forecast button.sv9-current{background:#ffe15a;box-shadow:0 0 0 .31cqw #fff8bb,0 0 1cqw .4cqw #f98c0e;scale:1.13;z-index:1}
+.sv9-forecast .sv9-past{opacity:.38}
+.sv9-supplies{top:57.7%;height:17%}
+.sv9-store{flex:1;min-width:0;justify-content:space-around;gap:.37cqw;padding:0 .75cqw .25cqw;background:linear-gradient(#fffef2,#ffecac)}
+.sv9-store i{width:7.5cqw;height:8cqw}
+.sv9-store strong,.sv9-store small{display:block;white-space:nowrap;text-align:center}
+.sv9-store b{font:1000 4.4cqw/1.14 Arial}
+.sv9-store small{font-size:2.88cqw;color:#794827}
+.sv9-store em{width:6.2cqw;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:inherit;font-size:2.72cqw;border:.34cqw solid #7d3419;background:linear-gradient(#fc7451,#e34332);color:white;text-shadow:0 .2cqw #af3424}
+.sv9-ok em{border-color:#448528;background:linear-gradient(#b9ec48,#70b541);padding:.52cqw}
+.sv9-short{background:linear-gradient(#fff2d8,#ffce93)}
+.sv9-tools{top:77.6%;height:19.1%}
+.sv9-safe{display:flex;width:100%;align-items:center;justify-content:center;gap:2cqw;border:.46cqw solid #347122;border-radius:2.2cqw;background:linear-gradient(#8ad84c,#33892d);color:white;font-size:4.4cqw;text-shadow:0 .33cqw #2c6923}
+.sv9-safe i{width:8cqw;height:9cqw}
+.sv9-tools button{flex:1;min-width:0;display:grid;place-content:center;grid-template-columns:6.7cqw auto;gap:.1cqw .48cqw;align-items:center;padding-bottom:.45cqw;background:linear-gradient(#fff9ab,#f6c24e);box-shadow:inset 0 .43cqw #fffcd6,inset 0 -.67cqw #bd692b,0 .62cqw #6f351b,0 .91cqw .56cqw #56280744}
+.sv9-tools i{width:6.7cqw;height:7.6cqw;grid-row:1/3}
+.sv9-tools strong{font-size:3.23cqw}
+.sv9-tools span{font-size:3.72cqw;font-weight:1000;line-height:1.1}
+.sv9-tools .sv9-fruit{background:linear-gradient(#ffecc2,#ffa57d)}
+.sv9-tools .sv9-water{background:linear-gradient(#e0fffa,#67d9ff)}
+.sv9-tools .sv9-tent{background:linear-gradient(#eaffb8,#9ee260)}
+.sv9-tools .sv9-moon{color:white;background:linear-gradient(#9684fa,#4933b8);text-shadow:0 .27cqw #37237f;box-shadow:inset 0 .43cqw #daceff,inset 0 -.6cqw #2e2093,0 .62cqw #71351a}
+.sv9-tools :is(.sv9-moon,.sv9-tent) span{font-size:2.7cqw;white-space:nowrap}
+.sv9-tools .sv9-dim{filter:saturate(.52) brightness(.88)}
+.sv9-back{position:absolute;top:38%;left:50%;translate:-50% -50%;font-size:3.5cqw;padding:1.6cqw 2.4cqw 2cqw}
+.sv9 button.tip9{outline:.68cqw solid #fff766;outline-offset:.05cqw;filter:drop-shadow(0 0 .7cqw #ff8a0a) brightness(1.06)}
+.sv9-pop{animation:sv9-pop .33s ease-out}
+@keyframes sv9-pop{50%{scale:1.06;translate:0 -.75cqw}}
+@keyframes sv9-rain{to{background-position:-2cqw 8cqw}}
+@keyframes sv9-wind{to{background-position:30cqw 0}}
+@keyframes sv9-flame{to{scale:.95 1.09;rotate:4deg}}

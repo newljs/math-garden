@@ -75,21 +75,27 @@
     const Q=GardenQuest, levels=Q.route[ch], cleared=Q.completed(record,ch);
     const tag=i=>(ch===9?'奥':ch+1)+'-'+(i+1);
     const sign=(index,body)=>'<button class="isle-stop stop'+index+'" data-action="goto" data-index="'+index+'">'+body+'</button>';
-    const trail='M-42 456 C125 384 126 277 212 277 S340 373 426 291 S439 138 515 138 S620 341 740 312 S781 149 891 117 Q970 81 1100 134';
-    const narrow='M-40 514 C90 473 326 464 289 385 S116 342 123 244 S364 217 327 108 S220 64 246 -60';
+    const five=levels.length===5;
+    const checkpoint=q=>q.field?record.field9.runs[ch]:GardenJourney.isCardStage(q)&&record.deck8.runs[ch];
+    const badge=q=>checkpoint(q)?'续玩':({duel:'卡牌',rpg:'勇者'})[q.kind]||q.category.slice(-2);
+    const trail=five?'M-42 456 C70 425 82 285 140 285 C230 285 230 165 320 165 S410 285 500 285 S590 165 680 165 S770 285 860 285 Q990 285 1060 65':
+      'M-42 456 Q42 305 120 305 C195 305 200 165 272 165 S348 305 424 305 S500 165 576 165 S652 305 728 305 S804 165 880 165 Q960 165 1070 42';
+    const narrow=five?'M-40 514 Q38 410 112 410 C200 410 338 464 338 410 S425 240 338 240 S112 315 112 240 S30 85 112 85 Q198 85 256 -60':
+      'M-40 514 Q40 407 103 407 C187 407 255 431 347 407 S438 250 347 250 S190 279 103 250 S14 92 103 92 S267 115 347 92 Q430 64 470 -25';
     const path=(d,box,cl)=>'<svg class="map-road '+cl+'" viewBox="0 0 '+box+'" preserveAspectRatio="none" aria-hidden="true">'+
       ['edge','sand','dots'].map(k=>'<path class="'+k+'" d="'+d+'"/>').join('')+'</svg>';
-    return `<div class="isle">
+    return `<div class="isle ${five?'five-stops':'six-stops'}">
       ${path(trail,'1000 500','wide')}${path(narrow,'450 500','narrow')}
       ${levels.map((level,i)=>sign(i,`<span class="stop-pad"></span>
-        <span class="stop-figure">${art(i===0?pet:level.actor)}</span>
-        <span class="q6-badge" aria-label="${level.category}">${icon(level.icon)}</span>
+        <span class="stop-figure">${level.field?GardenPassport.figure(level.kind):art(i===0?pet:level.actor)}</span>
+        <span class="q6-badge" aria-label="${level.category}">${icon(level.icon)}${i>=3?'<b>'+badge(level)+'</b>':''}</span>
         <span class="stop-banner"><b>${tag(i)}</b>${level.title}</span>${stars(i)}
         ${i===st?'<i class="pointer"></i>':''}`)).join('')}
-      <button class="q6-secret ${cleared===3?'q6-open':''}" data-action="secret">
-        ${icon(cleared===3?'crown':'lantern')}<span>${cleared===3?(Q.bonus(record,ch)?'秘境 ✓':'隐藏关'):'秘境 '+cleared+'/3'}</span>
+      <button class="q6-secret ${cleared>=3?'q6-open':''}" data-action="secret">
+        ${icon(cleared>=3?'crown':'lantern')}<span>${cleared>=3?(Q.bonus(record,ch)?'秘境 ✓':'隐藏关'):'秘境 '+cleared+'/3'}</span>
       </button>
       <button class="map-bonus" data-action="surprise" aria-label="神秘宝箱">${GardenChests.art('#c65136',false)}<b>?</b></button>
+      <button class="p9-open" data-action="passport9">${icon('passport')}<b>探险护照</b></button>
       <button class="map-friend" data-action="album">${GardenEvolution.art(record,GardenEvolution.leader(record)||'berry')}<b>植物进化</b></button>
       <button class="set-sail" data-action="expedition">
         <i>${GardenAtlas.emblem()}</i><span>${record.expedition?'继续远征':'随机远征'}<small>${record.expedition?'第 '+record.expedition.island+' 岛 · 第 '+(record.expedition.step+1)+' 站':'植物大远征'}</small></span>
@@ -98,9 +104,10 @@
       <button class="chapter-arrow east" data-action="next-grade" aria-label="下一学期">›</button>
     </div>
     <div class="isle-nav timber">
-      <button data-action="arcade">${icon('map')}<span>益智乐园<small>智慧游乐岛 · 6.0</small></span></button>
+      <button data-action="arcade">${icon('map')}<span>益智乐园<small>智慧游乐岛 · 9.0</small></span></button>
       <button data-action="detect"><i>${art('mushroom')}</i>奥数探案</button>
-      <button data-action="resume" class="primary">${icon(classic?'swords':levels[st].icon)}<span>${started?'继续冒险':'开始冒险'}<small>${tag(st)}　${classic?GardenMath.chapters[ch].levels[st]:levels[st].title}</small></span></button>
+      <button data-action="resume" class="primary">${icon(classic?'swords':levels[st].icon)}<span>${started||checkpoint(levels[st])?'继续冒险':'开始冒险'}<small>${tag(st)}　${classic?GardenMath.chapters[ch].levels[st]:levels[st].title}</small></span></button>
+      <button data-action="deck8">${icon('cards')}<span>我的卡组<small>已收集 ${record.deck8.owned.length} / ${GardenCards.cards.length}</small></span></button>
       <button data-action="garden"><i>${art('house')}</i>我的家园</button>
       <button data-action="report">${icon('book')}学习手册</button>
     </div>`;

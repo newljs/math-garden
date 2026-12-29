@@ -1,0 +1,31 @@
+/* 竖屏窄屏（≤600px）：放大触控目标与任务文字，手牌可横向滑动。 */
+@media (max-aspect-ratio:1/1) and (max-width:600px){
+  /* 顶栏：回地图 / 金币 / 总星数 / 音效 / 帮助 ≥44px，数字 ≥13px */
+  header nav{gap:.55rem}
+  .woodbtn,.nav-map{height:7.5rem;font-size:2.25rem}
+  .woodbtn.round{width:7.5rem;padding:1.28rem}
+  #purse,#game[data-view=camp] .nav-map{height:7.5rem;min-height:7.5rem;min-width:7.5rem;font-size:2.25rem;padding:0 1rem;gap:.45rem}
+  #game[data-view=camp] .nav-map i{width:3.3rem;height:3.3rem}
+  /* 任务面板文字 ≥14px；撤销/重来/提示 ≥40px */
+  .q6-task{font-size:2.45rem}
+  .q6-note{font-size:2.38rem}
+  .q6-aid{font-size:2.2rem}
+  .q6-controls button{min-height:7.2rem}
+  /* 卡牌对战：手牌可横向滑动；卡宽 ≥72px、牌名与效果 ≥12px */
+  .du8-hand{grid-template-columns:repeat(5,minmax(76px,1fr));overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .du8-card{scroll-snap-align:center}
+  .du8-card>strong{font-size:3.6cqw}
+  .du8-effect{font-size:3.6cqw}
+  .du8-tight{font-size:3.5cqw}
+  .du8-cost,.du8-order{font-size:3.5cqw}
+  /* 植物塔防：种植位 ≥40px */
+  .tower7-bed{width:13.2%}
+  /* 种子大炮：加减键 ≥40px */
+  .sl7-dial button{width:12cqw;height:12cqw;font-size:6.2cqw}
+  /* 经典守园：算式 ≥40px；多解布阵时「提示 / 重排」并排成一列 */
+  .power{min-height:6.9rem}
+  .tools:has(#strategy:not([hidden])){grid-template-columns:11.8rem 1fr 1fr;grid-template-rows:1fr}
+  .tools:has(#strategy:not([hidden])) .tiny{height:100%;flex-direction:column;gap:.15rem;font-size:2.05rem}
+  .tools:has(#strategy:not([hidden])) .tiny i{height:2.9rem;width:2.9rem}
+  .tools:has(#strategy:not([hidden])) #strategy{grid-row:1;height:100%}
+}

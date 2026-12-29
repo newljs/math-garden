@@ -1,5 +1,8 @@
 .workbuddy/
 android/keystore/
 android/keystore.properties
+.wbapp_*.genie
+share-v7/
+问题.txt
 .DS_Store
 Thumbs.db

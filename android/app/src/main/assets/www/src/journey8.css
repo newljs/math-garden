@@ -1,0 +1,49 @@
+/* The fifth stop shares the winding trail with the established four. */
+.five-stops .isle-stop{width:19rem;height:22rem}
+.five-stops .stop0{left:14%;top:57%}
+.five-stops .stop1{left:32%;top:33%}
+.five-stops .stop2{left:50%;top:57%}
+.five-stops .stop3{left:68%;top:33%}
+.five-stops .stop4{left:86%;top:57%}
+.five-stops .stop-figure{width:13.6rem;height:13.6rem}
+.five-stops .stop-pad{width:17rem;height:6.5rem}
+.five-stops .stop-banner{font-size:2.08rem;white-space:nowrap;padding-right:1.25rem}
+.five-stops .stop4 .stop-pad{background:linear-gradient(#ffe9d5,#ff8255);box-shadow:inset 0 .3rem 0 .36rem #fff2bd,0 .55rem #ce5128,0 1.3rem #ad5e27,0 1.65rem #703415,0 2.2rem .9rem #45280147}
+.five-stops .q6-secret{left:14%;top:14%}
+.five-stops .map-bonus{left:50%;top:14%}
+.five-stops .map-friend{left:32%;top:79%}
+.five-stops .set-sail{left:68%;top:78%}
+.five-stops .q6-badge{right:0}
+.stop4 .q6-badge b{background:linear-gradient(#925bfd,#5c31bd);text-shadow:0 .16rem #4b2679;box-shadow:inset 0 .2rem #e9a9ff}
+.isle-nav{width:112rem}
+.isle-nav [data-action=deck8] i{height:5.8rem;width:5.8rem}
+.isle-nav [data-action=deck8] small{font-size:1.48rem;line-height:1.25;color:#734012}
+.stageList button:nth-child(5){background:linear-gradient(#dcc6fe,#fffced 64%);border-color:#9968db}
+@media(min-aspect-ratio:1/1){
+  .map:has(.stageList button:nth-child(5)){width:115rem}
+}
+@media(max-aspect-ratio:1/1){
+  .five-stops .stop0{left:25%;top:82%}
+  .five-stops .stop1{left:75%;top:82%}
+  .five-stops .stop2{left:75%;top:48%}
+  .five-stops .stop3{left:25%;top:48%}
+  .five-stops .stop4{left:25%;top:17%}
+  .five-stops .map-bonus{left:87%;top:10%}
+  .five-stops .q6-secret{left:60%;top:10%}
+  .five-stops .set-sail{left:73%;top:26%;width:24rem}
+  .five-stops .map-friend{left:50%;top:65%}
+  .five-stops .pointer{left:-4rem;top:6.5rem;rotate:-90deg}
+  .isle-nav{width:63rem}
+  .isle-nav>button{width:8.75rem;font-size:1.96rem;white-space:nowrap}
+  .isle-nav>button.primary{width:18rem; font-size:2.88rem}
+  .isle-nav [data-action=deck8] small{display:none}
+  .isle-nav [data-action=deck8] i{height:6.7rem;width:6.7rem}
+}
+.quest-scene button.guide8{outline:.52rem solid #fff83e;outline-offset:.12rem;filter:drop-shadow(0 0 .55rem #ff8217) brightness(1.09);z-index:6}
+.du8-moving{pointer-events:none}
+.journey8-rewind{position:absolute;top:40%;left:50%;translate:-50% -50%;z-index:6}
+.prize8{margin:1rem auto;display:flex;width:fit-content;align-items:center;gap:1.5rem;padding:.75rem 2.8rem .75rem 1.2rem;border:.35rem solid #a45826;border-radius:2.1rem;background:linear-gradient(145deg,#fffed2,#ffd662);box-shadow:inset 0 .32rem white,0 .4rem #d18434;text-align:left}
+.prize8 i{width:11rem;height:11rem;rotate:-8deg;filter:drop-shadow(0 .3rem .2rem #8b42055e)}
+.prize8 b,.prize8 strong,.prize8 small{display:block;font-size:2.7rem;line-height:1.45}
+.prize8 strong{font-size:2.38rem;color:#a13f13}
+.prize8 small{font-size:1.88rem}

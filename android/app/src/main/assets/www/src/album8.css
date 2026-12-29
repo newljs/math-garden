@@ -1,0 +1,157 @@
+/* The two pages stay visible together on a tablet. On a phone the binding
+   moves to the middle and the reserve sits below the equipped cards. */
+dialog.deck8{
+  width:118rem;
+  background:var(--grain),linear-gradient(#ffde8c,#f8bf5d 65%,#dd8c38);
+  box-shadow:inset 0 .5rem #fff2b8,inset 0 -.75rem #bc6728,0 .65rem #533017,0 2rem 5rem #21140280
+}
+.deck8 #panel{padding:1.7rem 2.1rem 2.5rem}
+.deck8 h2{margin-bottom:1.25rem;text-shadow:0 .25rem #fff6b9}
+.deck8 .dismiss{top:1.55rem;right:2.25rem}
+.al8-total,.al8-title,.al8-info>b,.al8-energy,.al8-source,.al8-effect{
+  display:flex;align-items:center;justify-content:center
+}
+.al8-total{
+  position:absolute;top:2.15rem;left:2.8rem;font-size:2.1rem;gap:.7rem;
+  background:linear-gradient(#739c39,#458132);color:#fffdda;border:.27rem solid #325820;
+  padding:.4rem 1.65rem .5rem .85rem;border-radius:3rem;
+  box-shadow:inset 0 .27rem #b2df6f,0 .22rem #ffd787;text-shadow:0 .17rem #33581c
+}
+.al8-total i{width:3.2rem;height:3.2rem}
+.al8-book{
+  display:grid;grid-template-columns:38fr 1.15rem 61fr;
+  border:.4rem solid #693718;background:#9e542c;border-radius:2.55rem;
+  padding:.4rem .45rem .8rem;box-shadow:inset 0 .3rem #cc8347,0 .38rem #743819;
+  --al8-height:17.5rem
+}
+.al8-playing,.al8-reserve{
+  display:grid;gap:.8rem;min-width:0;padding:1.1rem 1.5rem 1.9rem;
+  border-radius:2rem 1.2rem .95rem 2rem;
+  box-shadow:0 .25rem #cc904a,0 .53rem #ffdc7d,inset 0 .25rem #fffadc
+}
+.al8-playing{
+  grid-template-rows:4rem var(--al8-height) 4rem var(--al8-height);
+  background:linear-gradient(90deg,#fffae8,#fff2c8 88%,#e7b67b)
+}
+.al8-reserve{
+  grid-template-rows:4rem auto;
+  border-radius:1.2rem 2rem 2rem .95rem;
+  background:linear-gradient(90deg,#e2af71,#fff1c6 10%,#fffbeb)
+}
+.al8-spine{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;z-index:1}
+.al8-spine i{
+  width:3.55rem;height:1.25rem;border:.23rem solid #663614;border-radius:2rem;
+  background:linear-gradient(#fff49a,#f5ad28 65%,#af631e);
+  box-shadow:0 .3rem .26rem #6e391984
+}
+.al8-title{gap:.65rem;font-size:2.45rem;color:#64311b;text-shadow:0 .19rem #fff}
+.al8-title i{width:3.4rem;height:3.4rem}
+.al8-title small{font-size:1.82rem;font-weight:700;color:#855128;padding-left:.7rem}
+.al8-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;min-width:0}
+.al8-reserve .al8-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4rem 1.15rem}
+.al8-attack{--tint8:#ff9360;--dark8:#9e350e;--light8:#ffede1}
+.al8-guard{--tint8:#65bafb;--dark8:#165698;--light8:#e8f8ff}
+.al8-heal{--tint8:#99df65;--dark8:#346620;--light8:#edffcb}
+.al8-magic{--tint8:#c699ff;--dark8:#6932a1;--light8:#f9ecff}
+.al8-card{
+  position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto auto;
+  min-height:0;min-width:0;isolation:isolate;padding:.36rem .36rem .53rem;text-align:center;
+  background:linear-gradient(#fff3a7,#ffc03d 58%,#ffdc7f 60%,#ffcc4f);
+  border:.29rem solid #68391d;border-radius:1.55rem;
+  box-shadow:inset 0 .3rem #fff9c7,inset 0 -.23rem #e28c2b,0 .28rem #994d1d,0 .53rem .4rem #6c380c38
+}
+.al8-card:focus-visible{outline-offset:.3rem}
+.al8-scene{
+  display:grid;place-items:center;position:relative;min-height:0;isolation:isolate;
+  border-radius:1.05rem 1.05rem .6rem .6rem;
+  background:radial-gradient(ellipse farthest-side at 50% 56%,#fffde2 15%,transparent 115%),
+    repeating-conic-gradient(from 8deg at 50% 56%,#ffffff38 0 11deg,transparent 11deg 26deg),var(--tint8);
+  border:.16rem solid #b1652d;box-shadow:inset 0 .2rem #ffffff80
+}
+.al8-scene::before,.al8-scene::after{
+  content:"";position:absolute;z-index:-1;background:#fffce4;width:1.25rem;height:1.7rem;
+  clip-path:polygon(50% 0,62% 35%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 35%)
+}
+.al8-scene::before{right:5%;top:7%}
+.al8-scene::after{left:6%;bottom:12%;scale:.78}
+.al8-hero{position:absolute;width:95%;height:91%;bottom:1%;filter:drop-shadow(0 .22rem .13rem #61331555)}
+.al8-move{
+  position:absolute;right:0;bottom:0;width:32%;height:39%;
+  filter:drop-shadow(0 .13rem .09rem #582f1b77) drop-shadow(0 0 .26rem #fffde9)
+}
+.al8-energy{
+  position:absolute;left:-.72rem;top:-.68rem;
+  gap:.05rem;color:#652e13;background:linear-gradient(#fff7b5,#ffbe31);
+  border:.25rem solid #673516;border-radius:2.75rem;box-shadow:inset 0 .28rem #fffde0,0 .17rem #99511c;
+  padding:0 .6rem .1rem .15rem;font:1000 2.08rem/1.2 "Trebuchet MS",Arial,sans-serif
+}
+.al8-energy i{width:2rem;height:2.46rem}
+.al8-card strong{font-size:2rem;line-height:1.52;font-weight:1000;white-space:nowrap;color:#5a2d17;text-shadow:0 .16rem #fff0ba}
+.al8-effect,.al8-source{
+  background:var(--light8);color:var(--dark8);font-size:1.78rem;
+  line-height:1.3;min-height:2.65rem;border-radius:.85rem;white-space:nowrap;box-shadow:inset 0 .17rem #ad5e2130
+}
+.al8-effect.al8-long{white-space:normal;line-height:1.12;padding:.05rem 0}
+.al8-effect.al8-long span{display:inline-block;white-space:nowrap}
+.al8-locked{
+  background:linear-gradient(#fbf4d6,#e4d4bb);
+  border-color:#886951;box-shadow:inset 0 .28rem white,0 .28rem #af8764,0 .5rem .4rem #67432130
+}
+.al8-locked .al8-scene{filter:saturate(.53);border-color:#af8c68}
+.al8-locked .al8-energy{background:#fff7d8;border-color:#866247;font-size:1.85rem;box-shadow:none}
+.al8-source{gap:.42rem;background:#5b5366;color:white;box-shadow:inset 0 .18rem #403b4e;font-size:1.93rem}
+.al8-source i{width:2rem;height:2rem}
+.al8-card[aria-pressed=true],.al8-target{
+  box-shadow:0 0 0 .27rem #fff8af,0 0 0 .58rem #ee6c0a,0 .6rem 1.2rem #8f360a7a;
+  border-color:#ac450e
+}
+.al8-card[aria-pressed=true] .al8-scene{filter:none}
+.al8-card[aria-pressed=true]::after{
+  content:"";position:absolute;top:-.68rem;right:0;
+  background:#ff850d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='m7 16 6 6 12-13' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  width:2.65rem;height:2.65rem;border:.25rem solid #893c12;border-radius:50%;box-shadow:inset 0 .2rem #ffd484
+}
+.al8-target{box-shadow:0 0 0 .25rem #faffbd,0 0 0 .53rem #6bae22,0 .5rem 1.4rem #8dbe15;border-color:#4d8620}
+.al8-info{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2rem;
+  min-height:10.1rem;margin-top:1.6rem;padding:1rem 1.6rem;
+  background:#fff8da;border:.29rem solid #8e461f;border-radius:2rem;
+  box-shadow:inset 0 .4rem white,inset 0 -.35rem #ffe390,0 .28rem #9d521f
+}
+.al8-info>b{gap:.65rem;font-size:2.56rem;line-height:1.4}
+.al8-info>b i{width:4.2rem;height:4.2rem}
+.al8-info small{font-size:1.72rem;background:var(--light8);color:var(--dark8);border:.18rem solid var(--tint8);padding:.2rem .8rem;border-radius:1rem}
+.al8-info>div{font-size:2.05rem;border-left:.22rem solid #e6ba7a;padding-left:2rem}
+.al8-info span{display:block;color:#7d4b1e;font-size:1.9rem;margin-top:.45rem}
+.al8-info button{min-width:17rem}
+@media(min-aspect-ratio:7/4){
+  dialog.deck8{width:min(94vw,150rem)}
+  .al8-card strong{font-size:2.35rem;line-height:1.37}
+  .al8-source,.al8-effect{font-size:2.13rem}
+  .al8-title small,.al8-info span{font-size:2.16rem}
+  .al8-info>div{font-size:2.34rem}
+}
+@media(max-aspect-ratio:1/1){
+  dialog.deck8{width:63rem}
+  .deck8 #panel{padding:2.2rem 1.55rem 2.5rem}
+  .deck8 .dismiss{top:1.8rem}
+  .al8-total{left:2rem;top:2.6rem;font-size:1.9rem;padding-inline:.64rem 1rem;gap:.3rem}
+  .al8-book{grid-template-columns:1fr;grid-template-rows:auto 1.3rem auto;--al8-height:16.4rem}
+  .al8-playing,.al8-reserve{padding:1rem 1.3rem 1.5rem;border-radius:1.7rem;background:linear-gradient(#fff9dc,#fff3c1)}
+  .al8-spine{flex-direction:row}
+  .al8-spine i{rotate:90deg}
+  .al8-playing .al8-card strong{font-size:2.35rem;line-height:1.32}
+  .al8-playing .al8-effect{font-size:2.1rem}
+  .al8-reserve .al8-row{grid-template-rows:15.3rem 15.3rem;column-gap:.95rem}
+  .al8-reserve .al8-effect{font-size:1.55rem;letter-spacing:-.07rem}
+  .al8-reserve .al8-card strong{font-size:2.04rem}
+  .al8-info{grid-template-columns:1fr auto;gap:.48rem .6rem;padding:1.18rem 1.3rem 1.48rem}
+  .al8-info>b{justify-self:start}
+  .al8-info>div{grid-column:1/-1;grid-row:2;border-left:none;padding-left:.45rem;font-size:2.2rem}
+  .al8-info span{font-size:2.1rem}
+  .al8-info button{min-height:5.3rem;font-size:2.2rem;border-radius:1.65rem;padding:.6rem 1.15rem .8rem}
+}
+@media(min-aspect-ratio:1/2) and (max-aspect-ratio:1/1){
+  .al8-book{--al8-height:14.8rem}
+  .al8-reserve .al8-row{grid-template-rows:13.9rem 13.9rem}
+}

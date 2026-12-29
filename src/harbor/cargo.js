@@ -62,7 +62,7 @@
         const total=load(i), ids=weights.map((_,j)=>j).filter(j=>where[j]===i);
         return '<div class="cg-boat cg-side'+i+(total===cap?' cg-full':'')+(i===destination?' cg-goal':'')+'">'+
           '<button type="button" data-boat="'+i+'" aria-label="'+name+'，已装 '+qty(total)+' 斤，载重 '+qty(cap)+' 斤">'+ship(i)+
-          '<span class="cg-label">'+name+' <b>'+qty(total)+'</b> / '+qty(cap)+' 斤</span>'+
+          '<span class="cg-label">'+name+' 已装 <b>'+qty(total)+'</b> / '+qty(cap)+' 斤</span>'+
           '<span class="cg-fill"><span style="width:'+(100*total/cap)+'%"></span></span></button>'+
           '<div class="cg-onboard">'+[0,1,2].map(k=>ids[k]!==undefined?basketButton(ids[k]):'<span class="cg-blank">+</span>').join('')+'</div></div>';
       }).join('')+'<div class="cg-dock">'+weights.map((_,j)=>where[j]===-1?basketButton(j):'<span class="cg-stamp">✓</span>').join('')+'</div>';

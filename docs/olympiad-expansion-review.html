@@ -1,0 +1,447 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奥数探案拓展 · 改前改后对照</title><style>
+:root{--ink:#4a2c17;--soft:#7a5433;--paper:#fff8de;--cream:#fff6e2;--line:#e3b76b;--green:#5f9a2f;--greenbg:#e5f4cf;--coral:#ef6a52;--yellow:#ffd166;--blue:#3f8fb8;--card:#fffdf6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 70px}
+header.top{background:linear-gradient(135deg,#fff9e8,#ffe9b8);border:2px solid var(--line);border-radius:22px;padding:26px 28px;margin-bottom:22px}
+header.top h1{margin:0 0 8px;font-size:30px;letter-spacing:.5px}
+header.top p{margin:4px 0;color:var(--soft)}
+.badge{display:inline-block;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:2px 12px;font-size:13px;color:var(--soft);margin-right:6px}
+h2.sec{font-size:22px;margin:34px 0 6px;padding-left:12px;border-left:7px solid var(--coral);line-height:1.3}
+h2.sec small{font-size:13px;font-weight:400;color:var(--soft);margin-left:8px}
+h3.sub{font-size:18px;margin:24px 0 8px;color:#3f6b22}
+.lead{color:var(--soft);margin:6px 0 14px}
+.overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 8px}
+.ovcard{background:var(--card);border:1.8px solid var(--line);border-radius:16px;padding:14px 16px}
+.ovcard b{display:block;font-size:16px;margin-bottom:4px}
+.ovcard p{margin:0;font-size:14px;color:var(--soft)}
+.note{background:#fff;border:1.5px dashed var(--line);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--soft);margin:12px 0}
+.panel{background:var(--card);border:1.8px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0}
+.poolrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0}
+.poolrow>span:first-child{font-weight:700;min-width:78px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip2{background:#fff;border:1.4px solid #d9b06c;border-radius:999px;padding:2px 10px;font-size:13px}
+.chip2.old{background:#fff4e2}
+.chip2.new{background:var(--greenbg);border-color:#8fbf5a;color:#355f14;font-weight:600}
+.typeblock{margin:20px 0 8px;border-top:1.5px solid #eed6a6;padding-top:14px}
+.typeblock:first-of-type{border-top:0}
+.typehead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.typehead .no{width:26px;height:26px;border-radius:50%;background:var(--coral);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.typehead b{font-size:19px}
+.typehead .pill{font-size:12px;background:var(--yellow);border-radius:999px;padding:1px 9px;color:#6b4a06}
+.typeblock .spec{font-size:14px;color:var(--soft);margin:4px 0 10px}
+.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 18px}
+.pane-title{font-size:13px;font-weight:700;color:var(--soft);margin:0 0 5px;display:flex;align-items:center;gap:6px}
+.pane-title.after{color:#3f6b22}
+.pane-title:before{content:"";width:9px;height:9px;border-radius:50%;background:#c9a26a;display:inline-block}
+.pane-title.after:before{background:var(--green)}
+.qcard{background:#fffdf4;border:2px solid #d9a95f;border-radius:16px;padding:12px 13px 11px;box-shadow:0 3px 0 #e7c88f;display:flex;flex-direction:column;min-width:0}
+.qcard.slim{padding:10px 11px 9px}
+.qhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.qhead b{color:#42722e;font-size:13px}
+.qhead .chip{font-size:11px;background:#ffe29a;border-radius:6px;padding:0 6px;color:#8a5a12;font-weight:700}
+.qhead .tag{margin-left:auto;font-size:11px;color:#a1652e;background:#fff3d7;border-radius:6px;padding:0 6px}
+.qprompt{margin:0;font-size:15px;line-height:1.55;font-weight:600}
+.qcard .q-figure{margin:8px auto 2px;padding:6px 8px;border-radius:12px;background:var(--paper);border:1.6px solid var(--line);width:100%;display:flex;flex-direction:column;align-items:center}
+.qcard .q-figure svg{display:block;width:100%;height:auto;max-height:190px}
+.qcard .q-figure figcaption{font-size:12px;color:#7a4a23;text-align:center;font-weight:600;line-height:1.4}
+.q-steps{list-style:none;margin:8px 0 2px;padding:9px 10px;border-radius:12px;background:#fff7e3;border:1.4px dashed #d9b06c;counter-reset:step}
+.q-steps li{counter-increment:step;display:flex;gap:7px;font-size:13.5px;line-height:1.5;padding:2px 0}
+.q-steps li:before{content:counter(step);flex:0 0 20px;height:20px;border-radius:50%;background:var(--yellow);color:#6b4708;font-weight:700;font-size:12px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.ans{display:flex;align-items:center;gap:5px;border:1.3px solid #d9b06c;border-radius:10px;padding:3px 6px;font-size:13px;background:#fffdf6;min-width:0}
+.ans b{flex:0 0 18px;height:18px;border-radius:50%;background:#ffe29a;color:#8a5a12;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+.ans span{overflow-wrap:anywhere}
+.ans em{margin-left:auto;font-style:normal;font-size:11px;background:#fff;border-radius:5px;padding:0 4px;white-space:nowrap}
+.ans.correct{background:var(--greenbg);border-color:#8fbf5a;color:#2f5610;font-weight:700}
+.ans.correct b{background:#6ca934;color:#fff}
+.qmeta{margin-top:8px;font-size:12.5px;color:var(--soft);line-height:1.5}
+.qmeta p{margin:2px 0}
+.qmeta .expl{color:#35521f;background:#eef8dd;border-radius:8px;padding:4px 7px}
+.lbl{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:0 5px;margin-right:5px;background:#ffd98a;color:#70490a}
+.lbl.hint{background:#ffe9c2}
+.mockrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mock{background:#fffdf6;border:2px solid var(--line);border-radius:16px;padding:14px}
+.mock h4{margin:0 0 8px;font-size:14px;color:var(--soft)}
+.mock .title{font-weight:700;font-size:15px;margin-bottom:4px}
+.mock .sub{font-size:12px;color:var(--soft);margin-bottom:8px}
+.mock .btnrow{display:flex;gap:6px;margin:6px 0}
+.mock .btn{border:1.4px solid #c88842;border-radius:10px;padding:4px 8px;font-size:12.5px;background:#fffdf1}
+.mock .btn.alt{background:#fff}
+.mock .btn.new{border-color:#6ca934;background:var(--greenbg);font-weight:700;color:#2f5610}
+.mock .case{border:1.4px dashed #d9b06c;border-radius:10px;padding:5px 8px;font-size:12px;margin:4px 0;background:#fff}
+.mock .case small{color:var(--soft)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;margin:8px 0}
+.flow .stepbox{background:#fff;border:1.4px solid var(--line);border-radius:10px;padding:5px 10px}
+.flow .arrow{color:var(--coral);font-weight:700}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fffdf6;border-radius:12px;overflow:hidden}
+table.tbl th,table.tbl td{border:1px solid #e7cf9f;padding:6px 9px;text-align:left;vertical-align:top}
+table.tbl th{background:#ffe9b8;font-size:13px}
+code{background:#f3e6c8;border-radius:4px;padding:0 4px;font-size:12.5px;font-family:Consolas,monospace}
+.ok{color:#3f6b22;font-weight:700}
+.warn{color:#a24d1f}
+footer{margin-top:34px;padding-top:12px;border-top:1.5px solid #e7cf9f;font-size:13px;color:var(--soft)}
+@media(max-width:900px){.triple,.quad,.pair,.mockrow,.overview{grid-template-columns:1fr}}
+@media print{body{background:#fff}.qcard{break-inside:avoid}}
+</style></head><body><div class="wrap">
+<header class="top">
+  <h1>奥数探案拓展 · 改前改后对照</h1>
+  <p><span class="badge">已确认</span><span class="badge">src/ 已按本稿落地</span><span class="badge">2026-12-29</span></p>
+  <p>按确认的三处改动出样本：① 高阶动态池 5 → 10 类　② 新增「错步诊断」题　③ 给钟面角度、竖式谜、植树问题补题图。</p>
+  <p>下面所有“改后”样题都由原型代码真实生成，并已用独立求解器逐题复核；题图全部由现有 <code>renderFigure()</code> 渲染，不新增图片素材。</p>
+</header>
+
+<h2 class="sec">改动总览<small>一眼看清改什么、不改什么</small></h2>
+<div class="overview">
+  <div class="ovcard"><b>① 高阶动态池 5 → 10 类</b><p>新增：奇偶分析、行程变式、阴影面积、质数约数、利润折扣。动态题型 57 → 62；“高阶 6 题”不再必然重复。</p></div>
+  <div class="ovcard"><b>② 新增「错步诊断」题</b><p>3 步解法卡 + “从第几步开始出错？／没有错误”。奥数探案弹窗新增「错步复核 · 6 题」，不占三档池子。</p></div>
+  <div class="ovcard"><b>③ 三类题补题图</b><p>钟面角度、竖式谜、植树问题（全部 11 种变体）加 <code>figure</code> 题图；题干、选项、解析一字不改。</p></div>
+</div>
+<div class="note"><b>以下保持不变：</b>初阶 14 类、中阶 10 类；<code>GARDEN_RIDDLES.olympiad</code> 的 18 道固定案卷题；主线、玩法、存档结构与难度升降规则。新增题型的作答、提示、错题回顾、同类再练、双人接力都沿用现有流程。</div>
+
+<h2 class="sec">一、高阶动态池：5 类 → 10 类<small>改动位置：<code>src/generator.js</code> 的 <code>levels[9][2]</code> 与 <code>forms</code></small></h2>
+<div class="panel">
+  <div class="poolrow"><span>改前 · 高阶池</span><div class="chips"><span class="chip2">消长平衡</span><span class="chip2">容斥计数</span><span class="chip2">工程进度</span><span class="chip2">分数倒推</span><span class="chip2">浓度配比</span></div></div>
+  <div class="poolrow"><span>改后 · 高阶池</span><div class="chips"><span class="chip2">消长平衡</span><span class="chip2">容斥计数</span><span class="chip2">工程进度</span><span class="chip2">分数倒推</span><span class="chip2">浓度配比</span><span class="chip2 new">奇偶分析</span><span class="chip2 new">行程变式</span><span class="chip2 new">阴影面积</span><span class="chip2 new">质数约数</span><span class="chip2 new">利润折扣</span></div></div>
+  <p style="margin:8px 0 0;font-size:13.5px;color:var(--soft)">说明：奥数高阶的 6 道题由该池按种子轮换，原来 5 类必有一类重复；补到 10 类后 6 题可做到完全不重样，且覆盖奇偶、行程、几何、数论、经济五个方向。</p>
+</div><div class="typeblock">
+  <div class="typehead"><span class="no">1</span><b>奇偶分析</b><span class="pill">新增 · 高阶池</span></div>
+  <p class="spec">d=0 开关灯（开始全亮，求最后亮几盏）｜d=1 翻杯子（最少翻几次）｜d=2 开关灯（开始全灭，灯数更大）</p>
+  <div class="triple"><article class="qcard">
+    <div class="qhead"><span class="chip">d=0</span><b>奇偶分析</b><span class="tag">难度 0</span></div>
+    <p class="qprompt">有 10 盏灯，编号 1～10，开始全亮。依次拨动编号为 1 的倍数、2 的倍数……10 的倍数各一次。最后亮着几盏？</p>
+    
+    <div class="answers"><div class="ans"><b>A</b><span>6 盏</span></div><div class="ans"><b>B</b><span>3 盏</span></div><div class="ans"><b>C</b><span>9 盏</span></div><div class="ans correct"><b>D</b><span>7 盏</span><em>答案</em></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>第几号灯会被拨动几次？想一想，哪些数的约数个数是奇数？</p><p class="expl"><span class="lbl">解析</span>第 k 号灯被拨动它的约数个数次。只有平方数 1、4、9 的约数有奇数个，这 3 盏变灭，亮着 7 盏。</p></div>
+  </article><article class="qcard">
+    <div class="qhead"><span class="chip">d=1</span><b>奇偶分析</b><span class="tag">难度 1</span></div>
+    <p class="qprompt">桌上 8 只杯子，杯口全朝上。每次同时翻动 2 只，最少翻几次能让杯口全部朝下？</p>
+    
+    <div class="answers"><div class="ans"><b>A</b><span>3 次</span></div><div class="ans"><b>B</b><span>6 次</span></div><div class="ans correct"><b>C</b><span>4 次</span><em>答案</em></div><div class="ans"><b>D</b><span>5 次</span></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>每只杯子要被翻奇数次。翻的次数少时，每只杯最多能分到几次？</p><p class="expl"><span class="lbl">解析</span>每只杯要翻奇数次。翻 3 次共 6 只次，不够 8 只杯各翻一次；翻 4 次共 8 只次正好分完。</p></div>
+  </article><article class="qcard">
+    <div class="qhead"><span class="chip">d=2</span><b>奇偶分析</b><span class="tag">难度 2</span></div>
+    <p class="qprompt">有 19 盏灯，编号 1～19，开始全灭。依次拨动编号为 1 的倍数、2 的倍数……19 的倍数各一次。最后亮着几盏？</p>
+    
+    <div class="answers"><div class="ans correct"><b>A</b><span>4 盏</span><em>答案</em></div><div class="ans"><b>B</b><span>3 盏</span></div><div class="ans"><b>C</b><span>9 盏</span></div><div class="ans"><b>D</b><span>5 盏</span></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>每盏灯被拨动的次数等于它编号的约数个数。哪些数有奇数个约数？</p><p class="expl"><span class="lbl">解析</span>第 k 号灯被拨动它的约数个数次。约数个数为奇数的只有平方数 1、4、9、16，所以亮着 4 盏。</p></div>
+  </article></div>
+</div><div class="typeblock">
+  <div class="typehead"><span class="no">2</span><b>行程变式</b><span class="pill">新增 · 高阶池</span></div>
+  <p class="spec">d=0 火车过桥｜d=1 流水行船｜d=2 环形跑道同向追及 / 反向相遇</p>
+  <div class="triple"><article class="qcard">
+    <div class="qhead"><span class="chip">d=0</span><b>火车过桥</b><span class="tag">难度 0</span></div>
+    <p class="qprompt">一列长 100 米的火车以每秒 20 米的速度通过一座长 340 米的大桥。从车头上桥到车尾离桥要几秒？</p>
+    
+    <div class="answers"><div class="ans"><b>A</b><span>23 秒</span></div><div class="ans"><b>B</b><span>5 秒</span></div><div class="ans"><b>C</b><span>12 秒</span></div><div class="ans correct"><b>D</b><span>22 秒</span><em>答案</em></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>车头上桥到车尾离桥，火车走的路程只是桥长吗？还差什么？</p><p class="expl"><span class="lbl">解析</span>火车完全过桥要走 车长 + 桥长 = 100 + 340 = 440 米，用时 22 秒。</p></div>
+  </article><article class="qcard">
+    <div class="qhead"><span class="chip">d=1</span><b>流水行船</b><span class="tag">难度 1</span></div>
+    <p class="qprompt">一只小船在静水中每小时行 22 千米，水流每小时 2 千米。它逆水航行 140 千米，需要几小时？</p>
+    
+    <div class="answers"><div class="ans"><b>A</b><span>6 小时</span></div><div class="ans"><b>B</b><span>8 小时</span></div><div class="ans"><b>C</b><span>9 小时</span></div><div class="ans correct"><b>D</b><span>7 小时</span><em>答案</em></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>逆水时，船的速度 = 静水速度 减去水流速度。</p><p class="expl"><span class="lbl">解析</span>逆水速度 = 22 − 2 = 20 千米/时，140 ÷ 20 = 7 小时。</p></div>
+  </article><article class="qcard">
+    <div class="qhead"><span class="chip">d=2</span><b>环形跑道</b><span class="tag">难度 2</span></div>
+    <p class="qprompt">环形跑道一圈 160 米。兔每秒跑 6 米，鹿每秒跑 4 米，它们从同一点同时同向出发，兔第一次追上鹿要几秒？</p>
+    
+    <div class="answers"><div class="ans"><b>A</b><span>26.67 秒</span></div><div class="ans"><b>B</b><span>81 秒</span></div><div class="ans"><b>C</b><span>16 秒</span></div><div class="ans correct"><b>D</b><span>80 秒</span><em>答案</em></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>第一次追上时，快者比慢者多跑了整整几圈？</p><p class="expl"><span class="lbl">解析</span>同向时兔每秒追近 6 − 4 = 2 米，追上一圈要 160 ÷ 2 = 80 秒。</p></div>
+  </article></div>
+</div><div class="typeblock">
+  <div class="typehead"><span class="no">3</span><b>阴影面积</b><span class="pill">新增 · 高阶池</span></div>
+  <p class="spec">d=0 长方形剪去一个直角三角形｜d=1 长方形剪去两个空白三角形｜d=2 直角梯形中的阴影三角形（均带题图）</p>
+  <div class="triple"><article class="qcard">
+    <div class="qhead"><span class="chip">d=0</span><b>阴影面积</b><span class="tag">难度 0</span></div>
+    <p class="qprompt">一张长 12 厘米、宽 9 厘米的长方形纸，剪去一个直角边分别是 6 厘米、2 厘米的直角三角形（如图）。剩下阴影部分的面积是多少平方厘米？</p>
+    <figure class="q-figure"><svg viewBox="0 0 380 220" role="img" aria-label="长 12 厘米、宽 9 厘米的长方形，右上角剪去直角边为 6、2 厘米的三角形" focusable="false"><rect x="50" y="50" width="186.67" height="140" fill="#ffd166" stroke="#6a3a1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="236.67,50 143.33,50 236.67,81.11" fill="#fff8de" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="190" y="42" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">6 厘米</text><text x="244.67" y="69.56" font-size="12" text-anchor="start" fill="#5b3015" stroke="none">2 厘米</text></svg><figcaption>黄色是剩下的阴影部分</figcaption></figure>
+    <div class="answers"><div class="ans"><b>A</b><span>6 平方厘米</span></div><div class="ans"><b>B</b><span>96 平方厘米</span></div><div class="ans"><b>C</b><span>100 平方厘米</span></div><div class="ans correct"><b>D</b><span>102 平方厘米</span><em>答案</em></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>先算长方形面积，再算剪去的直角三角形面积；三角形要除以 2。</p><p class="expl"><span class="lbl">解析</span>长方形 12×9=108，剪去的三角形 6×2÷2=6，剩下 108 − 6 = 102 平方厘米。</p></div>
+  </article><article class="qcard">
+    <div class="qhead"><span class="chip">d=1</span><b>阴影面积</b><span class="tag">难度 1</span></div>
+    <p class="qprompt">长方形长 13 厘米、宽 7 厘米。剪去左上角直角边为 4、2 厘米和右下角直角边为 5、2 厘米的两个三角形（如图），阴影面积是多少平方厘米？</p>
+    <figure class="q-figure"><svg viewBox="0 0 380 220" role="img" aria-label="长 13 厘米、宽 7 厘米的长方形，左上角和右下角各剪去一个直角三角形，直角边已在图中标出" focusable="false"><rect x="56" y="65.54" width="220" height="118.46" fill="#ffd166" stroke="#6a3a1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="56,65.54 123.69,65.54 56,99.38" fill="#fff8de" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><polygon points="276,184 191.38,184 276,150.15" fill="#fff8de" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="89.85" y="59.54" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">4</text><text x="46" y="86.46" font-size="12" text-anchor="end" fill="#5b3015" stroke="none">2</text><text x="233.69" y="200" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">5</text><text x="284" y="171.08" font-size="12" text-anchor="start" fill="#5b3015" stroke="none">2</text></svg><figcaption>图中数字是两个空白三角形的直角边长（厘米）</figcaption></figure>
+    <div class="answers"><div class="ans"><b>A</b><span>80 平方厘米</span></div><div class="ans"><b>B</b><span>73 平方厘米</span></div><div class="ans correct"><b>C</b><span>82 平方厘米</span><em>答案</em></div><div class="ans"><b>D</b><span>9 平方厘米</span></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>阴影面积 = 长方形面积 − 两个空白直角三角形的面积。</p><p class="expl"><span class="lbl">解析</span>长方形 13×7=91；两个空白三角形 4×2÷2=4，5×2÷2=5；阴影 82 平方厘米。</p></div>
+  </article><article class="qcard">
+    <div class="qhead"><span class="chip">d=2</span><b>阴影面积</b><span class="tag">难度 2</span></div>
+    <p class="qprompt">一个直角梯形的上底是 5 厘米，下底是 9 厘米，高是 6 厘米。连接上底右端和下底左端的线段，阴影三角形的面积是多少？</p>
+    <figure class="q-figure"><svg viewBox="0 0 380 225" role="img" aria-label="上底 5 厘米、下底 9 厘米、高 6 厘米的直角梯形，连接上底右端与下底左端，下方为阴影三角形" focusable="false"><polygon points="60,188 255,188 168.33,58 60,58" fill="#fff8de" stroke="#6a3a1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="60,188 255,188 168.33,58" fill="#ffd166" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="114.17" y="49" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">上底 5 厘米</text><text x="157.5" y="208" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">下底 9 厘米</text><text x="50" y="127" font-size="12" text-anchor="end" fill="#5b3015" stroke="none">高 6 厘米</text></svg><figcaption>黄色是阴影三角形</figcaption></figure>
+    <div class="answers"><div class="ans"><b>A</b><span>42 平方厘米</span></div><div class="ans"><b>B</b><span>29 平方厘米</span></div><div class="ans correct"><b>C</b><span>27 平方厘米</span><em>答案</em></div><div class="ans"><b>D</b><span>15 平方厘米</span></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>阴影三角形的底是梯形的哪条边？它对应的高又在哪里？</p><p class="expl"><span class="lbl">解析</span>阴影三角形的底是梯形下底 9 厘米，高就是梯形的高 6 厘米，面积 9×6÷2=27 平方厘米。</p></div>
+  </article></div>
+</div><div class="typeblock">
+  <div class="typehead"><span class="no">4</span><b>质数约数</b><span class="pill">新增 · 高阶池</span></div>
+  <p class="spec">d=0 最大公因数 / 最小公倍数应用｜d=1 分解质因数求约数个数｜d=2 阶乘末尾 0 的个数</p>
+  <div class="triple"><article class="qcard">
+    <div class="qhead"><span class="chip">d=0</span><b>质数约数</b><span class="tag">难度 0</span></div>
+    <p class="qprompt">1 路车每 10 分钟发一辆，2 路车每 15 分钟发一辆。两路车同时发车后，至少再过多少分钟又同时发车？</p>
+    
+    <div class="answers"><div class="ans"><b>A</b><span>20 分钟</span></div><div class="ans"><b>B</b><span>150 分钟</span></div><div class="ans"><b>C</b><span>15 分钟</span></div><div class="ans correct"><b>D</b><span>30 分钟</span><em>答案</em></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>再次同时发车的时间，必须既是发车间隔的倍数，也是另一个间隔的倍数。</p><p class="expl"><span class="lbl">解析</span>10 和 15 的最小公倍数是 30，所以至少再过 30 分钟又同时发车。</p></div>
+  </article><article class="qcard">
+    <div class="qhead"><span class="chip">d=1</span><b>质数约数</b><span class="tag">难度 1</span></div>
+    <p class="qprompt">把 100 分解质因数：100 = 2×2×5×5。100 一共有多少个约数？</p>
+    
+    <div class="answers"><div class="ans"><b>A</b><span>8 个</span></div><div class="ans"><b>B</b><span>10 个</span></div><div class="ans"><b>C</b><span>7 个</span></div><div class="ans correct"><b>D</b><span>9 个</span><em>答案</em></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>每个约数是从每个质因数里选几个相乘得到的，包括一个也不选。</p><p class="expl"><span class="lbl">解析</span>100 的约数由 2、5 相乘得到：2 可选 0～2 个，5 可选 0～2 个，共 3×3=9 个。</p></div>
+  </article><article class="qcard">
+    <div class="qhead"><span class="chip">d=2</span><b>质数约数</b><span class="tag">难度 2</span></div>
+    <p class="qprompt">1×2×3×…×20 的积的末尾一共有几个 0？</p>
+    
+    <div class="answers"><div class="ans correct"><b>A</b><span>4 个</span><em>答案</em></div><div class="ans"><b>B</b><span>2 个</span></div><div class="ans"><b>C</b><span>5 个</span></div><div class="ans"><b>D</b><span>3 个</span></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>末尾的 0 来自一对 2 和 5 相乘。因数 2 很多，数一数有几个因数 5。</p><p class="expl"><span class="lbl">解析</span>1～20 中 5 的倍数有 4 个，每个提供 1 个因数 5，共 4 个，末尾有 4 个 0。</p></div>
+  </article></div>
+</div><div class="typeblock">
+  <div class="typehead"><span class="no">5</span><b>利润折扣</b><span class="pill">新增 · 高阶池</span></div>
+  <p class="spec">d=0 已知原价求折后价｜d=1 已知折后价求原价｜d=2 加价、打折、利润反推进价</p>
+  <div class="triple"><article class="qcard">
+    <div class="qhead"><span class="chip">d=0</span><b>利润折扣</b><span class="tag">难度 0</span></div>
+    <p class="qprompt">一件商品原价 170 元，商场打八折出售。现价是多少元？</p>
+    
+    <div class="answers"><div class="ans"><b>A</b><span>146 元</span></div><div class="ans"><b>B</b><span>150 元</span></div><div class="ans correct"><b>C</b><span>136 元</span><em>答案</em></div><div class="ans"><b>D</b><span>126 元</span></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>打八折就是按原价的 80% 出售，用原价乘这个百分数。</p><p class="expl"><span class="lbl">解析</span>170 × 80% = 136 元，打八折就是按原价的 80% 卖。</p></div>
+  </article><article class="qcard">
+    <div class="qhead"><span class="chip">d=1</span><b>利润折扣</b><span class="tag">难度 1</span></div>
+    <p class="qprompt">一本书打六折后卖 228 元。这本书的原价是多少元？</p>
+    
+    <div class="answers"><div class="ans"><b>A</b><span>248 元</span></div><div class="ans"><b>B</b><span>228 元</span></div><div class="ans"><b>C</b><span>400 元</span></div><div class="ans correct"><b>D</b><span>380 元</span><em>答案</em></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>打六折后卖的是原价的 60%，已知一个数的百分之几是多少，求原价用什么方法？</p><p class="expl"><span class="lbl">解析</span>打六折就是原价的 60%。原价 = 228 ÷ 60% = 380 元。</p></div>
+  </article><article class="qcard">
+    <div class="qhead"><span class="chip">d=2</span><b>利润折扣</b><span class="tag">难度 2</span></div>
+    <p class="qprompt">一件商品按进价加价 30% 标价，再打九折出售，结果赚了 17 元。这件商品的进价是多少元？</p>
+    
+    <div class="answers"><div class="ans correct"><b>A</b><span>100 元</span><em>答案</em></div><div class="ans"><b>B</b><span>34 元</span></div><div class="ans"><b>C</b><span>300 元</span></div><div class="ans"><b>D</b><span>130 元</span></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>把进价看作 1，先算出标价是进价的几倍，再算打折后卖价是进价的百分之几。</p><p class="expl"><span class="lbl">解析</span>把进价看作 1：标价 1.3，打九折后卖 1.3×0.9=1.17，赚 17%。17÷17%=100 元。</p></div>
+  </article></div>
+</div>
+<h2 class="sec">二、新增「错步诊断」题<small>新题型：<code>错步诊断</code>；入口：奥数探案弹窗「错步复核 · 6 题」</small></h2>
+<div class="mockrow">
+  <div class="mock">
+    <h4>改前 · 奥数探案弹窗</h4>
+    <div class="title">◆ 奥数探案</div>
+    <div class="sub">四上 · 当前难度为进阶</div>
+    <div class="btnrow"><span class="btn">天天新题</span><span class="btn alt">双人接力</span></div>
+    <div class="case">初阶　找规律、排顺序　<small>6 题 ›</small></div>
+    <div class="case">中阶　推理、枚举与巧算　<small>6 题 ›</small></div>
+    <div class="case">高阶 · 推荐　分类讨论与策略　<small>6 题 ›</small></div>
+    <div class="btnrow"><span class="btn alt">四年级思维题</span></div>
+    <p style="font-size:12px;color:var(--soft);margin:6px 0 0">三份案卷是 18 道固定题，重玩不换题；动态题只能从天天新题/接力进入。</p>
+  </div>
+  <div class="mock">
+    <h4>改后 · 新增一个独立入口</h4>
+    <div class="title">◆ 奥数探案</div>
+    <div class="sub">四上 · 当前难度为进阶</div>
+    <div class="btnrow"><span class="btn">天天新题</span><span class="btn alt">双人接力</span></div>
+    <div class="case">初阶　找规律、排顺序　<small>6 题 ›</small></div>
+    <div class="case">中阶　推理、枚举与巧算　<small>6 题 ›</small></div>
+    <div class="case">高阶 · 推荐　分类讨论与策略　<small>6 题 ›</small></div>
+    <div class="btnrow"><span class="btn new">错步复核 · 6 题</span><span class="btn alt">四年级思维题</span></div>
+    <p style="font-size:12px;color:var(--soft);margin:6px 0 0">进入后连续 6 道动态诊断题（植树、鸡兔同笼、盈亏比较、浓度配比按难度出现），答错进错题回顾，同类再练仍出诊断题。</p>
+  </div>
+</div>
+<div class="flow">
+  <span class="stepbox">题干：场景 + “小助手的解法如下，从第几步开始出错？”</span><span class="arrow">→</span>
+  <span class="stepbox">题卡下方三步解法（新字段 <code>steps</code>）</span><span class="arrow">→</span>
+  <span class="stepbox">四选一：第 1 步 / 第 2 步 / 第 3 步 / 没有错误</span><span class="arrow">→</span>
+  <span class="stepbox">解析给出正确算法与错因</span>
+</div>
+<div class="note" style="margin-top:4px">规则：仍是四选一，作答、线索、首次独立答对、+2 金币与现有练习完全一致；<b>“没有错误”是真实选项</b>（约四分之一到三分之一题目三步全对），不能靠“第 1 步必错”蒙。<code>progress.js</code> 的题目指纹把 <code>steps</code> 纳入去重。计分记录为 <code>9-错步诊断</code> 一个技能项。</div>
+<div class="quad"><article class="qcard">
+    <div class="qhead"><b>错步诊断 · 植树问题</b></div>
+    <p class="qprompt">小路长 28 米，两侧每隔 4 米栽一棵树，两端都栽，共栽几棵？小助手的解法如下，从第几步开始出错？</p>
+    <ol class="q-steps"><li>间隔数：28 ÷ 4 = 7（个）</li><li>每侧棵数：和间隔数一样多，7（棵）</li><li>两侧共栽：7 × 2 = 14（棵）</li></ol>
+    <div class="answers"><div class="ans"><b>A</b><span>第 3 步</span></div><div class="ans"><b>B</b><span>没有错误</span></div><div class="ans correct"><b>C</b><span>第 2 步</span><em>答案</em></div><div class="ans"><b>D</b><span>第 1 步</span></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>先想一侧栽几棵：间隔数加 1；再想路有几侧。</p><p class="expl"><span class="lbl">解析</span>两端都栽，每侧应比间隔数多 1：7+1=8 棵。第 2 步漏了加 1，两侧应 16 棵。</p></div>
+  </article><article class="qcard">
+    <div class="qhead"><b>错步诊断 · 鸡兔同笼</b></div>
+    <p class="qprompt">笼里鸡和兔共 10 只，一共 28 条腿，兔有几只？小助手的解法如下，从第几步开始出错？</p>
+    <ol class="q-steps"><li>假设全是鸡：10 × 2 = 20（条腿）</li><li>比实际少：28 − 20 = 8（条腿）</li><li>每只兔有 4 条腿，兔：8 ÷ 4 = 2（只）</li></ol>
+    <div class="answers"><div class="ans"><b>A</b><span>没有错误</span></div><div class="ans correct"><b>B</b><span>第 3 步</span><em>答案</em></div><div class="ans"><b>C</b><span>第 2 步</span></div><div class="ans"><b>D</b><span>第 1 步</span></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>假设全是鸡后，少的腿是谁多出来的？每只兔多几条？</p><p class="expl"><span class="lbl">解析</span>兔比鸡多 2 条腿，不是 4 条。10 只里有 4 只兔。第 3 步该用 8 ÷ 2 = 4 只。</p></div>
+  </article><article class="qcard">
+    <div class="qhead"><b>错步诊断 · 盈亏比较</b></div>
+    <p class="qprompt">往袋里装种子，每袋 5 粒多 1 粒，每袋 7 粒缺 13 粒，共有几粒？小助手的解法如下，从第几步开始出错？</p>
+    <ol class="q-steps"><li>每袋多装：7 − 5 = 2（粒）</li><li>一共相差：13 − 1 = 12（粒），袋数：12 ÷ 2 = 6（袋）</li><li>种子总数：5 × 6 + 1 = 31（粒）</li></ol>
+    <div class="answers"><div class="ans"><b>A</b><span>第 3 步</span></div><div class="ans"><b>B</b><span>没有错误</span></div><div class="ans"><b>C</b><span>第 1 步</span></div><div class="ans correct"><b>D</b><span>第 2 步</span><em>答案</em></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>从“多出”到“还缺”，两次需求一共差了多少粒？</p><p class="expl"><span class="lbl">解析</span>多出的 1 粒和缺少的 13 粒要相加：1+13=14，14÷2=7 袋，共 36 粒。第 2 步错在相减。</p></div>
+  </article><article class="qcard">
+    <div class="qhead"><b>错步诊断 · 浓度配比</b></div>
+    <p class="qprompt">有 100 克含糖 20% 的糖水，加入 25 克糖后，含糖率是多少？小助手的解法如下，从第几步开始出错？</p>
+    <ol class="q-steps"><li>原来含糖：100 × 20% = 20（克）</li><li>加糖后：糖 20 + 25 = 45 克，糖水 100 + 25 = 125 克</li><li>含糖率：45 ÷ 100 = 45%</li></ol>
+    <div class="answers"><div class="ans"><b>A</b><span>第 2 步</span></div><div class="ans"><b>B</b><span>没有错误</span></div><div class="ans correct"><b>C</b><span>第 3 步</span><em>答案</em></div><div class="ans"><b>D</b><span>第 1 步</span></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>加的是糖：糖和糖水总重量都变了吗？</p><p class="expl"><span class="lbl">解析</span>糖水总重已是 125 克，第 3 步不该除以 100。正确含糖率 36%。</p></div>
+  </article><article class="qcard">
+    <div class="qhead"><b>错步诊断 · 盈亏比较</b></div>
+    <p class="qprompt">往袋里装种子，每袋 3 粒多 4 粒，每袋 7 粒缺 16 粒，共有几粒？小助手的解法如下，从第几步开始出错？</p>
+    <ol class="q-steps"><li>每袋多装：7 − 3 = 4（粒）</li><li>一共多需要：4 + 16 = 20（粒），袋数：20 ÷ 4 = 5（袋）</li><li>种子总数：3 × 5 + 4 = 19（粒）</li></ol>
+    <div class="answers"><div class="ans"><b>A</b><span>第 2 步</span></div><div class="ans"><b>B</b><span>第 1 步</span></div><div class="ans"><b>C</b><span>第 3 步</span></div><div class="ans correct"><b>D</b><span>没有错误</span><em>答案</em></div></div>
+    <div class="qmeta"><p><span class="lbl hint">线索</span>从“多出”到“还缺”，两次需求一共差了多少粒？</p><p class="expl"><span class="lbl">解析</span>三步都对：每袋差 4 粒，总共差 4+16=20 粒，5 袋，共 19 粒。</p></div>
+  </article></div>
+
+<h2 class="sec">三、给三类题补题图<small>改动位置：<code>src/generator.js</code>；题干、选项、解析、答案都不变</small></h2>
+<p class="lead">改动方式：给原题对象增加 <code>figure</code> 字段（线、圆、多边形、文字，全部由现有 <code>renderFigure()</code> 渲染）。左右对照为同一道旧题，仅右侧新增题图；线索与解析与改前完全一致，对照卡片里从略。</p>
+
+<h3 class="sub">1. 钟面角度（2 个示例）</h3>
+<div class="pair">
+  <div><p class="pane-title">改前 · 纯文字</p><article class="qcard slim">
+    <div class="qhead"><b>钟面角度</b></div>
+    <p class="qprompt">3 点整，钟面上时针和分针的夹角是多少度？</p>
+    <figure class="q-figure"><svg viewBox="0 0 200 200" role="img" aria-label="钟面显示 3 点整" focusable="false"><circle cx="100" cy="100" r="86" fill="#fff8de" stroke="#6a3a1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><line x1="140.5" y1="29.85" x2="137" y2="35.91" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="130.5" y="51.77" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">1</text><line x1="170.15" y1="59.5" x2="164.09" y2="63" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="152.83" y="74.1" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">2</text><line x1="181" y1="100" x2="174" y2="100" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="161" y="104.6" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">3</text><line x1="170.15" y1="140.5" x2="164.09" y2="137" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="152.83" y="135.1" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">4</text><line x1="140.5" y1="170.15" x2="137" y2="164.09" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="130.5" y="157.43" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">5</text><line x1="100" y1="181" x2="100" y2="174" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="165.6" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">6</text><line x1="59.5" y1="170.15" x2="63" y2="164.09" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="69.5" y="157.43" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">7</text><line x1="29.85" y1="140.5" x2="35.91" y2="137" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="47.17" y="135.1" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">8</text><line x1="19" y1="100" x2="26" y2="100" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="39" y="104.6" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">9</text><line x1="29.85" y1="59.5" x2="35.91" y2="63" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="47.17" y="74.1" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">10</text><line x1="59.5" y1="29.85" x2="63" y2="35.91" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="69.5" y="51.77" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">11</text><line x1="100" y1="19" x2="100" y2="26" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="43.6" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">12</text><line x1="100" y1="100" x2="138" y2="100" fill="none" stroke="#5b3015" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><line x1="100" y1="100" x2="100" y2="44" fill="none" stroke="#ef6a52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="100" r="4.5" fill="#5b3015"/></svg></figure>
+    <div class="answers"><div class="ans"><b>A</b><span>270°</span></div><div class="ans"><b>B</b><span>105°</span></div><div class="ans correct"><b>C</b><span>90°</span><em>答案</em></div><div class="ans"><b>D</b><span>120°</span></div></div>
+    
+  </article></div>
+  <div><p class="pane-title after">改后 · 加钟面</p><article class="qcard slim">
+    <div class="qhead"><b>钟面角度</b></div>
+    <p class="qprompt">3 点整，钟面上时针和分针的夹角是多少度？</p>
+    <figure class="q-figure"><svg viewBox="0 0 200 200" role="img" aria-label="钟面显示 3 点整" focusable="false"><circle cx="100" cy="100" r="86" fill="#fff8de" stroke="#6a3a1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><line x1="140.5" y1="29.85" x2="137" y2="35.91" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="130.5" y="51.77" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">1</text><line x1="170.15" y1="59.5" x2="164.09" y2="63" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="152.83" y="74.1" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">2</text><line x1="181" y1="100" x2="174" y2="100" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="161" y="104.6" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">3</text><line x1="170.15" y1="140.5" x2="164.09" y2="137" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="152.83" y="135.1" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">4</text><line x1="140.5" y1="170.15" x2="137" y2="164.09" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="130.5" y="157.43" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">5</text><line x1="100" y1="181" x2="100" y2="174" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="165.6" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">6</text><line x1="59.5" y1="170.15" x2="63" y2="164.09" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="69.5" y="157.43" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">7</text><line x1="29.85" y1="140.5" x2="35.91" y2="137" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="47.17" y="135.1" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">8</text><line x1="19" y1="100" x2="26" y2="100" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="39" y="104.6" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">9</text><line x1="29.85" y1="59.5" x2="35.91" y2="63" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="47.17" y="74.1" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">10</text><line x1="59.5" y1="29.85" x2="63" y2="35.91" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="69.5" y="51.77" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">11</text><line x1="100" y1="19" x2="100" y2="26" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="43.6" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">12</text><line x1="100" y1="100" x2="138" y2="100" fill="none" stroke="#5b3015" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><line x1="100" y1="100" x2="100" y2="44" fill="none" stroke="#ef6a52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="100" r="4.5" fill="#5b3015"/></svg></figure>
+    <div class="answers"><div class="ans"><b>A</b><span>270°</span></div><div class="ans"><b>B</b><span>105°</span></div><div class="ans correct"><b>C</b><span>90°</span><em>答案</em></div><div class="ans"><b>D</b><span>120°</span></div></div>
+    
+  </article></div>
+</div><div class="pair">
+  <div><p class="pane-title">改前 · 纯文字</p><article class="qcard slim">
+    <div class="qhead"><b>钟面角度</b></div>
+    <p class="qprompt">2 点 30 分，钟面上时针和分针的夹角是多少度？</p>
+    <figure class="q-figure"><svg viewBox="0 0 200 200" role="img" aria-label="钟面显示 2 点 30 分" focusable="false"><circle cx="100" cy="100" r="86" fill="#fff8de" stroke="#6a3a1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><line x1="140.5" y1="29.85" x2="137" y2="35.91" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="130.5" y="51.77" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">1</text><line x1="170.15" y1="59.5" x2="164.09" y2="63" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="152.83" y="74.1" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">2</text><line x1="181" y1="100" x2="174" y2="100" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="161" y="104.6" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">3</text><line x1="170.15" y1="140.5" x2="164.09" y2="137" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="152.83" y="135.1" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">4</text><line x1="140.5" y1="170.15" x2="137" y2="164.09" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="130.5" y="157.43" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">5</text><line x1="100" y1="181" x2="100" y2="174" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="165.6" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">6</text><line x1="59.5" y1="170.15" x2="63" y2="164.09" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="69.5" y="157.43" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">7</text><line x1="29.85" y1="140.5" x2="35.91" y2="137" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="47.17" y="135.1" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">8</text><line x1="19" y1="100" x2="26" y2="100" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="39" y="104.6" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">9</text><line x1="29.85" y1="59.5" x2="35.91" y2="63" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="47.17" y="74.1" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">10</text><line x1="59.5" y1="29.85" x2="63" y2="35.91" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="69.5" y="51.77" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">11</text><line x1="100" y1="19" x2="100" y2="26" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="43.6" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">12</text><line x1="100" y1="100" x2="136.71" y2="90.16" fill="none" stroke="#5b3015" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><line x1="100" y1="100" x2="100" y2="156" fill="none" stroke="#ef6a52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="100" r="4.5" fill="#5b3015"/></svg></figure>
+    <div class="answers"><div class="ans"><b>A</b><span>120°</span></div><div class="ans correct"><b>B</b><span>105°</span><em>答案</em></div><div class="ans"><b>C</b><span>135°</span></div><div class="ans"><b>D</b><span>90°</span></div></div>
+    
+  </article></div>
+  <div><p class="pane-title after">改后 · 加钟面</p><article class="qcard slim">
+    <div class="qhead"><b>钟面角度</b></div>
+    <p class="qprompt">2 点 30 分，钟面上时针和分针的夹角是多少度？</p>
+    <figure class="q-figure"><svg viewBox="0 0 200 200" role="img" aria-label="钟面显示 2 点 30 分" focusable="false"><circle cx="100" cy="100" r="86" fill="#fff8de" stroke="#6a3a1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><line x1="140.5" y1="29.85" x2="137" y2="35.91" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="130.5" y="51.77" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">1</text><line x1="170.15" y1="59.5" x2="164.09" y2="63" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="152.83" y="74.1" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">2</text><line x1="181" y1="100" x2="174" y2="100" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="161" y="104.6" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">3</text><line x1="170.15" y1="140.5" x2="164.09" y2="137" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="152.83" y="135.1" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">4</text><line x1="140.5" y1="170.15" x2="137" y2="164.09" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="130.5" y="157.43" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">5</text><line x1="100" y1="181" x2="100" y2="174" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="165.6" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">6</text><line x1="59.5" y1="170.15" x2="63" y2="164.09" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="69.5" y="157.43" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">7</text><line x1="29.85" y1="140.5" x2="35.91" y2="137" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="47.17" y="135.1" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">8</text><line x1="19" y1="100" x2="26" y2="100" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="39" y="104.6" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">9</text><line x1="29.85" y1="59.5" x2="35.91" y2="63" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="47.17" y="74.1" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">10</text><line x1="59.5" y1="29.85" x2="63" y2="35.91" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="69.5" y="51.77" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">11</text><line x1="100" y1="19" x2="100" y2="26" fill="none" stroke="#6a3a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="43.6" font-size="12" text-anchor="middle" fill="#5b3015" stroke="none">12</text><line x1="100" y1="100" x2="136.71" y2="90.16" fill="none" stroke="#5b3015" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><line x1="100" y1="100" x2="100" y2="156" fill="none" stroke="#ef6a52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="100" r="4.5" fill="#5b3015"/></svg></figure>
+    <div class="answers"><div class="ans"><b>A</b><span>120°</span></div><div class="ans correct"><b>B</b><span>105°</span><em>答案</em></div><div class="ans"><b>C</b><span>135°</span></div><div class="ans"><b>D</b><span>90°</span></div></div>
+    
+  </article></div>
+</div>
+
+<h3 class="sub">2. 竖式谜（d=0 加法、d=1 乘法、d=2 首位谜，全部三种）</h3>
+<div class="pair">
+  <div><p class="pane-title">改前 · 横排算式</p><article class="qcard slim">
+    <div class="qhead"><b>竖式谜</b></div>
+    <p class="qprompt">在□里填数字，使 2□ + 6 = 33 成立。□是几？</p>
+    <figure class="q-figure"><svg viewBox="0 0 96 136" role="img" aria-label="加法竖式 2□ + 6 = 33" focusable="false"><text x="33" y="38" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">2</text><rect x="54" y="19" width="18" height="22" rx="4" fill="#fffdf3" stroke="#ef6a52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="33" y="72" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">+</text><text x="63" y="72" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">6</text><text x="33" y="106" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">3</text><text x="63" y="106" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">3</text><line x1="18" y1="79" x2="78" y2="79" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></figure>
+    <div class="answers"><div class="ans"><b>A</b><span>1</span></div><div class="ans correct"><b>B</b><span>7</span><em>答案</em></div><div class="ans"><b>C</b><span>5</span></div><div class="ans"><b>D</b><span>4</span></div></div>
+    
+  </article></div>
+  <div><p class="pane-title after">改后 · 真竖式</p><article class="qcard slim">
+    <div class="qhead"><b>竖式谜</b></div>
+    <p class="qprompt">在□里填数字，使 2□ + 6 = 33 成立。□是几？</p>
+    <figure class="q-figure"><svg viewBox="0 0 96 136" role="img" aria-label="加法竖式谜" focusable="false"><text x="33" y="38" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">2</text><rect x="54" y="19" width="18" height="22" rx="4" fill="#fffdf3" stroke="#ef6a52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="33" y="72" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">+</text><text x="63" y="72" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">6</text><text x="33" y="106" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">3</text><text x="63" y="106" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">3</text><line x1="18" y1="79" x2="78" y2="79" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></figure>
+    <div class="answers"><div class="ans"><b>A</b><span>1</span></div><div class="ans correct"><b>B</b><span>7</span><em>答案</em></div><div class="ans"><b>C</b><span>5</span></div><div class="ans"><b>D</b><span>4</span></div></div>
+    
+  </article></div>
+</div><div class="pair">
+  <div><p class="pane-title">改前 · 横排算式</p><article class="qcard slim">
+    <div class="qhead"><b>竖式谜</b></div>
+    <p class="qprompt">在□里填相同的数字，使 □ × 6 = 3□ 成立。□是几？</p>
+    <figure class="q-figure"><svg viewBox="0 0 96 136" role="img" aria-label="乘法竖式 □ × 6 = 3□" focusable="false"><rect x="54" y="19" width="18" height="22" rx="4" fill="#fffdf3" stroke="#ef6a52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="33" y="72" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">×</text><text x="63" y="72" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">6</text><text x="33" y="106" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">3</text><rect x="54" y="87" width="18" height="22" rx="4" fill="#fffdf3" stroke="#ef6a52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="79" x2="78" y2="79" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></figure>
+    <div class="answers"><div class="ans"><b>A</b><span>5</span></div><div class="ans"><b>B</b><span>3</span></div><div class="ans"><b>C</b><span>2</span></div><div class="ans correct"><b>D</b><span>6</span><em>答案</em></div></div>
+    
+  </article></div>
+  <div><p class="pane-title after">改后 · 真竖式</p><article class="qcard slim">
+    <div class="qhead"><b>竖式谜</b></div>
+    <p class="qprompt">在□里填相同的数字，使 □ × 6 = 3□ 成立。□是几？</p>
+    <figure class="q-figure"><svg viewBox="0 0 96 136" role="img" aria-label="乘法竖式谜" focusable="false"><rect x="54" y="19" width="18" height="22" rx="4" fill="#fffdf3" stroke="#ef6a52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="33" y="72" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">×</text><text x="63" y="72" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">6</text><text x="33" y="106" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">3</text><rect x="54" y="87" width="18" height="22" rx="4" fill="#fffdf3" stroke="#ef6a52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="79" x2="78" y2="79" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></figure>
+    <div class="answers"><div class="ans"><b>A</b><span>5</span></div><div class="ans"><b>B</b><span>3</span></div><div class="ans"><b>C</b><span>2</span></div><div class="ans correct"><b>D</b><span>6</span><em>答案</em></div></div>
+    
+  </article></div>
+</div><div class="pair">
+  <div><p class="pane-title">改前 · 横排算式</p><article class="qcard slim">
+    <div class="qhead"><b>竖式谜</b></div>
+    <p class="qprompt">在□里填数字，使 □9 × 9 = 4□1 成立，第一个□是几？</p>
+    <figure class="q-figure"><svg viewBox="0 0 126 136" role="img" aria-label="乘法竖式 □9 × 9 = 4□1" focusable="false"><rect x="54" y="19" width="18" height="22" rx="4" fill="#fffdf3" stroke="#ef6a52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="93" y="38" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">9</text><text x="33" y="72" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">×</text><text x="93" y="72" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">9</text><text x="33" y="106" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">4</text><rect x="54" y="87" width="18" height="22" rx="4" fill="#fffdf3" stroke="#ef6a52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="93" y="106" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">1</text><line x1="18" y1="79" x2="108" y2="79" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></figure>
+    <div class="answers"><div class="ans"><b>A</b><span>2</span></div><div class="ans"><b>B</b><span>5</span></div><div class="ans"><b>C</b><span>3</span></div><div class="ans correct"><b>D</b><span>4</span><em>答案</em></div></div>
+    
+  </article></div>
+  <div><p class="pane-title after">改后 · 真竖式</p><article class="qcard slim">
+    <div class="qhead"><b>竖式谜</b></div>
+    <p class="qprompt">在□里填数字，使 □9 × 9 = 4□1 成立，第一个□是几？</p>
+    <figure class="q-figure"><svg viewBox="0 0 126 136" role="img" aria-label="乘法竖式谜" focusable="false"><rect x="54" y="19" width="18" height="22" rx="4" fill="#fffdf3" stroke="#ef6a52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="93" y="38" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">9</text><text x="33" y="72" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">×</text><text x="93" y="72" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">9</text><text x="33" y="106" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">4</text><rect x="54" y="87" width="18" height="22" rx="4" fill="#fffdf3" stroke="#ef6a52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="93" y="106" font-size="19" text-anchor="middle" fill="#5b3015" stroke="none">1</text><line x1="18" y1="79" x2="108" y2="79" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></figure>
+    <div class="answers"><div class="ans"><b>A</b><span>2</span></div><div class="ans"><b>B</b><span>5</span></div><div class="ans"><b>C</b><span>3</span></div><div class="ans correct"><b>D</b><span>4</span><em>答案</em></div></div>
+    
+  </article></div>
+</div>
+<p class="note">方框用与题面一致的珊瑚色描边；乘数与学生平时写的竖式对齐，加法进位位、乘积的三位数都按位排好。</p>
+
+<h3 class="sub">3. 植树问题（示例 4 种变体，其余变体同样覆盖）</h3>
+<div class="pair">
+  <div><p class="pane-title">改前 · 纯文字</p><article class="qcard slim">
+    <div class="qhead"><b>植树问题</b></div>
+    <p class="qprompt">一条小路长 84 米，每隔 7 米栽一棵树，两端都栽，共栽几棵？</p>
+    <figure class="q-figure"><svg viewBox="0 0 380 190" role="img" aria-label="小路一侧两端都栽" focusable="false"><line x1="34" y1="142" x2="346" y2="142" fill="none" stroke="#6a3a1c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><line x1="34" y1="142" x2="34" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="60" y1="142" x2="60" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="86" y1="142" x2="86" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="112" y1="142" x2="112" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="112" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="138" y1="142" x2="138" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="164" y1="142" x2="164" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="164" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="190" y1="142" x2="190" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="216" y1="142" x2="216" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="216" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="242" y1="142" x2="242" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="242" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="268" y1="142" x2="268" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="268" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="294" y1="142" x2="294" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="294" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="320" y1="142" x2="320" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="320" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="346" y1="142" x2="346" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="346" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>小路一侧两端都栽</figcaption></figure>
+    <div class="answers"><div class="ans"><b>A</b><span>11 棵</span></div><div class="ans correct"><b>B</b><span>13 棵</span><em>答案</em></div><div class="ans"><b>C</b><span>12 棵</span></div><div class="ans"><b>D</b><span>84 棵</span></div></div>
+    
+  </article></div>
+  <div><p class="pane-title after">改后 · 加示意图</p><article class="qcard slim">
+    <div class="qhead"><b>植树问题</b></div>
+    <p class="qprompt">一条小路长 84 米，每隔 7 米栽一棵树，两端都栽，共栽几棵？</p>
+    <figure class="q-figure"><svg viewBox="0 0 380 190" role="img" aria-label="小路一侧两端都栽" focusable="false"><line x1="34" y1="142" x2="346" y2="142" fill="none" stroke="#6a3a1c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><line x1="34" y1="142" x2="34" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="60" y1="142" x2="60" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="86" y1="142" x2="86" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="112" y1="142" x2="112" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="112" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="138" y1="142" x2="138" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="164" y1="142" x2="164" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="164" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="190" y1="142" x2="190" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="216" y1="142" x2="216" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="216" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="242" y1="142" x2="242" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="242" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="268" y1="142" x2="268" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="268" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="294" y1="142" x2="294" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="294" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="320" y1="142" x2="320" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="320" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="346" y1="142" x2="346" y2="133" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="346" cy="126" r="6.5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>小路一侧两端都栽</figcaption></figure>
+    <div class="answers"><div class="ans"><b>A</b><span>11 棵</span></div><div class="ans correct"><b>B</b><span>13 棵</span><em>答案</em></div><div class="ans"><b>C</b><span>12 棵</span></div><div class="ans"><b>D</b><span>84 棵</span></div></div>
+    
+  </article></div>
+</div><div class="pair">
+  <div><p class="pane-title">改前 · 纯文字</p><article class="qcard slim">
+    <div class="qhead"><b>植树问题</b></div>
+    <p class="qprompt">圆形花坛周长 27 米，每隔 3 米栽一棵月季，一共要栽几棵？</p>
+    <figure class="q-figure"><svg viewBox="0 0 220 220" role="img" aria-label="圆形花坛一周共 9 棵树" focusable="false"><circle cx="110" cy="108" r="82" fill="none" stroke="#6a3a1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="110" cy="26" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="162.71" cy="45.18" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190.75" cy="93.76" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="181.01" cy="149" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138.05" cy="185.05" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="81.95" cy="185.05" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38.99" cy="149" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.25" cy="93.76" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="57.29" cy="45.18" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>圆形花坛一周共 9 棵树</figcaption></figure>
+    <div class="answers"><div class="ans correct"><b>A</b><span>9 棵</span><em>答案</em></div><div class="ans"><b>B</b><span>11 棵</span></div><div class="ans"><b>C</b><span>10 棵</span></div><div class="ans"><b>D</b><span>8 棵</span></div></div>
+    
+  </article></div>
+  <div><p class="pane-title after">改后 · 加示意图</p><article class="qcard slim">
+    <div class="qhead"><b>植树问题</b></div>
+    <p class="qprompt">圆形花坛周长 27 米，每隔 3 米栽一棵月季，一共要栽几棵？</p>
+    <figure class="q-figure"><svg viewBox="0 0 220 220" role="img" aria-label="圆形花坛一周共 9 棵树" focusable="false"><circle cx="110" cy="108" r="82" fill="none" stroke="#6a3a1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="110" cy="26" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="162.71" cy="45.18" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190.75" cy="93.76" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="181.01" cy="149" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138.05" cy="185.05" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="81.95" cy="185.05" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38.99" cy="149" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.25" cy="93.76" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="57.29" cy="45.18" r="5" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>圆形花坛一周共 9 棵树</figcaption></figure>
+    <div class="answers"><div class="ans correct"><b>A</b><span>9 棵</span><em>答案</em></div><div class="ans"><b>B</b><span>11 棵</span></div><div class="ans"><b>C</b><span>10 棵</span></div><div class="ans"><b>D</b><span>8 棵</span></div></div>
+    
+  </article></div>
+</div><div class="pair">
+  <div><p class="pane-title">改前 · 纯文字</p><article class="qcard slim">
+    <div class="qhead"><b>植树问题</b></div>
+    <p class="qprompt">在长 25 米的路两侧每隔 5 米装一盏路灯，两端都装，一共要装几盏？</p>
+    <figure class="q-figure"><svg viewBox="0 0 380 230" role="img" aria-label="小路两侧都装路灯，两端都装" focusable="false"><rect x="34" y="142" width="312" height="26" fill="#fff8de" stroke="#6a3a1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="34" y1="142" x2="34" y2="127" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="123" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="34" y1="168" x2="34" y2="183" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="187" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="96.4" y1="142" x2="96.4" y2="127" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96.4" cy="123" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="96.4" y1="168" x2="96.4" y2="183" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96.4" cy="187" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="158.8" y1="142" x2="158.8" y2="127" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="158.8" cy="123" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="158.8" y1="168" x2="158.8" y2="183" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="158.8" cy="187" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="221.2" y1="142" x2="221.2" y2="127" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="221.2" cy="123" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="221.2" y1="168" x2="221.2" y2="183" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="221.2" cy="187" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="283.6" y1="142" x2="283.6" y2="127" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="283.6" cy="123" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="283.6" y1="168" x2="283.6" y2="183" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="283.6" cy="187" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="346" y1="142" x2="346" y2="127" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="346" cy="123" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="346" y1="168" x2="346" y2="183" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="346" cy="187" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>小路两侧都装路灯，两端都装</figcaption></figure>
+    <div class="answers"><div class="ans correct"><b>A</b><span>12 盏</span><em>答案</em></div><div class="ans"><b>B</b><span>6 盏</span></div><div class="ans"><b>C</b><span>14 盏</span></div><div class="ans"><b>D</b><span>8 盏</span></div></div>
+    
+  </article></div>
+  <div><p class="pane-title after">改后 · 加示意图</p><article class="qcard slim">
+    <div class="qhead"><b>植树问题</b></div>
+    <p class="qprompt">在长 25 米的路两侧每隔 5 米装一盏路灯，两端都装，一共要装几盏？</p>
+    <figure class="q-figure"><svg viewBox="0 0 380 230" role="img" aria-label="小路两侧都装路灯，两端都装" focusable="false"><rect x="34" y="142" width="312" height="26" fill="#fff8de" stroke="#6a3a1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="34" y1="142" x2="34" y2="127" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="123" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="34" y1="168" x2="34" y2="183" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="187" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="96.4" y1="142" x2="96.4" y2="127" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96.4" cy="123" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="96.4" y1="168" x2="96.4" y2="183" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96.4" cy="187" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="158.8" y1="142" x2="158.8" y2="127" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="158.8" cy="123" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="158.8" y1="168" x2="158.8" y2="183" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="158.8" cy="187" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="221.2" y1="142" x2="221.2" y2="127" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="221.2" cy="123" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="221.2" y1="168" x2="221.2" y2="183" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="221.2" cy="187" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="283.6" y1="142" x2="283.6" y2="127" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="283.6" cy="123" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="283.6" y1="168" x2="283.6" y2="183" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="283.6" cy="187" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="346" y1="142" x2="346" y2="127" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="346" cy="123" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="346" y1="168" x2="346" y2="183" fill="none" stroke="#6a3a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="346" cy="187" r="5.2" fill="#ffd166" stroke="#6a3a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>小路两侧都装路灯，两端都装</figcaption></figure>
+    <div class="answers"><div class="ans correct"><b>A</b><span>12 盏</span><em>答案</em></div><div class="ans"><b>B</b><span>6 盏</span></div><div class="ans"><b>C</b><span>14 盏</span></div><div class="ans"><b>D</b><span>8 盏</span></div></div>
+    
+  </article></div>
+</div><div class="pair">
+  <div><p class="pane-title">改前 · 纯文字</p><article class="qcard slim">
+    <div class="qhead"><b>植树问题</b></div>
+    <p class="qprompt">一个正方形花坛边长 48 米，沿四周每隔 8 米栽一棵花，四个角都栽，一共要栽几棵？</p>
+    <figure class="q-figure"><svg viewBox="0 0 250 220" role="img" aria-label="正方形花坛，每边 6 个间隔，四角都栽" focusable="false"><rect x="52" y="38" width="144" height="144" fill="none" stroke="#6a3a1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="182" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="182" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="182" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="124" cy="182" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="148" cy="182" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="172" cy="182" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="182" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="158" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="134" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="110" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="86" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="62" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="38" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="172" cy="38" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="148" cy="38" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="124" cy="38" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="38" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="38" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="38" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="62" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="86" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="110" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="134" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="158" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>正方形花坛，每边 6 个间隔，四角都栽</figcaption></figure>
+    <div class="answers"><div class="ans"><b>A</b><span>26 棵</span></div><div class="ans"><b>B</b><span>20 棵</span></div><div class="ans correct"><b>C</b><span>24 棵</span><em>答案</em></div><div class="ans"><b>D</b><span>28 棵</span></div></div>
+    
+  </article></div>
+  <div><p class="pane-title after">改后 · 加示意图</p><article class="qcard slim">
+    <div class="qhead"><b>植树问题</b></div>
+    <p class="qprompt">一个正方形花坛边长 48 米，沿四周每隔 8 米栽一棵花，四个角都栽，一共要栽几棵？</p>
+    <figure class="q-figure"><svg viewBox="0 0 250 220" role="img" aria-label="正方形花坛，每边 6 个间隔，四角都栽" focusable="false"><rect x="52" y="38" width="144" height="144" fill="none" stroke="#6a3a1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="182" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="182" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="182" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="124" cy="182" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="148" cy="182" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="172" cy="182" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="182" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="158" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="134" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="110" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="86" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="62" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="38" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="172" cy="38" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="148" cy="38" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="124" cy="38" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="38" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="38" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="38" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="62" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="86" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="110" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="134" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="158" r="4.2" fill="#6fb43e" stroke="#6a3a1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>正方形花坛，每边 6 个间隔，四角都栽</figcaption></figure>
+    <div class="answers"><div class="ans"><b>A</b><span>26 棵</span></div><div class="ans"><b>B</b><span>20 棵</span></div><div class="ans correct"><b>C</b><span>24 棵</span><em>答案</em></div><div class="ans"><b>D</b><span>28 棵</span></div></div>
+    
+  </article></div>
+</div>
+<p class="note">覆盖率：d=0（两端都栽、只栽一端、两端都不栽）、d=1（圆形、全长、间距、圆形周长、爬楼）、d=2（两侧都不插、两侧都装路灯、正方形四角都栽）共 11 种变体全部出图；树、彩旗、路灯、楼层均为内联 SVG，不用新图片。</p>
+
+<h2 class="sec">四、实现范围、兼容与测试<small>确认后按此落地</small></h2>
+<table class="tbl">
+  <tr><th style="width:22%">文件</th><th>改动</th></tr>
+  <tr><td><code>src/generator.js</code></td><td>加 5 个高阶题型的 <code>forms</code>、<code>错步诊断</code> 题、<code>clockFigure</code>/<code>verticalFigure</code>/<code>treeFigure</code>/<code>areaFigure</code> 与 <code>tidyFigure</code>；<code>card()</code> 支持第 9 个参数 <code>extra</code>（写入 <code>steps</code>）；<code>generate()</code> 允许 <code>skill</code> 命中 <code>forms</code>（供错步诊断在池外出题），仍传回原干扰项与四选一；<code>levels[9][2]</code> 追加 5 类。</td></tr>
+  <tr><td><code>src/game.js</code></td><td><code>mystery()</code> 加「错步复核 · 6 题」按钮；新增 <code>diagnose()</code>（<code>progress.create(9, tier, '错步诊断')</code> 生成 6 题）；<code>showProblem</code> 与 <code>seaPuzzle</code> 的题目区渲染 <code>steps</code> 列表；练习标题映射加 <code>diagnose:'错步复核'</code>。</td></tr>
+  <tr><td><code>src/style.css</code></td><td>新增 <code>.q-steps</code> 三步解法卡样式（暖纸底、金色序号圆、与现有答题面板同色）。</td></tr>
+  <tr><td><code>src/progress.js</code></td><td><code>qkey()</code> 把 <code>steps</code> 纳入题目指纹，避免“同题干、不同错步”被误判重复；存档结构不变，旧记录兼容。</td></tr>
+  <tr><td><code>tests/generator.cjs</code></td><td>为 5 个新题型加独立 solver（约 80 行）；对 <code>错步诊断</code> 另跑专项检查（3 步、四选项均有作答案、无重复、长度约束）。原有 57 类断言全部保留。</td></tr>
+  <tr><td><code>README.md</code></td><td>“57 类动态题型”改为“62 类动态题型与错步诊断复核”，题量统计同步更新。</td></tr>
+</table>
+<div class="note" style="margin-top:12px"><b>样本验证结果：</b><span class="ok">6 个新题型 × 3 个难度 × 600 个种子 = 10,800 道样本全部通过</span>：题干 ≤85 字、线索 ≤45 字、解析 ≤85 字、选项 ≤12 字且四选一互不相同、无负值/NaN/长小数；5 个新题型均由只读题面的独立 solver 复核答案；错步诊断 4 个选项位置均出现过答案。三类旧题补图后题面、选项、解析与改前逐字一致，现有测试的 solver 不需要改。</div>
+<div class="note"><b>已知边界（本次不做）：</b>三档共用 <code>difficulty(9)</code> 的升降档问题、固定案卷重玩次序固定、按档位隔离难度——都属于上一轮建议里的“另两项结构修补”，不在这次三处改动内，保持原样。</div>
+<footer>奥数探案拓展评审稿 · 样题由 <code>.workbuddy/v7/review/proto.cjs</code> 生成，页面由 <code>build.cjs</code> 输出。已按本稿改完 <code>src/</code>，<code>node tests/generator.cjs</code> 与全部触屏测试通过。</footer>
+</div></body></html>

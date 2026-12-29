@@ -61,6 +61,6 @@
 
   window.GardenAndroid = Object.freeze({
     shell: 'pad-webview',
-    version: '6.0.0-pad7'
+    version: '9.0.0-pad7'
   });
 })();

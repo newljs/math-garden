@@ -65,12 +65,12 @@ const legacy = {
     ...GardenGenerator.generate(c,s,seed,d,skill), generated:true,
     chapter:c, stage:s, difficulty:d
   });
-  assert.deepEqual(game.create(0,0), expected(0,0,2048,1));
-  assert.deepEqual(game.create(0,1), expected(0,1,2048,1));
-  assert.deepEqual(game.create(9,2), expected(9,2,2048,1));
+  assert.deepEqual(game.create(0,0), expected(0,0,2048,0));
+  assert.deepEqual(game.create(0,1), expected(0,1,2048,0));
+  assert.deepEqual(game.create(9,2), expected(9,2,2048,0));
   const resumed = session(saved());
   const skill = GardenGenerator.topics(0,0)[3];
-  assert.deepEqual(resumed.game.create(0,0,skill), expected(0,0,2049,1,skill));
+  assert.deepEqual(resumed.game.create(0,0,skill), expected(0,0,2049,0,skill));
   assert.deepEqual(resumed.saved().voyage.played, {'0-0':2,'0-1':1,'9-2':1});
   assert.equal(resumed.game.data.rounds, 0);
 }
@@ -151,14 +151,15 @@ for(let c=0;c<10;c++){
   for (const outcome of ['win','win','win','miss','hint','win','win','hint','win','win']) {
     game.firstTry(q,4,0,outcome!=='miss',outcome==='hint');
     history.push(game.difficulty(4));
-    assert.equal(game.difficulty(5), 1);
+    assert.equal(game.difficulty(5), 0);
     assert.equal(game.create(4,1).difficulty, history.at(-1));
   }
-  assert.deepEqual(history, [1,1,1,2,1,0,1,2,1,1,2]);
+  // 新记录不足两题时从热身档开始，之后才按最近五题升降。
+  assert.deepEqual(history, [0,0,1,2,1,0,1,2,1,1,2]);
   const restored = session(saved()).game;
   assert.deepEqual(restored.data.recent[4], [true,true,false,true,true]);
   assert.equal(restored.difficulty(4), 2);
-  assert.equal(restored.difficulty(5), 1);
+  assert.equal(restored.difficulty(5), 0);
 }
 
 function verifyPlan(w, plan, label) {

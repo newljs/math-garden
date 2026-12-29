@@ -1,0 +1,37 @@
+.quest-scene.sling{grid-template-rows:1fr 19%;background:#77cbec}
+.sl7-field{position:relative;min-height:0;touch-action:none;cursor:crosshair;overflow:hidden}
+.sl7-field>svg{position:absolute;inset:0}
+.sl7-orb svg{width:64px;height:64px}
+.sl7-seed svg{width:120px;height:120px}
+.sl7-orb,.sl7-seed{filter:drop-shadow(0 3px 1.5px #225e7369)}
+.sl7-lock{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px #ffeb29)}
+.sl7-lock>circle:first-child{stroke:#fff07b;stroke-width:7}
+.sl7-pop{transform-box:fill-box;transform-origin:center}
+.sl7-meter,.sl7-tools,.sl7-dial,.sl7-dial button{display:flex;align-items:center;justify-content:center}
+.sl7-meter,.sl7-dial{
+  color:#6c3717;background:linear-gradient(#ffffed,#ffeab6);border:.48cqw solid #733f25;
+  border-radius:3cqw;box-shadow:inset 0 .38cqw white,inset 0 -.52cqw #f2ba67,0 .4cqw #5e2d15
+}
+.sl7-meter{
+  position:absolute;top:2.2cqw;right:2.3cqw;gap:.8cqw;padding:.5cqw 2.2cqw .8cqw 1cqw;
+  font-size:2.9cqw;pointer-events:none;border-radius:5cqw
+}
+.sl7-meter i{width:4.4cqw;height:4.4cqw}
+.sl7-tools{
+  padding:1.45cqw 1.6cqw 1.96cqw;gap:1.5cqw;border-top:.5cqw solid #814324;
+  background:var(--grain),linear-gradient(#ffcd74,#da8235);box-shadow:inset 0 .5cqw #ffe69d
+}
+.sl7-dial{height:100%;flex:1;justify-content:space-between;padding:0 1cqw;gap:.3cqw}
+.sl7-dial>div{display:grid;text-align:center;font-size:2.45cqw;line-height:1.08;gap:.27cqw}
+.sl7-dial b{font:1000 4.15cqw/1 "Trebuchet MS",sans-serif;color:#16678f}
+.sl7-dial button{
+  width:8.55cqw;height:8.55cqw;border:.44cqw solid #543625;border-radius:2.55cqw;color:white;
+  font:1000 5.7cqw/1 Arial,sans-serif;background:linear-gradient(#78e4ff,#159de5 55%,#0077bc);
+  padding:0 0 .7cqw;box-shadow:inset 0 .4cqw #d2fafa,inset 0 -.56cqw #14568e,0 .35cqw #56321b;
+  text-shadow:0 .3cqw #14568e
+}
+.sl7-dial button:disabled{filter:grayscale(.85);opacity:.55}
+.sl7-tools .sl7-launch{height:100%;width:23.5cqw;min-height:0;border-radius:3cqw;font-size:4cqw;gap:.5cqw;padding:0 0 .75cqw}
+.sl7-launch i{width:5.6cqw;height:5.6cqw}
+.sl7-launch:disabled{filter:saturate(.7)}
+.sl7-launch.sling7-tip{outline:.55cqw solid #fffc9b;outline-offset:.24cqw;box-shadow:0 0 2.2cqw #ffff7c}

@@ -35,7 +35,9 @@
       '<rect rx=".12" x="'+(i%p.n)+'" y="'+Math.floor(i/p.n)+'" width="1.01" height="1.01" fill="'+colors[v]+'"/>':'').join('')+'</svg>';
   }
   function connect(log){
-    return log.park ||= {difficulty:-1,stars:{},collection:[],best:{},daily:null};
+    const park=log.park ||= {difficulty:-1,stars:{},collection:[],best:{},daily:null,seen:[]};
+    if(!Array.isArray(park.seen))park.seen=[];
+    return park;
   }
   function daily(park,date=new Date()){
     const day=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000);
@@ -67,7 +69,7 @@
     const badge=k=>{
       const stars=park.stars[k];
       return (stars?'<span class="pk-rank" aria-label="'+stars+' 星">'+ic('star')+stars+'</span>':
-        fresh.includes(k)?'<span class="pk-new">新</span>':'')+
+        fresh.includes(k)&&!park.seen.includes(k)?'<span class="pk-new">新</span>':'')+
         (group===5&&today.done.includes(k)?'<span class="pk-tick">'+ic('check')+'</span>':'');
     };
     return '<button class="pk-score" data-action="medals" aria-label="查看乐园勋章">'+ic('star')+Object.values(park.stars).reduce((a,b)=>a+b,0)+' / 60</button>'+

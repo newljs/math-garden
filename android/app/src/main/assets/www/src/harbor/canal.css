@@ -50,3 +50,6 @@
 .canal-done .canal-bloom{filter:drop-shadow(0 0 1.2cqh #fff671)}
 @keyframes canal-flow{to{stroke-dashoffset:-32}}
 @media(prefers-reduced-motion:reduce){.canal-bed *{transition:none!important;animation:none!important}}
+@media (max-aspect-ratio:1/1) and (max-width:600px){
+  .canal-rotate{width:30%;top:4%;right:4%;padding:1.5%}
+}

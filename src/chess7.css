@@ -1,0 +1,76 @@
+/* Six by four tactical clearing. Both tablet orientations share the same board. */
+.chess7-board{
+  position:absolute;inset:0;isolation:isolate;display:grid;grid-template-rows:11% 68% 17%;gap:2%;
+  padding:1.9cqh 2.3cqw 2.6cqh;font-size:2.8cqw;color:#59321e;font-weight:900;
+  background:#82b843 url('../assets/arcade/garden.jpg') center/cover;
+  --rim:.42cqw solid #633822;
+  --panel:inset 0 .55cqw #fffadb,inset 0 -.53cqw #e7aa58,0 .54cqw #663518,0 1cqw 1cqw #361f1940;
+}
+.chess7-map1{background-image:url('../assets/arcade/mirror.jpg')}
+.chess7-map2{background-image:linear-gradient(#47257391,#1a406b77),url('../assets/arcade/garden.jpg')}
+.chess7-board :is(span,i,b,strong){pointer-events:none}
+.chess7-board i{width:3.8cqw;height:3.8cqw}
+.chess7-hud,.chess7-tools{display:grid;gap:1.6cqw}
+.chess7-hud{position:relative;grid-template-columns:25fr 29fr 42fr}
+.chess7-hud .chess7-back{position:absolute;inset:0 43.6% 0 26.7%}
+.chess7-hud b,.chess7-card,.chess7-end{
+  display:flex;align-items:center;justify-content:center;gap:.9cqw;white-space:nowrap;
+  background:linear-gradient(#fffeee,#ffde8a);border:var(--rim);border-radius:4cqw;box-shadow:var(--panel);
+}
+.chess7-hud b:last-child{background:linear-gradient(#fff4d5,#ffb68a)}
+.chess7-grid{
+  position:relative;width:83%;justify-self:center;padding:.72cqw;display:grid;
+  grid-template:repeat(4,1fr)/repeat(6,1fr);gap:.28cqw;min-height:0;
+  background:#699137;border:.48cqw solid #526027;border-radius:2.6cqw;
+  box-shadow:0 .54cqw #ddaf58,0 1cqw #754325,0 1.6cqw 1cqw #41251075;
+}
+.chess7-cell{
+  position:relative;min-height:0;min-width:0;border-radius:1.24cqw;display:grid;place-items:center;
+  background:url('../assets/grass.svg') -1cqw 0/27cqw auto,linear-gradient(155deg,#c6ed75,#a6d95b);
+  box-shadow:inset 0 .34cqw #edff987d,inset 0 -.42cqw #588f303f;
+}
+.chess7-cell:is(:nth-child(12n+1),:nth-child(12n+3),:nth-child(12n+5),:nth-child(12n+8),:nth-child(12n+10),:nth-child(12n+12)){
+  background-position:-13cqw 3cqw,center;background-color:#b3e264;background-blend-mode:normal,multiply
+}
+.chess7-cell>svg{width:88%;height:86%;position:absolute}
+.chess7-grid .chess7-water{background:linear-gradient(#45b4d8,#82edee);box-shadow:inset 0 .8cqw #336f9570,0 .16cqw #dcffff}
+.chess7-grid .chess7-selected{background:radial-gradient(white,#ffe56e 70%,#ff9d23);box-shadow:inset 0 0 0 .55cqw #f49810,0 0 1.2cqw #ffec46;z-index:1}
+.chess7-grid .chess7-go{background:linear-gradient(#b7ffff,#66dafa);box-shadow:inset 0 0 0 .35cqw #0e9dc5,inset 0 .8cqw #fff9}
+.chess7-count{width:4.3cqw;height:4.3cqw;border-radius:50%;background:#efffff96;color:#096588;font:900 3.2cqw/4.3cqw Arial}
+.chess7-grid .chess7-hit{background:radial-gradient(white,#ffbb88);box-shadow:inset 0 0 0 .66cqw #e83c29}
+.chess7-piece,.chess7-nut{position:absolute;inset:1% 4% 3% 0;display:grid;place-items:center}
+.chess7-piece svg,.chess7-nut svg{position:absolute;width:100%;height:100%;filter:drop-shadow(0 .25cqw .12cqw #37201640)}
+.chess7-selected svg{animation:breath 2.8s ease-in-out infinite}
+.chess7-spent .chess7-piece svg{filter:saturate(.5)}
+.chess7-piece b{
+  position:absolute;right:-2%;bottom:2%;min-width:4cqw;line-height:3.1cqw;
+  padding:0 .6cqw .15cqw;color:white;background:#187245;border:.29cqw solid #fff9c4;
+  border-radius:2.4cqw;box-shadow:0 .2cqw .22cqw #513724b8;font-family:Arial,sans-serif;
+}
+.chess7-monster .chess7-piece b{background:#c3332b}
+.chess7-attack,.chess7-finished{position:absolute;top:-4%;left:-2%;background:#fffade;border:.3cqw solid #366632;border-radius:50%;display:grid;place-items:center}
+.chess7-attack{border-color:#be341c;background:#ffdd7a}
+.chess7-nut{inset:12%;filter:drop-shadow(0 0 .8cqw gold)}
+.chess7-nut+.chess7-count{position:absolute;top:0;left:0}
+.chess7-covered .chess7-nut{inset:0 56% 56% 0;z-index:1}
+.chess7-tools{grid-template-columns:34fr 34fr 25fr;padding-top:.4cqh}
+.chess7-card{
+  position:relative;border-radius:2.2cqw;display:grid;grid-template-columns:33% auto;grid-template-rows:repeat(2,1fr);
+  gap:0;min-width:0;min-height:0;justify-content:stretch;text-align:left;padding:.8cqh 0 1.1cqh;
+}
+.chess7-card>span{position:relative;grid-row:1/3;height:100%;width:100%}
+.chess7-card>span svg{position:absolute}
+.chess7-card b{display:flex;align-items:center;gap:.65cqw;font-size:2.93cqw}
+.chess7-card small{font-size:2.41cqw;background:#fffdebcc;border-radius:2cqw;color:#51631a;padding:.16cqw .94cqw}
+.chess7-card strong{font-size:2.55cqw}
+.chess7-active{background:linear-gradient(#fffecb,#ffce3e);outline:.47cqw solid #fffabe;box-shadow:inset 0 -.56cqw #f69824,0 0 0 .97cqw #ed8a0b}
+.chess7-rest{filter:saturate(.42)}
+.chess7-end{font-size:3.1cqw;border-radius:2.25cqw;background:linear-gradient(#d3f66f,#80c631);border-color:#395921;box-shadow:inset 0 .53cqw #edffac,inset 0 -.65cqw #619517,0 .6cqw #375c20;color:#284812}
+.chess7-ready{outline:.44cqw solid #ffffd6}
+.chess7-back{background:linear-gradient(#fff4db,#ffb54a);box-shadow:var(--panel);border:var(--rim);color:#703618}
+.chess7-lost{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:4;white-space:nowrap;background:#fff7df;border:var(--rim);box-shadow:var(--panel);padding:1.6cqw 3cqw;border-radius:3cqw}
+.chess7-shot{position:absolute;z-index:5;width:2.6cqw;height:2.6cqw;border-radius:50%;background:#fffcd6;border:.4cqw solid gold;box-shadow:0 0 .8cqw .5cqw #fff678}
+.chess7-damage{position:absolute;z-index:4;top:3%;left:12%;font:bold 4.3cqw Arial;color:#ba2118;text-shadow:0 0 .4cqw #fff,0 0 .7cqw #fff;animation:chess7-impact .8s both}
+.chess7-board .chess7-tip{z-index:5!important;outline:.45cqw solid white;box-shadow:0 0 0 .96cqw #9935ce,0 0 2cqw 1cqw #fff497;animation:chess7-tip .9s infinite alternate}
+@keyframes chess7-impact{0%{transform:scale(.55);opacity:0}30%{transform:scale(1.22);opacity:1}100%{transform:translateY(-4cqw);opacity:0}}
+@keyframes chess7-tip{to{filter:brightness(1.16);outline-color:#ffef74}}

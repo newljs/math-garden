@@ -116,8 +116,12 @@
       return p.ends.filter(i=>wet.has(i)).length;
     }
     bed.onclick=e=>{
+      if(finished)return;
       const tile=e.target.closest('[data-canal]');
-      if(!tile||finished)return;
+      if(!tile){
+        if(e.target.closest('.canal-bank,.canal-lawn'))say('这一段水渠是固定的，不用转。');
+        return;
+      }
       const i=Number(tile.dataset.canal);
       turns[i]++;history.push(i);
       const n=paint();

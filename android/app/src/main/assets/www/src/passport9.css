@@ -1,0 +1,108 @@
+/* Six stops on the semester trail, five on the Olympiad island. */
+.six-stops .isle-stop{width:17.7rem;height:21rem}
+.six-stops .stop0{left:12%;top:61%}
+.six-stops .stop1{left:27.2%;top:33%}
+.six-stops .stop2{left:42.4%;top:61%}
+.six-stops .stop3{left:57.6%;top:33%}
+.six-stops .stop4{left:72.8%;top:61%}
+.six-stops .stop5{left:88%;top:33%}
+.six-stops .stop-figure{width:12.85rem;height:12.85rem;bottom:8rem}
+.six-stops .stop-pad{width:16.3rem;height:6.3rem}
+.six-stops .stop-banner{font-size:2.08rem;white-space:nowrap;padding-right:1rem;gap:.5rem}
+.six-stops .stop-banner b{padding-inline:.83rem}
+.six-stops .stop4 .stop-pad{background:linear-gradient(#ffe5c7,#ff976c);box-shadow:inset 0 .3rem 0 .36rem #fff2bd,0 .55rem #ce5128,0 1.3rem #ad5e27,0 1.65rem #703415,0 2.2rem .9rem #45280147}
+.six-stops .stop5 .stop-pad{background:linear-gradient(#aaffd7,#34ceb3);box-shadow:inset 0 .3rem 0 .36rem #defdec,0 .55rem #168579,0 1.3rem #ad5e27,0 1.65rem #703415,0 2.2rem .9rem #45280147}
+.six-stops .q6-badge{right:-.24rem;bottom:12rem;width:5.48rem;height:5.48rem}
+.six-stops .q6-secret{left:12%;top:16%}
+.six-stops .map-bonus{left:42.4%;top:15%}
+.six-stops .map-friend{left:27.2%;top:78%}
+.six-stops .set-sail{left:57.6%;top:82%}
+.six-stops .stop5 .stop-figure{animation-delay:-2.4s}
+.p9-knight{position:absolute;inset:0}
+.p9-knight i:first-of-type{position:absolute;bottom:1%;left:-2%;width:45%;height:45%;rotate:-12deg}
+.p9-knight i:last-of-type{position:absolute;top:-1%;left:5%;width:47%;height:47%;rotate:-19deg}
+.stop-figure .p9-medal{width:100%;height:100%}
+.p9-open{position:absolute;left:72.8%;top:15%;translate:-50% -50%;display:grid;place-items:center;filter:drop-shadow(0 .4rem .2rem #693d2677)}
+.p9-open>i{width:8.5rem;height:8.5rem;rotate:-8deg}
+.p9-open b{z-index:1;margin-top:-1.24rem;border:.3rem solid var(--bark);background:linear-gradient(#0cb99d,#007964);color:white;font-size:1.83rem;letter-spacing:.06rem;border-radius:2rem;padding:.22rem 1rem .35rem;box-shadow:inset 0 .25rem #6ff2bc,0 .22rem #5e3318;text-shadow:0 .18rem #144d37;white-space:nowrap}
+.p9-open:hover{scale:1.06}
+.five-stops .p9-open{left:86%}
+.six-stops .stop5 .q6-badge b,.five-stops .stop4 .q6-badge b{background:linear-gradient(#0ebfa7,#00857b);text-shadow:0 .16rem #145344;box-shadow:inset 0 .2rem #84ffc4}
+.map .stageList button.p9-place{background:linear-gradient(#7ee6ce,#fffced 63%);border-color:#26997f}
+@media(min-aspect-ratio:1/1){
+  .map:has(.stageList button:nth-child(6)){width:120rem}
+  .map:has(.stageList button:nth-child(6)) .stageList{gap:.92rem}
+  .map:has(.stageList button:nth-child(6)) .stageList strong{font-size:1.98rem}
+  .map:has(.stageList button:nth-child(6)) .stageList small{font-size:1.58rem}
+}
+@media(max-aspect-ratio:1/1){
+  .six-stops .stop0{left:23%;top:82%}
+  .six-stops .stop1{left:77%;top:82%}
+  .six-stops .stop2{left:77%;top:50%}
+  .six-stops .stop3{left:23%;top:50%}
+  .six-stops .stop4{left:23%;top:18%}
+  .six-stops .stop5{left:77%;top:18%}
+  .six-stops .isle-stop{width:19.5rem;height:22rem}
+  .six-stops .stop-figure{width:14rem;height:14rem}
+  .six-stops .stop-banner{font-size:2.25rem}
+  .six-stops .pointer{left:-4rem;top:7rem;rotate:-90deg}
+  .six-stops :is(.stop1,.stop2,.stop5) .pointer{right:-4rem;left:auto;rotate:90deg}
+  .six-stops .q6-secret{left:50%;top:10%}
+  .six-stops .map-bonus{left:50%;top:27.5%;width:9rem;height:9rem}
+  .six-stops .p9-open{left:50%;top:45%}
+  .six-stops .map-friend{left:50%;top:62%;width:9rem;height:9rem}
+  .six-stops .map-friend b{font-size:1.9rem}
+  .six-stops .set-sail{left:50%;top:81%;width:12rem;height:auto;padding:.25rem .55rem .55rem;border-radius:2rem;flex-direction:column}
+  .six-stops .set-sail i{position:static;width:8.2rem;height:7.8rem;margin-top:-1.3rem}
+  .six-stops .set-sail span{font-size:2.13rem}
+  .six-stops .set-sail small{display:none}
+  .five-stops .p9-open{left:50%;top:44%}
+}
+.quest-scene button.tip9{outline:.52rem solid #fffa50;outline-offset:-.15rem;filter:drop-shadow(0 0 .55rem #fe7408) brightness(1.08);z-index:6}
+.quest-scene.busy9{pointer-events:none}
+/* A brass-edged travel album, with ribbon pins for completed missions. */
+.p9-medal{display:inline-block;width:10rem;height:10.5rem;position:relative;filter:drop-shadow(0 .26rem .12rem #7844175c);flex-shrink:0}
+.p9-medal>svg+svg{width:46%;height:46%;position:absolute;left:27%;top:20%}
+.insignia:has(.p9-medal){width:5.8rem;height:6rem;top:-1.85rem;left:-2.6rem;z-index:1;transform:rotate(-13deg)}
+.insignia .p9-medal{width:100%;height:100%}
+.p9-award{margin:1.25rem auto;display:flex;align-items:center;justify-content:center;gap:1.4rem;background:linear-gradient(145deg,#e8fff5,#a5f2db);border:.32rem solid #29735c;width:fit-content;padding:.65rem 2.25rem .65rem 1.3rem;border-radius:2.2rem;box-shadow:inset 0 .3rem white,0 .35rem #75b896;color:#1d614b}
+.p9-award b{display:block;font-size:2.74rem;line-height:1.6}
+dialog.passport9{width:98rem;background:linear-gradient(145deg,#e6fff6,#aff1d8);box-shadow:inset 0 0 0 .58rem #35b695,inset 0 0 0 1.02rem #98f5d9,0 .76rem #513017,0 2rem 5rem #21140280}
+.passport9 #panel{padding:2.2rem 3rem 1.95rem}
+.passport9 h2{margin:0 0 1.3rem;color:#225240;text-shadow:0 .23rem white}
+.p9-total{display:flex;align-items:center;gap:.5rem;position:absolute;top:2.6rem;left:3.4rem;border:.29rem solid #285b44;border-radius:3rem;background:linear-gradient(#269b73,#106957);color:#fffee6;padding:.28rem 1.4rem .35rem 1rem;line-height:1.4;font-size:2.22rem;box-shadow:inset 0 .25rem #83e4ac,0 .28rem #164c40}
+.p9-total svg{width:3.45rem;height:3.45rem}
+.p9-pages{display:grid;grid-template-columns:repeat(5,1fr);gap:1.25rem;padding:1.64rem;background:var(--grain),linear-gradient(#bd7743,#90502d);border:.36rem solid #673a22;border-radius:2.45rem;box-shadow:inset 0 .36rem #e8ad60,0 .35rem #582f18}
+.p9-stamp{display:grid;justify-items:center;gap:.15rem;align-content:center;position:relative;min-width:0;min-height:17rem;background:linear-gradient(#fffce7,#ffdf94);border:.25rem solid #683a24;border-radius:1.6rem;box-shadow:inset 0 .34rem #fff, inset 0 -.4rem #de963d,0 .3rem #6b381e;padding:.32rem .2rem .97rem}
+.p9-stamp:not(.collected) .p9-medal{filter:sepia(.56) saturate(.64) opacity(.7)}
+.p9-stamp[aria-pressed=true]{background:linear-gradient(#fffce4,#ffcf69);outline:.45rem solid #fffca1;outline-offset:.13rem;box-shadow:inset 0 0 0 .34rem #ee8c28,0 0 1rem #fff1b2}
+.p9-stamp.collected{background:linear-gradient(#ffffea,#baf0a9);box-shadow:inset 0 .35rem #fff,inset 0 -.44rem #6bbb74}
+.p9-stamp>i{position:absolute;right:.47rem;top:.5rem;background:#308454;border:.24rem solid #124b26;box-shadow:0 .21rem #eefcb9;border-radius:50%;width:3.4rem;height:3.4rem;padding:.2rem}
+.p9-stamp b{font-size:2.18rem;white-space:nowrap}
+.p9-stamp small{font-size:1.76rem;color:#865021}
+.p9-stamp.collected small{color:#265e36}
+.p9-note{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:1.85rem;padding:1.2rem 2.15rem;border-radius:1.85rem;border:.3rem solid #915932;background:#fff8d9;box-shadow:0 .28rem #c9924b}
+.p9-note strong{font-size:2.56rem}
+.p9-note span{display:block;font-size:1.93rem;line-height:1.56;color:#784821}
+.p9-options{display:flex;align-items:center;gap:2rem;text-align:center}
+.p9-options span{line-height:1.3}
+.p9-options b{color:#995316}
+.p9-options button{font-size:2.3rem;min-height:6.5rem;white-space:nowrap}
+.p9-footer{margin:1.4rem 0 0;text-align:center;color:#275944;font-size:1.84rem}
+@media(max-aspect-ratio:1/1){
+  dialog.passport9{width:62rem}
+  .passport9 #panel{padding:2.4rem 2rem}
+  .p9-pages{grid-template-columns:repeat(2,minmax(0,1fr));padding:1.45rem;gap:1.36rem}
+  .p9-stamp{grid-template-columns:9.4rem 1fr;align-items:center;min-height:11.3rem;padding:.62rem .72rem .84rem}
+  .p9-stamp .p9-medal{grid-area:1/1/3/2;width:9.1rem;height:9.6rem}
+  .p9-stamp b{align-self:end;font-size:2.48rem}
+  .p9-stamp small{align-self:start;font-size:2.08rem}
+  .p9-stamp>i{left:.25rem;top:.22rem}
+  .p9-note{padding:1.45rem 1rem;gap:1.25rem;flex-direction:column}
+  .p9-note>div:first-child{display:flex;align-items:baseline;gap:1.6rem}
+  .p9-options button{font-size:2.46rem;min-width:19rem;min-height:7.15rem}
+  .p9-options{gap:2.5rem}
+  .p9-options span,.p9-note span{font-size:2.18rem}
+  .p9-total{left:2.1rem;font-size:2.04rem;gap:.2rem;padding-inline:.55rem}
+  .p9-footer{font-size:2.04rem}
+}

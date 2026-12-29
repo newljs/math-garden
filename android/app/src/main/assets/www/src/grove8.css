@@ -1,0 +1,113 @@
+/* Forest journeys occupy the same responsive frame as card combat. */
+.gv8{
+  position:absolute;inset:0;isolation:isolate;overflow:hidden;color:#562c19;
+  display:grid;grid-template-rows:13% minmax(0,1fr) 24%;font-size:3cqw;
+  background:radial-gradient(ellipse,#c7f777b0,#3ba88742 55%,#0e534e9c),url(../assets/arcade/garden.jpg) center/100% 100%
+}
+.gv8 button{touch-action:manipulation}
+.gv8 button:focus-visible{outline:.58cqw solid #057bcc;outline-offset:.18cqw}
+.gv8-head,.gv8-head>*,.gv8-options,.gv8-node b,.gv8-inventory>span>*,.gv8-gifts{display:flex;align-items:center;justify-content:center}
+.gv8-head{padding:1.6cqw 2cqw 0;gap:1.5cqw;z-index:1}
+.gv8-head>*{
+  height:100%;flex:1;gap:.7cqw;white-space:nowrap;
+  background:linear-gradient(#fffee8,#ffe59e);border:.46cqw solid #65321d;border-radius:8cqw;
+  box-shadow:inset 0 .52cqw #fff,inset 0 -.64cqw #eead53,0 .46cqw #5d341b;
+  text-shadow:0 .2cqw white;font-weight:1000;font-size:3.18cqw;padding-bottom:.34cqw
+}
+.gv8-head strong{color:#fffedc;background:var(--grain),linear-gradient(#aa652b,#84461a);text-shadow:0 .24cqw #602612;box-shadow:inset 0 .5cqw #d99143,inset 0 -.49cqw #713316,0 .46cqw #5d341b}
+.gv8-head>button{gap:.2cqw}
+.gv8-head i{width:5cqw;height:5cqw}
+.gv8-head button i{width:6cqw;height:6cqw}
+.gv8-inventory{
+  position:absolute;inset:0;z-index:5;background:#1237279c;display:grid;place-items:center;
+  backdrop-filter:blur(.4cqw);font-size:2.95cqw
+}
+.gv8-inventory>span{width:87cqw;display:grid;padding:2cqw 3cqw 3cqw;gap:1cqw;border-radius:4cqw;border:.6cqw solid #713916;background:#fff4c7;box-shadow:inset 0 0 0 .65cqw #ffbc55,0 .65cqw #754119}
+.gv8-inventory>span>strong{position:relative;color:#75381f;font-size:4cqw}
+.gv8-inventory>span>strong i{position:absolute;right:0;width:4.7cqw;height:4.7cqw}
+.gv8-inventory>span>span{justify-content:start;gap:1.4cqw;background:#ffdf8e;border-radius:1.85cqw;text-align:left;min-height:9cqw;padding:.56cqw 1.3cqw}
+.gv8-inventory>span>span i{width:7cqw;height:7cqw}
+.gv8-inventory>span>span b{min-width:12.3cqw;color:#733919}
+.gv8-map{position:relative;margin-top:1.3cqw;isolation:isolate}
+.gv8-map>svg{position:absolute;inset:0;z-index:-1}
+.gv8-start,.gv8-node{position:absolute;translate:-50% -50%}
+.gv8-start{left:4.2%;top:48%;width:7.4cqw;height:7.4cqw;filter:drop-shadow(0 .4cqw .2cqw #43301875)}
+.gv8-node{
+  --lawn:#c9f96d;--shade:#79ab39;
+  width:19%;height:44%;display:flex;align-items:flex-end;justify-content:center;isolation:isolate
+}
+.gv8-elite{--lawn:#ffdc85;--shade:#f68a45}
+.gv8-rest{--lawn:#bffde5;--shade:#4acdbf}
+.gv8-treasure{--lawn:#fff492;--shade:#ffbd34}
+.gv8-boss{--lawn:#efd5ff;--shade:#b681df}
+.gv8-node.gv8-boss{width:23%;height:56%}
+.gv8-pad{
+  position:absolute;bottom:16%;width:86%;height:31%;border-radius:50%;
+  border:.44cqw solid #6a361d;background:linear-gradient(var(--lawn),var(--shade));
+  box-shadow:inset 0 .6cqw #fffdc994,0 .72cqw var(--shade),0 1.08cqw #724327,0 1.9cqw #d08340,0 2.27cqw #784021,0 2.68cqw .5cqw #412c136b
+}
+.gv8-pic{position:absolute;width:83%;height:79%;bottom:17%;filter:drop-shadow(0 .27cqw .23cqw #4427235c);transform-origin:50% 93%}
+.gv8-crown{position:absolute;right:-1%;top:-10%;width:40%;aspect-ratio:1;rotate:18deg;filter:drop-shadow(0 0 .23cqw #fff4b8)}
+.gv8-node b{
+  position:relative;padding:.26cqw 1.55cqw .37cqw;font-size:2.72cqw;line-height:1.27;white-space:nowrap;
+  background:linear-gradient(#fffde2,#ffe2a0);border:.4cqw solid #622e18;border-radius:3cqw;
+  box-shadow:inset 0 .28cqw #fff,0 .4cqw #653619;text-shadow:0 .18cqw white
+}
+.gv8-node b i{width:3cqw;height:3cqw;margin-right:.3cqw}
+.gv8-now::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:50%;background:#fff58c99;box-shadow:0 0 1.6cqw .6cqw #fff58c99}
+.gv8-now b{background:linear-gradient(#fff6ae,#ffb40b);outline:.4cqw solid #fffede;font-size:2.92cqw}
+.gv8-now .gv8-pic{filter:drop-shadow(0 0 .85cqw #fff8b0);animation:breath 2s infinite ease-in-out}
+.gv8-later{filter:saturate(.66);opacity:.86}
+.gv8-passed{opacity:.42;filter:grayscale(.83)}
+.gv8-done b{color:white;background:#418634;text-shadow:none;box-shadow:0 .38cqw #214f20}
+.gv8-options{width:100%;position:relative;padding:1.5cqw 1.9cqw 2.1cqw;gap:1.6cqw}
+.gv8-option{
+  height:100%;flex:1;max-width:69%;display:grid;grid-template-columns:12cqw minmax(0,1fr) 5.25cqw;align-items:center;gap:1.08cqw;
+  text-align:left;padding:0 1.35cqw .48cqw 0;isolation:isolate;
+  background:linear-gradient(#fffef0,#fff0bd);border:.5cqw solid #6c3919;border-radius:3.2cqw;
+  box-shadow:inset 0 .55cqw white,inset 0 -.64cqw #ffbd55,0 .6cqw #663619,0 1cqw .56cqw #472e1266
+}
+.gv8-option i{position:relative;height:12.8cqw;width:12.8cqw;display:grid;place-items:center;background:radial-gradient(ellipse,var(--lawn,#cdf787),transparent 73%)}
+.gv8-option .gv8-crown{top:-1%}
+.gv8-option strong{font-size:3.4cqw;line-height:1.19;display:block;text-shadow:0 .23cqw white}
+.gv8-option small{display:block;font-size:3cqw;line-height:1.24;word-spacing:-.11cqw;text-wrap:pretty;margin-top:.36cqw;color:#793d19}
+.gv8-option b{display:grid;place-items:center;width:5.6cqw;height:5.6cqw;border:.39cqw solid #843715;border-radius:50%;font:1000 5.4cqw/.73 Arial,sans-serif;background:linear-gradient(#ffcf33,#ff7100);color:#fffbe5;box-shadow:inset 0 .44cqw #fff39e,0 .33cqw #893712;text-shadow:0 .2cqw #ae4316;padding-bottom:.65cqw}
+.gv8-offer-view{
+  grid-template-rows:13% minmax(0,1fr);
+  background:radial-gradient(ellipse at 50% 62%,#784ab75c,#462075cc 97%),url(../assets/arcade/cards.jpg) center/cover
+}
+.gv8-reward{display:grid;grid-template-rows:17% minmax(0,1fr);padding:1.2cqw 2.2cqw 3.5cqw;text-align:center;align-items:center}
+.gv8-reward>strong{font-size:4.1cqw;letter-spacing:.2cqw;color:#fff7bc;text-shadow:0 .39cqw #592346,0 0 1.2cqw #5f236d;filter:drop-shadow(0 0 .2cqw #632462)}
+.gv8-gifts{gap:1.85cqw;height:100%}
+.gv8-gift{
+  --glow:#b6ee88;--deep:#45bd6f;--ink8:#247432;
+  flex:1;min-width:0;height:100%;isolation:isolate;
+  display:grid;grid-template-rows:49% 12% minmax(0,1fr) 14%;justify-items:center;align-items:center;
+  border:.55cqw solid #682e1a;border-radius:3.4cqw;padding:.72cqw .72cqw 1.75cqw;
+  background:linear-gradient(#ffdd76,#fff2ac 44%,#fffbe8 55%,#ffedbd);
+  box-shadow:inset 0 .42cqw .28cqw #fff3c6,inset 0 -.56cqw #eca149,inset 0 0 0 .76cqw #ffca6b,0 .53cqw #69351d,0 1.03cqw 1.25cqw #270b4638
+}
+.gv8-gift:nth-child(2){--glow:#ffd6ea;--deep:#ec859c;--ink8:#ae3455}
+.gv8-gift:nth-child(3){--glow:#acf2ff;--deep:#4dbce0;--ink8:#176a9c}
+.gv8-gift.gv8-rare{--glow:#ffe888;--deep:#ffa11d;--ink8:#9f4a19}
+.gv8-ribbon{position:absolute;top:0;left:0;display:flex;align-items:center;gap:.28cqw;padding:.35cqw 1.4cqw .48cqw .8cqw;background:#91406c;border-radius:0 0 2.8cqw 0;box-shadow:0 .4cqw #ffd46e;font-size:2.8cqw;color:#fffbe4}
+.gv8-ribbon svg{width:3.88cqw;height:3.88cqw}
+.gv8-badge{position:absolute;right:7%;bottom:11%;width:31%;aspect-ratio:1;rotate:13deg;filter:drop-shadow(0 0 .34cqw #fff)}
+.gv8-portrait{
+  width:100%;height:100%;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;
+  background:radial-gradient(ellipse,#fffad9 10%,var(--glow) 62%,var(--deep));
+  border-radius:2.35cqw 2.35cqw 45% 45% / 2.35cqw 2.35cqw 18% 18%;
+  box-shadow:inset 0 .45cqw #ffffffc7,0 .55cqw #ecaa43
+}
+.gv8-portrait::before{content:'';position:absolute;inset:-36%;z-index:-1;background:repeating-conic-gradient(#fff8d76e 0deg 9deg,transparent 10deg 26deg)}
+.gv8-portrait>svg{position:absolute;inset:0}
+.gv8-portrait i{width:81%;height:88%;filter:drop-shadow(0 .43cqw .32cqw #7636144f);animation:breath 3s infinite ease-in-out}
+.gv8-gift:nth-child(2) i{animation-delay:-1s}
+.gv8-gift:nth-child(3) i{animation-delay:-2s}
+.gv8-gift strong{font-size:3.68cqw;color:var(--ink8);line-height:1.2;text-shadow:0 .23cqw white;margin-top:1cqw}
+.gv8-gift small{font-size:3.23cqw;line-height:1.25;color:#703c22;padding:0 1cqw;text-wrap:balance}
+.gv8-gift b{font-size:3cqw;line-height:1;padding:.93cqw 3.05cqw 1.18cqw;background:linear-gradient(#ffcf43,#ff7313);border:.43cqw solid #763517;color:white;border-radius:4cqw;box-shadow:inset 0 .44cqw #fff59d,0 .36cqw #873109;text-shadow:0 .19cqw #ab3916}
+@media(hover:hover){
+  .gv8-gift:hover,.gv8-option:hover{translate:0 -.52cqw}
+  .gv8-now:hover .gv8-pic{scale:1.08}
+}

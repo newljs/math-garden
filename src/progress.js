@@ -1,8 +1,8 @@
 // Learning records are per browser. No account, network or time pressure.
 (() => {
   'use strict';
-  // 带图题的题面可能相同而图不同，去重和错题匹配时把 figure 也纳入题目指纹。
-  const qkey=q=>q.prompt+(q.figure?'\n'+JSON.stringify(q.figure):'');
+  // 带图题或错步诊断题可能题干相同而图/步骤不同，去重和错题匹配时把它们一并纳入题目指纹。
+  const qkey=q=>q.prompt+(q.figure?'\n'+JSON.stringify(q.figure):'')+(q.steps?'\n'+q.steps.join('|'):'');
   function connect(record,save) {
     const data=record.voyage=Object.assign({
       coins:15, owned:['house','bud'], pet:'bud', petXP:0, placed:[],
@@ -17,22 +17,22 @@
     };
     function difficulty(c){
       const a=data.recent[c]||[];
-      if(a.length<2)return 1;
+      if(a.length<2)return 0;
       if(a.slice(-2).every(Boolean) && a.slice(-5).filter(Boolean).length>=3)return 2;
       if(!a.slice(-2).some(Boolean))return 0;
       return 1;
     }
-    function create(c,s,skill){
+    function create(c,s,skill,opts){
       const d=difficulty(c);
       const seq=c+'-'+s;
       const n=data.played[seq]||0;
       data.played[seq]=n+1;
       const seed=data.serial+n;
-      let problem=GardenGenerator.generate(c,s,seed,d,skill);
+      let problem=GardenGenerator.generate(c,s,seed,d,skill,opts);
       // Keep the topic rotation intact when a small problem happens to repeat.
       const blocked=new Set([...data.seen,...data.errors.map(qkey)]);
       for(let i=1;i<=16&&blocked.has(qkey(problem));i++){
-        problem=GardenGenerator.generate(c,s,seed+i*100003,d,problem.skill);
+        problem=GardenGenerator.generate(c,s,seed+i*100003,d,problem.skill,opts);
       }
       data.seen=[...data.seen.slice(-19),qkey(problem)];
       save();

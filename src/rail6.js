@@ -55,7 +55,7 @@
     function draw(){
       const {route}=journey(bits,dist);
       const ticket=tickets[turn];
-      root.querySelector('.r6-ticket').innerHTML='<b>车票 '+(turn+1)+' / '+tickets.length+'</b><i>'+picture(ticket.end)+'</i>去'+names[ticket.end]+'站'+(tier?' · '+ticket.cost+' 里':'');
+      root.querySelector('.r6-ticket').innerHTML='<b>车票 '+(turn+1)+' / '+tickets.length+'</b><i>'+picture(ticket.end)+'</i>去'+names[ticket.end]+'站'+(tier?' · '+ticket.cost+' 米':'');
       train.style.cssText=at([62,305]);
       const d='M50 305L'+route.map(i=>points[i].join(',')).join(' ');
       root.querySelectorAll('.r6-line').forEach(el=>el.setAttribute('d',d));
@@ -80,7 +80,7 @@
       const p=journey(bits,dist);
       if(!fits(p)){
         sound('ouch');
-        say(p.end!==tickets[turn].end?'这条线通往'+names[p.end]+'站，再拨一下道岔吧。':'这条线共 '+p.cost+' 里。试试从另一边绕过树林。');
+        say(p.end!==tickets[turn].end?'这条线通往'+names[p.end]+'站，再拨一下道岔吧。':'这条线共 '+p.cost+' 米。试试从另一边绕过树林。');
         return;
       }
       busy=true;root.classList.add('r6-moving');sound('plant');
